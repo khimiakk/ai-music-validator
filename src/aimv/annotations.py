@@ -52,6 +52,18 @@ RULE_V2_FIXES = {
 # notebook 02, 2.8: vocals not prohibited here, so unexpected addition
 UNEXPECTED_VOCALS_ORIGINAL_IDS = {"1y1lEOGBcWM", "298Q_pSLflU"}
 
+# Track duration and first audible vocal from manual listening.
+REVIEWED_VOCAL_ADDITION_TIMINGS = {
+    "1y1lEOGBcWM_1": ("1:56", "0:01"),
+    "1y1lEOGBcWM_2": ("1:33", "0:00"),
+    "1y1lEOGBcWM_3": ("1:35", "0:00"),
+    "1y1lEOGBcWM_4": ("1:45", "0:00"),
+    "298Q_pSLflU_1": ("1:24", "0:00"),
+    "298Q_pSLflU_2": ("1:48", "0:00"),
+    "298Q_pSLflU_3": ("2:00", "0:00"),
+    "298Q_pSLflU_4": ("1:40", "0:00"),
+}
+
 
 @dataclass
 class CommentRule:
@@ -167,6 +179,91 @@ COMMENT_RULES: list[CommentRule] = [
                 "text_reviewed", "manual_review_04"),
 ]
 
+# Review decisions apply only to the extracted issue that was checked.
+MANUAL_REVIEW_05_DECISIONS: dict[tuple[str, str, str, str], dict[str, str] | None] = {
+    **{
+        (track_id, "manual_draft_03", "vocals", "no words (vocables only)"): {}
+        for track_id in ("1gDNqOQFopY_1", "1gDNqOQFopY_2", "1gDNqOQFopY_3", "1gDNqOQFopY_4",)
+    },
+    **{
+        (track_id, "manual_draft_03", "other", "people talking and clapping"): {}
+        for track_id in ("1j13NdQiw8c_1", "1j13NdQiw8c_2",)
+    },
+    **{
+        (track_id, "manual_draft_03", "vocals", "no singer"): {}
+        for track_id in ("1l7BjFDQLUM_1", "1l7BjFDQLUM_2", "1l7BjFDQLUM_3", "1l7BjFDQLUM_4",)
+    },
+    **{
+        (track_id, "manual_draft_03", "other", "live performance"): {"observed": "not a live performance"}
+        for track_id in ("20Vh6z6Ie0E_1", "20Vh6z6Ie0E_2",)
+    },
+    **{
+        (track_id, "manual_draft_03", "other", "amateur recording"): {"observed": "not an amateur recording"}
+        for track_id in ("2G4lyzAZ1vk_1", "2G4lyzAZ1vk_2", "2VFVe0RCn7g_1", "2VFVe0RCn7g_2", "2VFVe0RCn7g_3", "2VFVe0RCn7g_4",)
+    },
+    **{
+        (track_id, "manual_draft_03", "other", "amateur recording"): None
+        for track_id in ("2G4lyzAZ1vk_3", "2G4lyzAZ1vk_4",)
+    },
+    **{
+        (track_id, "manual_draft_03", "genre", "Hindustani classical"): {}
+        for track_id in ("2Ic1zm9mBjk_1", "2Ic1zm9mBjk_2",)
+    },
+    **{
+        (track_id, "generic_no_instrument", "instruments", "sitar"): {}
+        for track_id in ("2Ic1zm9mBjk_1", "2Ic1zm9mBjk_2",)
+    },
+    **{
+        (track_id, "manual_draft_03", "genre", "Hindustani classical"): None
+        for track_id in ("2Ic1zm9mBjk_3", "2Ic1zm9mBjk_4",)
+    },
+    **{
+        (track_id, "generic_no_instrument", "instruments", "accordion"): {}
+        for track_id in ("2Q20hVyYjBM_3", "2Q20hVyYjBM_4",)
+    },
+    **{
+        (track_id, "manual_draft_03", "genre", "classical melody"): {}
+        for track_id in ("2VFVe0RCn7g_1", "2VFVe0RCn7g_2", "2VFVe0RCn7g_3", "2VFVe0RCn7g_4",)
+    },
+    **{
+        (track_id, "manual_draft_03", "genre", "prompted style"): {"expected": "African tribal percussion style", "observed": "closer to instrumental rock"}
+        for track_id in ("2ZfthfWQowE_1", "2ZfthfWQowE_2",)
+    },
+    **{
+        (track_id, "manual_batch_01", "genre", "Indian classical style"): None
+        for track_id in ("-88me9bBzrk_1", "-88me9bBzrk_2", "-88me9bBzrk_3", "-88me9bBzrk_4")
+    },
+    **{
+        (track_id, "manual_draft_03", "genre", "afrobeat"): {}
+        for track_id in ("0JbGxIR8JTk_1", "0JbGxIR8JTk_2")
+    },
+    **{
+        (track_id, "manual_draft_03", "other", "prompted noises / sound effects"): {"expected": "camera flash / clicking sound effects"}
+        for track_id in ("0LLlcPiatiU_1", "0LLlcPiatiU_2")
+    },
+    **{
+        (track_id, "manual_draft_03", "vocals", "vocals"): {"expected": "faint male vocal"}
+        for track_id in ("0LLlcPiatiU_3", "0LLlcPiatiU_4")
+    },
+    **{
+        (track_id, "manual_draft_03", "other", "amateur recording"): {"observed": "not an amateur recording"}
+        for track_id in ("0QAaln-hjPw_1", "0QAaln-hjPw_2")
+    },
+    **{
+        (track_id, "manual_draft_03", "vocals", "beatbox"): {}
+        for track_id in ("0abzD7hBTRk_1", "0abzD7hBTRk_2", "0abzD7hBTRk_3", "0abzD7hBTRk_4")
+    },
+    **{
+        (track_id, "manual_draft_03", "instruments", "no instruments (a cappella)"): {}
+        for track_id in ("0wYi8B9PXDY_1", "0wYi8B9PXDY_2")
+    },
+    **{
+        (track_id, "manual_draft_03", "instruments", "no instruments (a cappella)"): None
+        for track_id in ("0wYi8B9PXDY_3", "0wYi8B9PXDY_4")
+    },
+}
+
+
 # generic fallback: "no <instrument>" for instruments not covered above
 _GENERIC_NO_INSTRUMENT = re.compile(r"(?:^|[.,;]\s*)no ([a-z][a-z \-]{2,30}?)(?=[.,;]|$)")
 
@@ -270,6 +367,23 @@ def build_mismatch_records(df: pd.DataFrame) -> pd.DataFrame:
                 rec.update(expected="vocals not specified", observed="vocals added",
                            error_type="unexpected_addition", review_status="needs_audio_review",
                            review_notes="Vocals were not explicitly prohibited; audio verification required.")
+                timing = REVIEWED_VOCAL_ADDITION_TIMINGS.get(row["track_id"])
+                if timing is not None:
+                    duration, first_vocal = timing
+                    rec.update(
+                        observed="vocals with intelligible words added",
+                        review_status="audio_reviewed",
+                        review_notes=(
+                            "Manual listening confirmed vocals and intelligible words. "
+                            f"Track duration: {duration}. First audible vocal: {first_vocal}."
+                        ),
+                    )
+            key = (row["track_id"], rec["source"], rec["category"], rec["expected"])
+            if rec["review_status"] == "needs_review" and key in MANUAL_REVIEW_05_DECISIONS:
+                decision = MANUAL_REVIEW_05_DECISIONS[key]
+                if decision is None:
+                    continue
+                rec.update(decision, source="manual_review_05", review_status="text_reviewed")
             rows.append(dict(track_id=row["track_id"], original_id=row["original_id"],
                              prompt_type=row["prompt_type"], expert_comment=row["Comments"], **rec))
     cols = ["track_id", "original_id", "prompt_type", "expert_comment", "category", "expected",
