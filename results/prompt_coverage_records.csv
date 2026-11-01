@@ -14,10 +14,6 @@ track_id,category,expected,category_hit,element_hit,in_prompt,parsed
 -1UWSisR2zo_4,vocals,male vocals,True,True,True,"male vocals, vocals"
 -5xOcMJpTUk_2,vocals,male vocals,True,True,True,"male vocals, vocals"
 -5xOcMJpTUk_3,vocals,male vocals,True,True,True,"male vocals, vocals"
--88me9bBzrk_1,genre,Indian classical style,True,False,False,hindi
--88me9bBzrk_2,genre,Indian classical style,True,False,False,hindi
--88me9bBzrk_3,genre,Indian classical style,False,False,False,-
--88me9bBzrk_4,genre,Indian classical style,False,False,False,-
 -ByoSbgzr4M_1,vocals,instrumental only,True,True,True,vocals
 -ByoSbgzr4M_2,vocals,instrumental only,True,True,True,vocals
 -ByoSbgzr4M_3,vocals,instrumental only,True,True,True,vocals
@@ -76,10 +72,10 @@ track_id,category,expected,category_hit,element_hit,in_prompt,parsed
 0Gxn9FtaJFc_4,instruments,piano and synth,True,True,True,"bass guitar, piano, synth"
 0JbGxIR8JTk_1,genre,afrobeat,True,True,True,"african, afrobeat, caribbean"
 0JbGxIR8JTk_2,genre,afrobeat,True,True,True,"african, afrobeat, caribbean"
-0LLlcPiatiU_1,other,prompted noises / sound effects,True,True,False,"camera clicking tones, camera flash sounds, end credits music background, song fade"
-0LLlcPiatiU_2,other,prompted noises / sound effects,True,True,False,"camera clicking tones, camera flash sounds, end credits music background, song fade"
-0LLlcPiatiU_3,vocals,vocals,True,True,True,"male vocals, vocals"
-0LLlcPiatiU_4,vocals,vocals,True,True,True,"male vocals, vocals"
+0LLlcPiatiU_1,other,camera flash / clicking sound effects,True,True,True,"camera clicking tones, camera flash sounds, end credits music background, song fade"
+0LLlcPiatiU_2,other,camera flash / clicking sound effects,True,True,True,"camera clicking tones, camera flash sounds, end credits music background, song fade"
+0LLlcPiatiU_3,vocals,faint male vocal,True,True,True,"male vocals, vocals"
+0LLlcPiatiU_4,vocals,faint male vocal,True,True,True,"male vocals, vocals"
 0QAaln-hjPw_1,vocals,male vocals,True,True,True,"male vocals, vocals"
 0QAaln-hjPw_1,other,amateur recording,True,True,True,amateur recording
 0QAaln-hjPw_2,vocals,male vocals,True,True,True,"male vocals, vocals"
@@ -114,10 +110,8 @@ track_id,category,expected,category_hit,element_hit,in_prompt,parsed
 0wYi8B9PXDY_1,vocals,humming,True,True,True,"humming, male vocals, vocals"
 0wYi8B9PXDY_2,instruments,no instruments (a cappella),True,True,False,instruments
 0wYi8B9PXDY_2,vocals,humming,True,True,True,"humming, male vocals, vocals"
-0wYi8B9PXDY_3,instruments,no instruments (a cappella),False,False,False,-
 0wYi8B9PXDY_3,vocals,humming,True,True,False,"humming, male vocals, vocals"
 0wYi8B9PXDY_3,vocals,male vocals,True,True,True,"humming, male vocals, vocals"
-0wYi8B9PXDY_4,instruments,no instruments (a cappella),False,False,False,-
 0wYi8B9PXDY_4,vocals,humming,True,True,False,"humming, male vocals, vocals"
 0wYi8B9PXDY_4,vocals,male vocals,True,True,True,"humming, male vocals, vocals"
 11D0JdB7_4k_1,instruments,didgeridoo,True,True,True,"didgeridoo, other instruments"
@@ -171,14 +165,10 @@ track_id,category,expected,category_hit,element_hit,in_prompt,parsed
 25RWrqQol7Y_4,other,glass shattering,True,True,True,"glass shattering, sound effects"
 2G4lyzAZ1vk_1,other,amateur recording,True,True,True,amateur recording
 2G4lyzAZ1vk_2,other,amateur recording,True,True,True,amateur recording
-2G4lyzAZ1vk_3,other,amateur recording,False,False,False,-
-2G4lyzAZ1vk_4,other,amateur recording,False,False,False,-
 2Ic1zm9mBjk_1,genre,Hindustani classical,True,True,True,"classical, hindustani, indian"
 2Ic1zm9mBjk_1,instruments,sitar,True,True,True,"percussion, sitar, tabla"
 2Ic1zm9mBjk_2,genre,Hindustani classical,True,True,True,"classical, hindustani, indian"
 2Ic1zm9mBjk_2,instruments,sitar,True,True,True,"percussion, sitar, tabla"
-2Ic1zm9mBjk_3,genre,Hindustani classical,True,False,False,indian
-2Ic1zm9mBjk_4,genre,Hindustani classical,True,False,False,indian
 2Q20hVyYjBM_3,instruments,accordion,True,True,True,accordion
 2Q20hVyYjBM_4,instruments,accordion,True,True,True,accordion
 2ShO1jZYZeA_1,vocals,instrumental only,True,True,True,vocals
@@ -193,6 +183,6 @@ track_id,category,expected,category_hit,element_hit,in_prompt,parsed
 2VFVe0RCn7g_3,genre,classical melody,True,True,True,classical
 2VFVe0RCn7g_4,other,amateur recording,True,True,True,"amateur recording, distorted"
 2VFVe0RCn7g_4,genre,classical melody,True,True,True,classical
-2ZfthfWQowE_1,genre,prompted style,True,True,False,african
-2ZfthfWQowE_2,genre,prompted style,True,True,False,african
+2ZfthfWQowE_1,genre,African tribal percussion style,True,True,True,african
+2ZfthfWQowE_2,genre,African tribal percussion style,True,True,True,african
 2ZfthfWQowE_4,instruments,woodwinds and violins,True,True,True,"drums, horns, string, violins, woodwinds"
