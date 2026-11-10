@@ -1,0 +1,1517 @@
+track_id,original_id,prompt_type,category,value,polarity,phrase
+-0Gj8-vB1q4_1,-0Gj8-vB1q4,aspect_list,mood,sad,1,sad
+-0Gj8-vB1q4_1,-0Gj8-vB1q4,aspect_list,mood,soulful,1,soulful
+-0Gj8-vB1q4_1,-0Gj8-vB1q4,aspect_list,mood,ballad,1,ballad
+-0Gj8-vB1q4_1,-0Gj8-vB1q4,aspect_list,instruments,strings melody,1,sustained strings melody
+-0Gj8-vB1q4_1,-0Gj8-vB1q4,aspect_list,vocals,female vocal,-1,soft female vocal
+-0Gj8-vB1q4_1,-0Gj8-vB1q4,aspect_list,instruments,piano melody,1,mellow piano melody
+-0Gj8-vB1q4_2,-0Gj8-vB1q4,aspect_list,mood,sad,1,sad
+-0Gj8-vB1q4_2,-0Gj8-vB1q4,aspect_list,mood,soulful,1,soulful
+-0Gj8-vB1q4_2,-0Gj8-vB1q4,aspect_list,mood,ballad,1,ballad
+-0Gj8-vB1q4_2,-0Gj8-vB1q4,aspect_list,instruments,strings melody,1,sustained strings melody
+-0Gj8-vB1q4_2,-0Gj8-vB1q4,aspect_list,vocals,female vocal,-1,soft female vocal
+-0Gj8-vB1q4_2,-0Gj8-vB1q4,aspect_list,instruments,piano melody,1,mellow piano melody
+-0Gj8-vB1q4_3,-0Gj8-vB1q4,caption,mood,sad and soulful,1,sad and soulful
+-0Gj8-vB1q4_3,-0Gj8-vB1q4,caption,mood,ballad,1,ballad song
+-0Gj8-vB1q4_3,-0Gj8-vB1q4,caption,instruments,sustained strings,1,sustained strings
+-0Gj8-vB1q4_3,-0Gj8-vB1q4,caption,instruments,mellow piano melody,1,mellow piano melody
+-0Gj8-vB1q4_3,-0Gj8-vB1q4,caption,vocals,soft female vocal singing,-1,soft female vocal singing
+-0Gj8-vB1q4_4,-0Gj8-vB1q4,caption,mood,sad and soulful,1,sad and soulful
+-0Gj8-vB1q4_4,-0Gj8-vB1q4,caption,mood,ballad,1,ballad song
+-0Gj8-vB1q4_4,-0Gj8-vB1q4,caption,instruments,sustained strings,1,sustained strings
+-0Gj8-vB1q4_4,-0Gj8-vB1q4,caption,instruments,mellow piano melody,1,mellow piano melody
+-0Gj8-vB1q4_4,-0Gj8-vB1q4,caption,vocals,soft female vocal singing,-1,soft female vocal singing
+-1UWSisR2zo_3,-1UWSisR2zo,caption,mood,groovy,1,so groovy
+-1UWSisR2zo_3,-1UWSisR2zo,caption,genre,techno dance song,1,techno dance song
+-1UWSisR2zo_3,-1UWSisR2zo,caption,instruments,bass line,1,groovy bass line
+-1UWSisR2zo_3,-1UWSisR2zo,caption,instruments,drumming rhythm,1,strong drumming rhythm
+-1UWSisR2zo_3,-1UWSisR2zo,caption,instruments,keyboard accompaniment,1,keyboard accompaniment
+-1UWSisR2zo_3,-1UWSisR2zo,caption,vocals,male singer,-1,A male singer sings
+-1UWSisR2zo_4,-1UWSisR2zo,caption,mood,groovy,1,so groovy
+-1UWSisR2zo_4,-1UWSisR2zo,caption,genre,techno dance song,1,techno dance song
+-1UWSisR2zo_4,-1UWSisR2zo,caption,instruments,bass line,1,groovy bass line
+-1UWSisR2zo_4,-1UWSisR2zo,caption,instruments,drumming rhythm,1,strong drumming rhythm
+-1UWSisR2zo_4,-1UWSisR2zo,caption,instruments,keyboard accompaniment,1,keyboard accompaniment
+-1UWSisR2zo_4,-1UWSisR2zo,caption,vocals,male singer,-1,A male singer sings
+-5xOcMJpTUk_1,-5xOcMJpTUk,aspect_list,instruments,guitarist,1,guitarist
+-5xOcMJpTUk_1,-5xOcMJpTUk,aspect_list,mood,mediocre audio quality,-1,mediocre audio quality
+-5xOcMJpTUk_1,-5xOcMJpTUk,aspect_list,other,male talking,-1,male talking
+-5xOcMJpTUk_1,-5xOcMJpTUk,aspect_list,other,twang sounds,1,twang sounds
+-5xOcMJpTUk_1,-5xOcMJpTUk,aspect_list,other,guitar string tones,1,guitar string tones
+-5xOcMJpTUk_1,-5xOcMJpTUk,aspect_list,other,guitar technique,1,guitar technique
+-5xOcMJpTUk_1,-5xOcMJpTUk,aspect_list,other,fretboard sounds,1,fretboard sounds
+-5xOcMJpTUk_1,-5xOcMJpTUk,aspect_list,genre,guitar demo,1,guitar demo
+-5xOcMJpTUk_1,-5xOcMJpTUk,aspect_list,genre,online guitar lessons,1,online guitar lessons
+-5xOcMJpTUk_1,-5xOcMJpTUk,aspect_list,genre,home music video,1,home music video
+-5xOcMJpTUk_1,-5xOcMJpTUk,aspect_list,genre,youtube tutorial,1,youtube tutorial
+-5xOcMJpTUk_2,-5xOcMJpTUk,aspect_list,instruments,guitarist,1,guitarist
+-5xOcMJpTUk_2,-5xOcMJpTUk,aspect_list,mood,mediocre audio quality,-1,mediocre audio quality
+-5xOcMJpTUk_2,-5xOcMJpTUk,aspect_list,other,male talking,-1,male talking
+-5xOcMJpTUk_2,-5xOcMJpTUk,aspect_list,other,twang sounds,1,twang sounds
+-5xOcMJpTUk_2,-5xOcMJpTUk,aspect_list,other,guitar string tones,1,guitar string tones
+-5xOcMJpTUk_2,-5xOcMJpTUk,aspect_list,other,guitar technique,1,guitar technique
+-5xOcMJpTUk_2,-5xOcMJpTUk,aspect_list,other,fretboard sounds,1,fretboard sounds
+-5xOcMJpTUk_2,-5xOcMJpTUk,aspect_list,genre,guitar demo,1,guitar demo
+-5xOcMJpTUk_2,-5xOcMJpTUk,aspect_list,genre,online guitar lessons,1,online guitar lessons
+-5xOcMJpTUk_2,-5xOcMJpTUk,aspect_list,genre,home music video,1,home music video
+-5xOcMJpTUk_2,-5xOcMJpTUk,aspect_list,genre,youtube tutorial,1,youtube tutorial
+-5xOcMJpTUk_3,-5xOcMJpTUk,caption,instruments,guitar,1,guitar
+-5xOcMJpTUk_3,-5xOcMJpTUk,caption,vocals,male voice,1,male voice
+-5xOcMJpTUk_3,-5xOcMJpTUk,caption,mood,strong and commanding,1,strong and commanding
+-5xOcMJpTUk_4,-5xOcMJpTUk,caption,instruments,guitar,1,guitar
+-5xOcMJpTUk_4,-5xOcMJpTUk,caption,vocals,male voice,1,male voice
+-5xOcMJpTUk_4,-5xOcMJpTUk,caption,mood,strong and commanding,1,strong and commanding
+-88me9bBzrk_1,-88me9bBzrk,aspect_list,tempo,medium,1,medium tempo
+-88me9bBzrk_1,-88me9bBzrk,aspect_list,instruments,tablas,1,tablas
+-88me9bBzrk_1,-88me9bBzrk,aspect_list,instruments,shrutibox,1,shrutibox
+-88me9bBzrk_1,-88me9bBzrk,aspect_list,instruments,bansuri flute,1,bansuri flute
+-88me9bBzrk_2,-88me9bBzrk,aspect_list,tempo,medium,1,medium tempo
+-88me9bBzrk_2,-88me9bBzrk,aspect_list,instruments,tablas,1,tablas
+-88me9bBzrk_2,-88me9bBzrk,aspect_list,instruments,shrutibox,1,shrutibox
+-88me9bBzrk_2,-88me9bBzrk,aspect_list,instruments,bansuri flute,1,bansuri flute
+-88me9bBzrk_3,-88me9bBzrk,caption,tempo,fast,1,fast
+-88me9bBzrk_3,-88me9bBzrk,caption,instruments,bansuri flute,1,bansuri flute
+-88me9bBzrk_3,-88me9bBzrk,caption,instruments,tablas,1,tablas
+-88me9bBzrk_3,-88me9bBzrk,caption,instruments,shrutibox,1,shrutibox
+-88me9bBzrk_4,-88me9bBzrk,caption,tempo,fast,1,fast
+-88me9bBzrk_4,-88me9bBzrk,caption,instruments,bansuri flute,1,bansuri flute
+-88me9bBzrk_4,-88me9bBzrk,caption,instruments,tablas,1,tablas
+-88me9bBzrk_4,-88me9bBzrk,caption,instruments,shrutibox,1,shrutibox
+-ByoSbgzr4M_1,-ByoSbgzr4M,aspect_list,tempo,fast,1,fast
+-ByoSbgzr4M_1,-ByoSbgzr4M,aspect_list,instruments,electric guitar,1,electric guitar
+-ByoSbgzr4M_1,-ByoSbgzr4M,aspect_list,instruments,stringed instrument,1,stringed instrument
+-ByoSbgzr4M_1,-ByoSbgzr4M,aspect_list,mood,vibrato,1,vibrato
+-ByoSbgzr4M_1,-ByoSbgzr4M,aspect_list,mood,sonic power,1,sonic power
+-ByoSbgzr4M_1,-ByoSbgzr4M,aspect_list,mood,amplified guitar,1,amplified guitar
+-ByoSbgzr4M_1,-ByoSbgzr4M,aspect_list,mood,rapid,1,rapid
+-ByoSbgzr4M_1,-ByoSbgzr4M,aspect_list,mood,vigorous,1,vigorous
+-ByoSbgzr4M_1,-ByoSbgzr4M,aspect_list,mood,dexterous,1,dexterous
+-ByoSbgzr4M_1,-ByoSbgzr4M,aspect_list,mood,skilled,1,skilled
+-ByoSbgzr4M_1,-ByoSbgzr4M,aspect_list,mood,practice,1,practice
+-ByoSbgzr4M_1,-ByoSbgzr4M,aspect_list,mood,intense,1,intense
+-ByoSbgzr4M_1,-ByoSbgzr4M,aspect_list,genre,rock,1,rock
+-ByoSbgzr4M_1,-ByoSbgzr4M,aspect_list,genre,hard rock,1,hard rock
+-ByoSbgzr4M_1,-ByoSbgzr4M,aspect_list,other,home recording,1,home recording
+-ByoSbgzr4M_2,-ByoSbgzr4M,aspect_list,tempo,fast,1,fast
+-ByoSbgzr4M_2,-ByoSbgzr4M,aspect_list,instruments,electric guitar,1,electric guitar
+-ByoSbgzr4M_2,-ByoSbgzr4M,aspect_list,instruments,stringed instrument,1,stringed instrument
+-ByoSbgzr4M_2,-ByoSbgzr4M,aspect_list,mood,vibrato,1,vibrato
+-ByoSbgzr4M_2,-ByoSbgzr4M,aspect_list,mood,sonic power,1,sonic power
+-ByoSbgzr4M_2,-ByoSbgzr4M,aspect_list,mood,amplified guitar,1,amplified guitar
+-ByoSbgzr4M_2,-ByoSbgzr4M,aspect_list,mood,rapid,1,rapid
+-ByoSbgzr4M_2,-ByoSbgzr4M,aspect_list,mood,vigorous,1,vigorous
+-ByoSbgzr4M_2,-ByoSbgzr4M,aspect_list,mood,dexterous,1,dexterous
+-ByoSbgzr4M_2,-ByoSbgzr4M,aspect_list,mood,skilled,1,skilled
+-ByoSbgzr4M_2,-ByoSbgzr4M,aspect_list,mood,practice,1,practice
+-ByoSbgzr4M_2,-ByoSbgzr4M,aspect_list,mood,intense,1,intense
+-ByoSbgzr4M_2,-ByoSbgzr4M,aspect_list,genre,rock,1,rock
+-ByoSbgzr4M_2,-ByoSbgzr4M,aspect_list,genre,hard rock,1,hard rock
+-ByoSbgzr4M_2,-ByoSbgzr4M,aspect_list,other,home recording,1,home recording
+-ByoSbgzr4M_3,-ByoSbgzr4M,caption,tempo,fast,1,fast
+-ByoSbgzr4M_3,-ByoSbgzr4M,caption,instruments,guitar,1,electronic guitar instrumental
+-ByoSbgzr4M_3,-ByoSbgzr4M,caption,mood,intense and vigorous,1,intense and vigorous
+-ByoSbgzr4M_4,-ByoSbgzr4M,caption,tempo,fast,1,fast
+-ByoSbgzr4M_4,-ByoSbgzr4M,caption,instruments,guitar,1,electronic guitar instrumental
+-ByoSbgzr4M_4,-ByoSbgzr4M,caption,mood,intense and vigorous,1,intense and vigorous
+-FFx68qSAuY_1,-FFx68qSAuY,aspect_list,genre,punk rock,1,punk rock
+-FFx68qSAuY_1,-FFx68qSAuY,aspect_list,genre,gothic rock,1,gothic rock
+-FFx68qSAuY_1,-FFx68qSAuY,aspect_list,vocals,male vocals,-1,male vocals
+-FFx68qSAuY_1,-FFx68qSAuY,aspect_list,mood,grunt-like singing,1,grunt-like singing
+-FFx68qSAuY_1,-FFx68qSAuY,aspect_list,instruments,electric guitar,1,electric guitar
+-FFx68qSAuY_1,-FFx68qSAuY,aspect_list,instruments,bass guitar,1,bass guitar
+-FFx68qSAuY_1,-FFx68qSAuY,aspect_list,instruments,acoustic guitar,1,acoustic guitar
+-FFx68qSAuY_1,-FFx68qSAuY,aspect_list,mood,hard-hitting,1,hard-hitting
+-FFx68qSAuY_1,-FFx68qSAuY,aspect_list,mood,aggressive,1,aggressive
+-FFx68qSAuY_2,-FFx68qSAuY,aspect_list,genre,punk rock,1,punk rock
+-FFx68qSAuY_2,-FFx68qSAuY,aspect_list,genre,gothic rock,1,gothic rock
+-FFx68qSAuY_2,-FFx68qSAuY,aspect_list,vocals,male vocals,-1,male vocals
+-FFx68qSAuY_2,-FFx68qSAuY,aspect_list,mood,grunt-like singing,1,grunt-like singing
+-FFx68qSAuY_2,-FFx68qSAuY,aspect_list,instruments,electric guitar,1,electric guitar
+-FFx68qSAuY_2,-FFx68qSAuY,aspect_list,instruments,bass guitar,1,bass guitar
+-FFx68qSAuY_2,-FFx68qSAuY,aspect_list,instruments,acoustic guitar,1,acoustic guitar
+-FFx68qSAuY_2,-FFx68qSAuY,aspect_list,mood,hard-hitting,1,hard-hitting
+-FFx68qSAuY_2,-FFx68qSAuY,aspect_list,mood,aggressive,1,aggressive
+-FFx68qSAuY_3,-FFx68qSAuY,caption,genre,punk rock,1,punk rock
+-FFx68qSAuY_3,-FFx68qSAuY,caption,vocals,male vocals singing in a grunt-like manner,-1,male vocals singing in a grunt-like manner
+-FFx68qSAuY_3,-FFx68qSAuY,caption,instruments,electric guitar,1,melody is being played by an electric guitar
+-FFx68qSAuY_3,-FFx68qSAuY,caption,instruments,bass guitar,1,plays in the background
+-FFx68qSAuY_4,-FFx68qSAuY,caption,genre,punk rock,1,punk rock
+-FFx68qSAuY_4,-FFx68qSAuY,caption,vocals,male vocals singing in a grunt-like manner,-1,male vocals singing in a grunt-like manner
+-FFx68qSAuY_4,-FFx68qSAuY,caption,instruments,electric guitar,1,melody is being played by an electric guitar
+-FFx68qSAuY_4,-FFx68qSAuY,caption,instruments,bass guitar,1,plays in the background
+-M-6VinyMiY_1,-M-6VinyMiY,aspect_list,genre,rock,1,rock
+-M-6VinyMiY_1,-M-6VinyMiY,aspect_list,vocals,flat male vocal,-1,flat male vocal
+-M-6VinyMiY_1,-M-6VinyMiY,aspect_list,instruments,groovy bass guitar,1,groovy bass guitar
+-M-6VinyMiY_1,-M-6VinyMiY,aspect_list,instruments,sustained electric guitar melody,1,sustained electric guitar melody
+-M-6VinyMiY_1,-M-6VinyMiY,aspect_list,instruments,arpeggiated electric guitar melody,1,arpeggiated electric guitar melody
+-M-6VinyMiY_1,-M-6VinyMiY,aspect_list,mood,easygoing,1,easygoing
+-M-6VinyMiY_1,-M-6VinyMiY,aspect_list,mood,emotional,1,emotional
+-M-6VinyMiY_2,-M-6VinyMiY,aspect_list,genre,rock,1,rock
+-M-6VinyMiY_2,-M-6VinyMiY,aspect_list,vocals,flat male vocal,-1,flat male vocal
+-M-6VinyMiY_2,-M-6VinyMiY,aspect_list,instruments,groovy bass guitar,1,groovy bass guitar
+-M-6VinyMiY_2,-M-6VinyMiY,aspect_list,instruments,sustained electric guitar melody,1,sustained electric guitar melody
+-M-6VinyMiY_2,-M-6VinyMiY,aspect_list,instruments,arpeggiated electric guitar melody,1,arpeggiated electric guitar melody
+-M-6VinyMiY_2,-M-6VinyMiY,aspect_list,mood,easygoing,1,easygoing
+-M-6VinyMiY_2,-M-6VinyMiY,aspect_list,mood,emotional,1,emotional
+-M-6VinyMiY_3,-M-6VinyMiY,caption,genre,rock,1,rock
+-M-6VinyMiY_3,-M-6VinyMiY,caption,vocals,flat male vocal singing,-1,flat male vocal singing
+-M-6VinyMiY_3,-M-6VinyMiY,caption,instruments,electric guitar melodies,1,electric guitar melodies
+-M-6VinyMiY_3,-M-6VinyMiY,caption,other,snappy rimshots,1,snappy rimshots
+-M-6VinyMiY_3,-M-6VinyMiY,caption,other,soft kick,1,soft kick
+-M-6VinyMiY_4,-M-6VinyMiY,caption,genre,rock,1,rock
+-M-6VinyMiY_4,-M-6VinyMiY,caption,vocals,flat male vocal singing,-1,flat male vocal singing
+-M-6VinyMiY_4,-M-6VinyMiY,caption,instruments,electric guitar melodies,1,electric guitar melodies
+-M-6VinyMiY_4,-M-6VinyMiY,caption,other,snappy rimshots,1,snappy rimshots
+-M-6VinyMiY_4,-M-6VinyMiY,caption,other,soft kick,1,soft kick
+-Q9MTRXS4bE_1,-Q9MTRXS4bE,aspect_list,tempo,fast,1,fast
+-Q9MTRXS4bE_1,-Q9MTRXS4bE,aspect_list,mood,happy,1,happy
+-Q9MTRXS4bE_1,-Q9MTRXS4bE,aspect_list,mood,perky,1,perky
+-Q9MTRXS4bE_1,-Q9MTRXS4bE,aspect_list,mood,punchy,1,punchy
+-Q9MTRXS4bE_1,-Q9MTRXS4bE,aspect_list,other,background sounds super imposed by music,1,background sounds super imposed by music
+-Q9MTRXS4bE_1,-Q9MTRXS4bE,aspect_list,instruments,digital pads,1,digital pads
+-Q9MTRXS4bE_1,-Q9MTRXS4bE,aspect_list,mood,lively,1,lively
+-Q9MTRXS4bE_1,-Q9MTRXS4bE,aspect_list,instruments,synthesised violins,1,synthesised violins
+-Q9MTRXS4bE_1,-Q9MTRXS4bE,aspect_list,mood,upbeat,1,upbeat
+-Q9MTRXS4bE_1,-Q9MTRXS4bE,aspect_list,instruments,synthesiser arrangements,1,synthesiser arrangements
+-Q9MTRXS4bE_1,-Q9MTRXS4bE,aspect_list,mood,lively piano harmony,1,lively piano harmony
+-Q9MTRXS4bE_2,-Q9MTRXS4bE,aspect_list,tempo,fast,1,fast
+-Q9MTRXS4bE_2,-Q9MTRXS4bE,aspect_list,mood,happy,1,happy
+-Q9MTRXS4bE_2,-Q9MTRXS4bE,aspect_list,mood,perky,1,perky
+-Q9MTRXS4bE_2,-Q9MTRXS4bE,aspect_list,mood,punchy,1,punchy
+-Q9MTRXS4bE_2,-Q9MTRXS4bE,aspect_list,other,background sounds super imposed by music,1,background sounds super imposed by music
+-Q9MTRXS4bE_2,-Q9MTRXS4bE,aspect_list,instruments,digital pads,1,digital pads
+-Q9MTRXS4bE_2,-Q9MTRXS4bE,aspect_list,mood,lively,1,lively
+-Q9MTRXS4bE_2,-Q9MTRXS4bE,aspect_list,instruments,synthesised violins,1,synthesised violins
+-Q9MTRXS4bE_2,-Q9MTRXS4bE,aspect_list,mood,upbeat,1,upbeat
+-Q9MTRXS4bE_2,-Q9MTRXS4bE,aspect_list,instruments,synthesiser arrangements,1,synthesiser arrangements
+-Q9MTRXS4bE_2,-Q9MTRXS4bE,aspect_list,mood,lively piano harmony,1,lively piano harmony
+-Q9MTRXS4bE_3,-Q9MTRXS4bE,caption,tempo,fast,1,spirited
+-Q9MTRXS4bE_3,-Q9MTRXS4bE,caption,instruments,piano,1,Piano harmony
+-Q9MTRXS4bE_3,-Q9MTRXS4bE,caption,instruments,synthesiser,1,synthesiser arrangements
+-Q9MTRXS4bE_3,-Q9MTRXS4bE,caption,instruments,synthesised violins,1,synthesised violins
+-Q9MTRXS4bE_3,-Q9MTRXS4bE,caption,instruments,rhythmic digital drums,1,rhythmic digital drums
+-Q9MTRXS4bE_3,-Q9MTRXS4bE,caption,vocals,funky bass lines,-1,funky bass lines
+-Q9MTRXS4bE_3,-Q9MTRXS4bE,caption,other,electronic sounds,1,electronic sounds
+-Q9MTRXS4bE_4,-Q9MTRXS4bE,caption,tempo,fast,1,spirited
+-Q9MTRXS4bE_4,-Q9MTRXS4bE,caption,instruments,piano,1,Piano harmony
+-Q9MTRXS4bE_4,-Q9MTRXS4bE,caption,instruments,synthesiser,1,synthesiser arrangements
+-Q9MTRXS4bE_4,-Q9MTRXS4bE,caption,instruments,synthesised violins,1,synthesised violins
+-Q9MTRXS4bE_4,-Q9MTRXS4bE,caption,instruments,rhythmic digital drums,1,rhythmic digital drums
+-Q9MTRXS4bE_4,-Q9MTRXS4bE,caption,vocals,funky bass lines,-1,funky bass lines
+-Q9MTRXS4bE_4,-Q9MTRXS4bE,caption,other,electronic sounds,1,electronic sounds
+-T4GeTHKtJQ_1,-T4GeTHKtJQ,aspect_list,genre,rock,1,rock
+-T4GeTHKtJQ_1,-T4GeTHKtJQ,aspect_list,mood,energetic,1,energetic
+-T4GeTHKtJQ_1,-T4GeTHKtJQ,aspect_list,instruments,wide electric guitar melodies,1,wide electric guitar melodies
+-T4GeTHKtJQ_1,-T4GeTHKtJQ,aspect_list,instruments,distorted bass guitar,1,distorted bass guitar
+-T4GeTHKtJQ_1,-T4GeTHKtJQ,aspect_list,other,compilation,1,compilation
+-T4GeTHKtJQ_1,-T4GeTHKtJQ,aspect_list,instruments,punchy kick,1,punchy kick
+-T4GeTHKtJQ_1,-T4GeTHKtJQ,aspect_list,instruments,crash cymbal,1,crash cymbal
+-T4GeTHKtJQ_1,-T4GeTHKtJQ,aspect_list,instruments,shimmering hi hats,1,shimmering hi hats
+-T4GeTHKtJQ_1,-T4GeTHKtJQ,aspect_list,vocals,harmonizing male vocals,-1,harmonizing male vocals
+-T4GeTHKtJQ_2,-T4GeTHKtJQ,aspect_list,genre,rock,1,rock
+-T4GeTHKtJQ_2,-T4GeTHKtJQ,aspect_list,mood,energetic,1,energetic
+-T4GeTHKtJQ_2,-T4GeTHKtJQ,aspect_list,instruments,wide electric guitar melodies,1,wide electric guitar melodies
+-T4GeTHKtJQ_2,-T4GeTHKtJQ,aspect_list,instruments,distorted bass guitar,1,distorted bass guitar
+-T4GeTHKtJQ_2,-T4GeTHKtJQ,aspect_list,other,compilation,1,compilation
+-T4GeTHKtJQ_2,-T4GeTHKtJQ,aspect_list,instruments,punchy kick,1,punchy kick
+-T4GeTHKtJQ_2,-T4GeTHKtJQ,aspect_list,instruments,crash cymbal,1,crash cymbal
+-T4GeTHKtJQ_2,-T4GeTHKtJQ,aspect_list,instruments,shimmering hi hats,1,shimmering hi hats
+-T4GeTHKtJQ_2,-T4GeTHKtJQ,aspect_list,vocals,harmonizing male vocals,-1,harmonizing male vocals
+-T4GeTHKtJQ_3,-T4GeTHKtJQ,caption,tempo,energetic,1,energetic
+-T4GeTHKtJQ_3,-T4GeTHKtJQ,caption,instruments,punchy kicks,1,punchy kicks
+-T4GeTHKtJQ_3,-T4GeTHKtJQ,caption,instruments,wide electric guitar melodies,1,wide electric guitar melodies
+-T4GeTHKtJQ_3,-T4GeTHKtJQ,caption,instruments,distorted bass guitar,1,distorted bass guitar
+-T4GeTHKtJQ_3,-T4GeTHKtJQ,caption,instruments,crash cymbals,1,crash cymbals
+-T4GeTHKtJQ_3,-T4GeTHKtJQ,caption,instruments,shimmering hi hats,1,shimmering hi hats
+-T4GeTHKtJQ_4,-T4GeTHKtJQ,caption,tempo,energetic,1,energetic
+-T4GeTHKtJQ_4,-T4GeTHKtJQ,caption,instruments,punchy kicks,1,punchy kicks
+-T4GeTHKtJQ_4,-T4GeTHKtJQ,caption,instruments,wide electric guitar melodies,1,wide electric guitar melodies
+-T4GeTHKtJQ_4,-T4GeTHKtJQ,caption,instruments,distorted bass guitar,1,distorted bass guitar
+-T4GeTHKtJQ_4,-T4GeTHKtJQ,caption,instruments,crash cymbals,1,crash cymbals
+-T4GeTHKtJQ_4,-T4GeTHKtJQ,caption,instruments,shimmering hi hats,1,shimmering hi hats
+-Vo4CAMX26U_1,-Vo4CAMX26U,aspect_list,mood,harsh,1,harsh
+-Vo4CAMX26U_1,-Vo4CAMX26U,aspect_list,mood,loud,1,loud
+-Vo4CAMX26U_1,-Vo4CAMX26U,aspect_list,other,nature atmosphere sound effect,1,nature atmosphere sound effect
+-Vo4CAMX26U_1,-Vo4CAMX26U,aspect_list,other,birds chirping,1,birds chirping
+-Vo4CAMX26U_1,-Vo4CAMX26U,aspect_list,other,water flowing sound effect,1,water flowing sound effect
+-Vo4CAMX26U_2,-Vo4CAMX26U,aspect_list,mood,harsh,1,harsh
+-Vo4CAMX26U_2,-Vo4CAMX26U,aspect_list,mood,loud,1,loud
+-Vo4CAMX26U_2,-Vo4CAMX26U,aspect_list,other,nature atmosphere sound effect,1,nature atmosphere sound effect
+-Vo4CAMX26U_2,-Vo4CAMX26U,aspect_list,other,birds chirping,1,birds chirping
+-Vo4CAMX26U_2,-Vo4CAMX26U,aspect_list,other,water flowing sound effect,1,water flowing sound effect
+-Vo4CAMX26U_3,-Vo4CAMX26U,caption,vocals,low windpipe vocal sound,-1,low windpipe vocal sound
+-Vo4CAMX26U_3,-Vo4CAMX26U,caption,mood,harsh and loud,1,harsh and loud
+-Vo4CAMX26U_4,-Vo4CAMX26U,caption,vocals,low windpipe vocal sound,-1,low windpipe vocal sound
+-Vo4CAMX26U_4,-Vo4CAMX26U,caption,mood,harsh and loud,1,harsh and loud
+-YIT4HBM__g_1,-YIT4HBM__g,aspect_list,mood,ethereal,1,ethereal
+-YIT4HBM__g_1,-YIT4HBM__g,aspect_list,mood,angelic,1,angelic
+-YIT4HBM__g_1,-YIT4HBM__g,aspect_list,mood,celestial,1,celestial
+-YIT4HBM__g_1,-YIT4HBM__g,aspect_list,vocals,female singer,1,female singer
+-YIT4HBM__g_1,-YIT4HBM__g,aspect_list,vocals,soprano,1,soprano
+-YIT4HBM__g_1,-YIT4HBM__g,aspect_list,vocals,alto,1,alto
+-YIT4HBM__g_1,-YIT4HBM__g,aspect_list,vocals,high notes,1,high notes
+-YIT4HBM__g_1,-YIT4HBM__g,aspect_list,mood,melodic,1,melodic
+-YIT4HBM__g_1,-YIT4HBM__g,aspect_list,mood,whirring sound,1,whirring sound
+-YIT4HBM__g_1,-YIT4HBM__g,aspect_list,mood,sound of chatter,1,sound of chatter
+-YIT4HBM__g_1,-YIT4HBM__g,aspect_list,mood,rustling,1,rustling
+-YIT4HBM__g_1,-YIT4HBM__g,aspect_list,other,no instruments,-1,no instruments
+-YIT4HBM__g_2,-YIT4HBM__g,aspect_list,mood,ethereal,1,ethereal
+-YIT4HBM__g_2,-YIT4HBM__g,aspect_list,mood,angelic,1,angelic
+-YIT4HBM__g_2,-YIT4HBM__g,aspect_list,mood,celestial,1,celestial
+-YIT4HBM__g_2,-YIT4HBM__g,aspect_list,vocals,female singer,1,female singer
+-YIT4HBM__g_2,-YIT4HBM__g,aspect_list,vocals,soprano,1,soprano
+-YIT4HBM__g_2,-YIT4HBM__g,aspect_list,vocals,alto,1,alto
+-YIT4HBM__g_2,-YIT4HBM__g,aspect_list,vocals,high notes,1,high notes
+-YIT4HBM__g_2,-YIT4HBM__g,aspect_list,mood,melodic,1,melodic
+-YIT4HBM__g_2,-YIT4HBM__g,aspect_list,mood,whirring sound,1,whirring sound
+-YIT4HBM__g_2,-YIT4HBM__g,aspect_list,mood,sound of chatter,1,sound of chatter
+-YIT4HBM__g_2,-YIT4HBM__g,aspect_list,mood,rustling,1,rustling
+-YIT4HBM__g_2,-YIT4HBM__g,aspect_list,other,no instruments,-1,no instruments
+-YIT4HBM__g_3,-YIT4HBM__g,caption,mood,mellifluous,1,mellifluous
+-YIT4HBM__g_3,-YIT4HBM__g,caption,vocals,soprano,1,soprano
+-YIT4HBM__g_3,-YIT4HBM__g,caption,vocals,alto,1,alto choral harmony
+-YIT4HBM__g_3,-YIT4HBM__g,caption,mood,slow,1,slow
+-YIT4HBM__g_3,-YIT4HBM__g,caption,other,rustling,1,rustling
+-YIT4HBM__g_3,-YIT4HBM__g,caption,other,whirring,1,whirring
+-YIT4HBM__g_3,-YIT4HBM__g,caption,other,scuttling,1,scuttling
+-YIT4HBM__g_3,-YIT4HBM__g,caption,other,people talking,1,people talking
+-YIT4HBM__g_4,-YIT4HBM__g,caption,mood,mellifluous,1,mellifluous
+-YIT4HBM__g_4,-YIT4HBM__g,caption,vocals,soprano,1,soprano
+-YIT4HBM__g_4,-YIT4HBM__g,caption,vocals,alto,1,alto choral harmony
+-YIT4HBM__g_4,-YIT4HBM__g,caption,mood,slow,1,slow
+-YIT4HBM__g_4,-YIT4HBM__g,caption,other,rustling,1,rustling
+-YIT4HBM__g_4,-YIT4HBM__g,caption,other,whirring,1,whirring
+-YIT4HBM__g_4,-YIT4HBM__g,caption,other,scuttling,1,scuttling
+-YIT4HBM__g_4,-YIT4HBM__g,caption,other,people talking,1,people talking
+-cQ-jUTEgck_1,-cQ-jUTEgck,aspect_list,genre,southern rock,1,southern rock
+-cQ-jUTEgck_1,-cQ-jUTEgck,aspect_list,genre,blues rock,1,blues rock
+-cQ-jUTEgck_1,-cQ-jUTEgck,aspect_list,mood,groovy,1,groovy
+-cQ-jUTEgck_1,-cQ-jUTEgck,aspect_list,instruments,electric guitar,1,electric guitar
+-cQ-jUTEgck_1,-cQ-jUTEgck,aspect_list,instruments,guitar solo,1,guitar solo
+-cQ-jUTEgck_1,-cQ-jUTEgck,aspect_list,instruments,keyboard,1,keyboard
+-cQ-jUTEgck_1,-cQ-jUTEgck,aspect_list,instruments,bass guitar,1,bass guitar
+-cQ-jUTEgck_1,-cQ-jUTEgck,aspect_list,instruments,acoustic drums,1,acoustic drums
+-cQ-jUTEgck_1,-cQ-jUTEgck,aspect_list,other,live performance,1,live performance
+-cQ-jUTEgck_2,-cQ-jUTEgck,aspect_list,genre,southern rock,1,southern rock
+-cQ-jUTEgck_2,-cQ-jUTEgck,aspect_list,genre,blues rock,1,blues rock
+-cQ-jUTEgck_2,-cQ-jUTEgck,aspect_list,mood,groovy,1,groovy
+-cQ-jUTEgck_2,-cQ-jUTEgck,aspect_list,instruments,electric guitar,1,electric guitar
+-cQ-jUTEgck_2,-cQ-jUTEgck,aspect_list,instruments,guitar solo,1,guitar solo
+-cQ-jUTEgck_2,-cQ-jUTEgck,aspect_list,instruments,keyboard,1,keyboard
+-cQ-jUTEgck_2,-cQ-jUTEgck,aspect_list,instruments,bass guitar,1,bass guitar
+-cQ-jUTEgck_2,-cQ-jUTEgck,aspect_list,instruments,acoustic drums,1,acoustic drums
+-cQ-jUTEgck_2,-cQ-jUTEgck,aspect_list,other,live performance,1,live performance
+-cQ-jUTEgck_3,-cQ-jUTEgck,caption,genre,southern rock,1,southern rock
+-cQ-jUTEgck_3,-cQ-jUTEgck,caption,instruments,electric guitar,1,electric guitar playing a blues solo
+-cQ-jUTEgck_3,-cQ-jUTEgck,caption,instruments,bass guitar,1,bass guitar playing in the background
+-cQ-jUTEgck_3,-cQ-jUTEgck,caption,instruments,acoustic drum,1,the rhythm is being played by the acoustic drum
+-cQ-jUTEgck_4,-cQ-jUTEgck,caption,genre,southern rock,1,southern rock
+-cQ-jUTEgck_4,-cQ-jUTEgck,caption,instruments,electric guitar,1,electric guitar playing a blues solo
+-cQ-jUTEgck_4,-cQ-jUTEgck,caption,instruments,bass guitar,1,bass guitar playing in the background
+-cQ-jUTEgck_4,-cQ-jUTEgck,caption,instruments,acoustic drum,1,the rhythm is being played by the acoustic drum
+-fxh7jAJR8U_1,-fxh7jAJR8U,aspect_list,genre,boy band,1,boy band
+-fxh7jAJR8U_1,-fxh7jAJR8U,aspect_list,instruments,male singers,1,male singers
+-fxh7jAJR8U_1,-fxh7jAJR8U,aspect_list,mood,romantic,1,romantic
+-fxh7jAJR8U_1,-fxh7jAJR8U,aspect_list,tempo,medium,1,medium tempo
+-fxh7jAJR8U_1,-fxh7jAJR8U,aspect_list,instruments,keyboard accompaniment,1,keyboard accompaniment
+-fxh7jAJR8U_1,-fxh7jAJR8U,aspect_list,instruments,steady drumming rhythm,1,steady drumming rhythm
+-fxh7jAJR8U_1,-fxh7jAJR8U,aspect_list,instruments,steady bass line,1,steady bass line
+-fxh7jAJR8U_1,-fxh7jAJR8U,aspect_list,instruments,tambourine percussions,1,tambourine percussions
+-fxh7jAJR8U_1,-fxh7jAJR8U,aspect_list,mood,love song,1,love song
+-fxh7jAJR8U_2,-fxh7jAJR8U,aspect_list,genre,boy band,1,boy band
+-fxh7jAJR8U_2,-fxh7jAJR8U,aspect_list,instruments,male singers,1,male singers
+-fxh7jAJR8U_2,-fxh7jAJR8U,aspect_list,mood,romantic,1,romantic
+-fxh7jAJR8U_2,-fxh7jAJR8U,aspect_list,tempo,medium,1,medium tempo
+-fxh7jAJR8U_2,-fxh7jAJR8U,aspect_list,instruments,keyboard accompaniment,1,keyboard accompaniment
+-fxh7jAJR8U_2,-fxh7jAJR8U,aspect_list,instruments,steady drumming rhythm,1,steady drumming rhythm
+-fxh7jAJR8U_2,-fxh7jAJR8U,aspect_list,instruments,steady bass line,1,steady bass line
+-fxh7jAJR8U_2,-fxh7jAJR8U,aspect_list,instruments,tambourine percussions,1,tambourine percussions
+-fxh7jAJR8U_2,-fxh7jAJR8U,aspect_list,mood,love song,1,love song
+-fxh7jAJR8U_3,-fxh7jAJR8U,caption,mood,vocal harmony,1,male singers sing this vocal harmony
+-fxh7jAJR8U_3,-fxh7jAJR8U,caption,tempo,medium,1,The tempo is medium
+-fxh7jAJR8U_4,-fxh7jAJR8U,caption,mood,vocal harmony,1,male singers sing this vocal harmony
+-fxh7jAJR8U_4,-fxh7jAJR8U,caption,tempo,medium,1,The tempo is medium
+-kpR93atgd8_1,-kpR93atgd8,aspect_list,genre,ska,1,ska
+-kpR93atgd8_1,-kpR93atgd8,aspect_list,instruments,saxophone,1,saxophone
+-kpR93atgd8_1,-kpR93atgd8,aspect_list,instruments,e-guitar,1,e-guitar
+-kpR93atgd8_1,-kpR93atgd8,aspect_list,instruments,acoustic drums,1,acoustic drums
+-kpR93atgd8_1,-kpR93atgd8,aspect_list,instruments,percussion,1,percussion
+-kpR93atgd8_1,-kpR93atgd8,aspect_list,instruments,keys,1,keys
+-kpR93atgd8_1,-kpR93atgd8,aspect_list,instruments,e-bass,1,e-bass
+-kpR93atgd8_1,-kpR93atgd8,aspect_list,tempo,fast,1,fast
+-kpR93atgd8_1,-kpR93atgd8,aspect_list,mood,uplifting energy,1,uplifting energy
+-kpR93atgd8_2,-kpR93atgd8,aspect_list,genre,ska,1,ska
+-kpR93atgd8_2,-kpR93atgd8,aspect_list,instruments,saxophone,1,saxophone
+-kpR93atgd8_2,-kpR93atgd8,aspect_list,instruments,e-guitar,1,e-guitar
+-kpR93atgd8_2,-kpR93atgd8,aspect_list,instruments,acoustic drums,1,acoustic drums
+-kpR93atgd8_2,-kpR93atgd8,aspect_list,instruments,percussion,1,percussion
+-kpR93atgd8_2,-kpR93atgd8,aspect_list,instruments,keys,1,keys
+-kpR93atgd8_2,-kpR93atgd8,aspect_list,instruments,e-bass,1,e-bass
+-kpR93atgd8_2,-kpR93atgd8,aspect_list,tempo,fast,1,fast
+-kpR93atgd8_2,-kpR93atgd8,aspect_list,mood,uplifting energy,1,uplifting energy
+-kpR93atgd8_3,-kpR93atgd8,caption,instruments,acoustic drum,1,an acoustic drum
+-kpR93atgd8_3,-kpR93atgd8,caption,instruments,bassline,1,a bassline
+-kpR93atgd8_3,-kpR93atgd8,caption,mood,ska/reggae,1,giving the song a ska/reggae feeling
+-kpR93atgd8_3,-kpR93atgd8,caption,instruments,e-guitar,1,e-guitar strumming on the offbeat
+-kpR93atgd8_3,-kpR93atgd8,caption,instruments,keyboard,1,a keyboard
+-kpR93atgd8_3,-kpR93atgd8,caption,mood,bell-sounding chord,1,playing a bell-sounding chord
+-kpR93atgd8_4,-kpR93atgd8,caption,instruments,acoustic drum,1,an acoustic drum
+-kpR93atgd8_4,-kpR93atgd8,caption,instruments,bassline,1,a bassline
+-kpR93atgd8_4,-kpR93atgd8,caption,mood,ska/reggae,1,giving the song a ska/reggae feeling
+-kpR93atgd8_4,-kpR93atgd8,caption,instruments,e-guitar,1,e-guitar strumming on the offbeat
+-kpR93atgd8_4,-kpR93atgd8,caption,instruments,keyboard,1,a keyboard
+-kpR93atgd8_4,-kpR93atgd8,caption,mood,bell-sounding chord,1,playing a bell-sounding chord
+-nlkWWphiaM_1,-nlkWWphiaM,aspect_list,vocals,fruity male vocal,-1,fruity male vocal
+-nlkWWphiaM_1,-nlkWWphiaM,aspect_list,instruments,accordion melody,1,accordion melody
+-nlkWWphiaM_1,-nlkWWphiaM,aspect_list,mood,emotional,1,emotional
+-nlkWWphiaM_1,-nlkWWphiaM,aspect_list,mood,hopeful,1,hopeful
+-nlkWWphiaM_2,-nlkWWphiaM,aspect_list,vocals,fruity male vocal,-1,fruity male vocal
+-nlkWWphiaM_2,-nlkWWphiaM,aspect_list,instruments,accordion melody,1,accordion melody
+-nlkWWphiaM_2,-nlkWWphiaM,aspect_list,mood,emotional,1,emotional
+-nlkWWphiaM_2,-nlkWWphiaM,aspect_list,mood,hopeful,1,hopeful
+-nlkWWphiaM_3,-nlkWWphiaM,caption,vocals,fruity male vocal singing,-1,fruity male vocal singing
+-nlkWWphiaM_3,-nlkWWphiaM,caption,instruments,accordion melody,1,accordion melody
+-nlkWWphiaM_3,-nlkWWphiaM,caption,instruments,acoustic rhythm guitar chords,1,acoustic rhythm guitar chords
+-nlkWWphiaM_3,-nlkWWphiaM,caption,other,shimmering bells,1,shimmering bells
+-nlkWWphiaM_4,-nlkWWphiaM,caption,vocals,fruity male vocal singing,-1,fruity male vocal singing
+-nlkWWphiaM_4,-nlkWWphiaM,caption,instruments,accordion melody,1,accordion melody
+-nlkWWphiaM_4,-nlkWWphiaM,caption,instruments,acoustic rhythm guitar chords,1,acoustic rhythm guitar chords
+-nlkWWphiaM_4,-nlkWWphiaM,caption,other,shimmering bells,1,shimmering bells
+-r7iz-9v9bA_1,-r7iz-9v9bA,aspect_list,mood,fantasy,1,fantasy song
+-r7iz-9v9bA_1,-r7iz-9v9bA,aspect_list,genre,opera,1,opera song
+-r7iz-9v9bA_1,-r7iz-9v9bA,aspect_list,vocals,female,1,female voice
+-r7iz-9v9bA_1,-r7iz-9v9bA,aspect_list,instruments,string,1,string section
+-r7iz-9v9bA_1,-r7iz-9v9bA,aspect_list,instruments,bass,1,bass
+-r7iz-9v9bA_1,-r7iz-9v9bA,aspect_list,instruments,muted guitar,1,muted guitar
+-r7iz-9v9bA_1,-r7iz-9v9bA,aspect_list,tempo,slow,-1,slow
+-r7iz-9v9bA_2,-r7iz-9v9bA,aspect_list,mood,fantasy,1,fantasy song
+-r7iz-9v9bA_2,-r7iz-9v9bA,aspect_list,genre,opera,1,opera song
+-r7iz-9v9bA_2,-r7iz-9v9bA,aspect_list,vocals,female,1,female voice
+-r7iz-9v9bA_2,-r7iz-9v9bA,aspect_list,instruments,string,1,string section
+-r7iz-9v9bA_2,-r7iz-9v9bA,aspect_list,instruments,bass,1,bass
+-r7iz-9v9bA_2,-r7iz-9v9bA,aspect_list,instruments,muted guitar,1,muted guitar
+-r7iz-9v9bA_2,-r7iz-9v9bA,aspect_list,tempo,slow,-1,slow
+-r7iz-9v9bA_3,-r7iz-9v9bA,caption,mood,opera style,1,This song features a female voice singing in opera style
+-r7iz-9v9bA_3,-r7iz-9v9bA,caption,vocals,vocables,1,using only vocables and no words.
+-r7iz-9v9bA_3,-r7iz-9v9bA,caption,instruments,violins,1,accompanied by violins playing eighth note patterns
+-r7iz-9v9bA_3,-r7iz-9v9bA,caption,tempo,unchanged,-1,This is accompanied by violins playing eighth note patterns that change according to the chords being played.
+-r7iz-9v9bA_4,-r7iz-9v9bA,caption,mood,opera style,1,This song features a female voice singing in opera style
+-r7iz-9v9bA_4,-r7iz-9v9bA,caption,vocals,vocables,1,using only vocables and no words.
+-r7iz-9v9bA_4,-r7iz-9v9bA,caption,instruments,violins,1,accompanied by violins playing eighth note patterns
+-r7iz-9v9bA_4,-r7iz-9v9bA,caption,tempo,unchanged,-1,This is accompanied by violins playing eighth note patterns that change according to the chords being played.
+-tmY1GEH3_Y_1,-tmY1GEH3_Y,aspect_list,genre,pop,1,pop
+-tmY1GEH3_Y_1,-tmY1GEH3_Y,aspect_list,vocals,echoing male vocal,1,echoing male vocal
+-tmY1GEH3_Y_1,-tmY1GEH3_Y,aspect_list,instruments,punchy snare,1,punchy snare
+-tmY1GEH3_Y_1,-tmY1GEH3_Y,aspect_list,instruments,shimmering hi hats,1,shimmering hi hats
+-tmY1GEH3_Y_1,-tmY1GEH3_Y,aspect_list,instruments,punchy kick,1,punchy kick
+-tmY1GEH3_Y_1,-tmY1GEH3_Y,aspect_list,instruments,metallic percussions,1,metallic percussions
+-tmY1GEH3_Y_1,-tmY1GEH3_Y,aspect_list,instruments,synth lead melody,1,synth lead melody
+-tmY1GEH3_Y_1,-tmY1GEH3_Y,aspect_list,instruments,synth pad chords,1,synth pad chords
+-tmY1GEH3_Y_1,-tmY1GEH3_Y,aspect_list,instruments,groovy synth bass,1,groovy synth bass
+-tmY1GEH3_Y_1,-tmY1GEH3_Y,aspect_list,mood,energetic,1,energetic
+-tmY1GEH3_Y_1,-tmY1GEH3_Y,aspect_list,mood,exciting,1,exciting
+-tmY1GEH3_Y_1,-tmY1GEH3_Y,aspect_list,mood,nostalgic,1,nostalgic
+-tmY1GEH3_Y_2,-tmY1GEH3_Y,aspect_list,genre,pop,1,pop
+-tmY1GEH3_Y_2,-tmY1GEH3_Y,aspect_list,vocals,echoing male vocal,1,echoing male vocal
+-tmY1GEH3_Y_2,-tmY1GEH3_Y,aspect_list,instruments,punchy snare,1,punchy snare
+-tmY1GEH3_Y_2,-tmY1GEH3_Y,aspect_list,instruments,shimmering hi hats,1,shimmering hi hats
+-tmY1GEH3_Y_2,-tmY1GEH3_Y,aspect_list,instruments,punchy kick,1,punchy kick
+-tmY1GEH3_Y_2,-tmY1GEH3_Y,aspect_list,instruments,metallic percussions,1,metallic percussions
+-tmY1GEH3_Y_2,-tmY1GEH3_Y,aspect_list,instruments,synth lead melody,1,synth lead melody
+-tmY1GEH3_Y_2,-tmY1GEH3_Y,aspect_list,instruments,synth pad chords,1,synth pad chords
+-tmY1GEH3_Y_2,-tmY1GEH3_Y,aspect_list,instruments,groovy synth bass,1,groovy synth bass
+-tmY1GEH3_Y_2,-tmY1GEH3_Y,aspect_list,mood,energetic,1,energetic
+-tmY1GEH3_Y_2,-tmY1GEH3_Y,aspect_list,mood,exciting,1,exciting
+-tmY1GEH3_Y_2,-tmY1GEH3_Y,aspect_list,mood,nostalgic,1,nostalgic
+-tmY1GEH3_Y_3,-tmY1GEH3_Y,caption,mood,pop,1,pop
+-tmY1GEH3_Y_3,-tmY1GEH3_Y,caption,vocals,echoing male vocal,1,echoing male vocal
+-tmY1GEH3_Y_3,-tmY1GEH3_Y,caption,instruments,kick and snare hits,1,kick and snare hits
+-tmY1GEH3_Y_3,-tmY1GEH3_Y,caption,instruments,shimmering hi hats,1,shimmering hi hats
+-tmY1GEH3_Y_3,-tmY1GEH3_Y,caption,instruments,metallic percussions,1,metallic percussions
+-tmY1GEH3_Y_3,-tmY1GEH3_Y,caption,instruments,synth lead melody,1,synth lead melody
+-tmY1GEH3_Y_3,-tmY1GEH3_Y,caption,instruments,synth pad,1,synth pad
+-tmY1GEH3_Y_4,-tmY1GEH3_Y,caption,mood,pop,1,pop
+-tmY1GEH3_Y_4,-tmY1GEH3_Y,caption,vocals,echoing male vocal,1,echoing male vocal
+-tmY1GEH3_Y_4,-tmY1GEH3_Y,caption,instruments,kick and snare hits,1,kick and snare hits
+-tmY1GEH3_Y_4,-tmY1GEH3_Y,caption,instruments,shimmering hi hats,1,shimmering hi hats
+-tmY1GEH3_Y_4,-tmY1GEH3_Y,caption,instruments,metallic percussions,1,metallic percussions
+-tmY1GEH3_Y_4,-tmY1GEH3_Y,caption,instruments,synth lead melody,1,synth lead melody
+-tmY1GEH3_Y_4,-tmY1GEH3_Y,caption,instruments,synth pad,1,synth pad
+-w8maIWtnUk_1,-w8maIWtnUk,aspect_list,instruments,electric guitar,1,electric guitar
+-w8maIWtnUk_1,-w8maIWtnUk,aspect_list,mood,dreamy,1,dreamy
+-w8maIWtnUk_1,-w8maIWtnUk,aspect_list,mood,trippy,1,trippy
+-w8maIWtnUk_1,-w8maIWtnUk,aspect_list,genre,jam,1,jam
+-w8maIWtnUk_2,-w8maIWtnUk,aspect_list,instruments,electric guitar,1,electric guitar
+-w8maIWtnUk_2,-w8maIWtnUk,aspect_list,mood,dreamy,1,dreamy
+-w8maIWtnUk_2,-w8maIWtnUk,aspect_list,mood,trippy,1,trippy
+-w8maIWtnUk_2,-w8maIWtnUk,aspect_list,genre,jam,1,jam
+-w8maIWtnUk_3,-w8maIWtnUk,caption,instruments,electric guitar,1,electric guitar
+-w8maIWtnUk_3,-w8maIWtnUk,caption,tempo,jam,1,jam
+-w8maIWtnUk_3,-w8maIWtnUk,caption,mood,dreamy,1,dreamy feeling
+-w8maIWtnUk_4,-w8maIWtnUk,caption,instruments,electric guitar,1,electric guitar
+-w8maIWtnUk_4,-w8maIWtnUk,caption,tempo,jam,1,jam
+-w8maIWtnUk_4,-w8maIWtnUk,caption,mood,dreamy,1,dreamy feeling
+00M9FhCet6s_1,00M9FhCet6s,aspect_list,mood,happy,1,happy song
+00M9FhCet6s_1,00M9FhCet6s,aspect_list,genre,childrens song,1,childrens song
+00M9FhCet6s_1,00M9FhCet6s,aspect_list,vocals,male voice,1,male voice
+00M9FhCet6s_1,00M9FhCet6s,aspect_list,instruments,guitar,1,guitar
+00M9FhCet6s_1,00M9FhCet6s,aspect_list,instruments,percussion,1,percussion
+00M9FhCet6s_1,00M9FhCet6s,aspect_list,instruments,bass,1,bass
+00M9FhCet6s_1,00M9FhCet6s,aspect_list,instruments,keyboard,1,keyboard
+00M9FhCet6s_1,00M9FhCet6s,aspect_list,other,backing voices,1,backing voices
+00M9FhCet6s_1,00M9FhCet6s,aspect_list,genre,dance song,1,dance song for children
+00M9FhCet6s_1,00M9FhCet6s,aspect_list,tempo,moderate,1,moderate tempo
+00M9FhCet6s_2,00M9FhCet6s,aspect_list,mood,happy,1,happy song
+00M9FhCet6s_2,00M9FhCet6s,aspect_list,genre,childrens song,1,childrens song
+00M9FhCet6s_2,00M9FhCet6s,aspect_list,vocals,male voice,1,male voice
+00M9FhCet6s_2,00M9FhCet6s,aspect_list,instruments,guitar,1,guitar
+00M9FhCet6s_2,00M9FhCet6s,aspect_list,instruments,percussion,1,percussion
+00M9FhCet6s_2,00M9FhCet6s,aspect_list,instruments,bass,1,bass
+00M9FhCet6s_2,00M9FhCet6s,aspect_list,instruments,keyboard,1,keyboard
+00M9FhCet6s_2,00M9FhCet6s,aspect_list,other,backing voices,1,backing voices
+00M9FhCet6s_2,00M9FhCet6s,aspect_list,genre,dance song,1,dance song for children
+00M9FhCet6s_2,00M9FhCet6s,aspect_list,tempo,moderate,1,moderate tempo
+00M9FhCet6s_3,00M9FhCet6s,caption,mood,children's song,1,children's song
+00M9FhCet6s_3,00M9FhCet6s,caption,vocals,male voice singing the main melody,1,male voice singing the main melody
+00M9FhCet6s_3,00M9FhCet6s,caption,vocals,other voices singing backing vocals,1,other voices singing backing vocals
+00M9FhCet6s_3,00M9FhCet6s,caption,instruments,percussion playing a simple beat,1,percussion playing a simple beat
+00M9FhCet6s_3,00M9FhCet6s,caption,instruments,guitar strums the chords,1,guitar strums the chords
+00M9FhCet6s_4,00M9FhCet6s,caption,mood,children's song,1,children's song
+00M9FhCet6s_4,00M9FhCet6s,caption,vocals,male voice singing the main melody,1,male voice singing the main melody
+00M9FhCet6s_4,00M9FhCet6s,caption,vocals,other voices singing backing vocals,1,other voices singing backing vocals
+00M9FhCet6s_4,00M9FhCet6s,caption,instruments,percussion playing a simple beat,1,percussion playing a simple beat
+00M9FhCet6s_4,00M9FhCet6s,caption,instruments,guitar strums the chords,1,guitar strums the chords
+03z0rpIkm5g_1,03z0rpIkm5g,aspect_list,genre,reggae/dub,1,reggae/dub
+03z0rpIkm5g_1,03z0rpIkm5g,aspect_list,mood,noisy,1,noisy
+03z0rpIkm5g_1,03z0rpIkm5g,aspect_list,vocals,male,-1,flat male vocal
+03z0rpIkm5g_2,03z0rpIkm5g,aspect_list,genre,reggae/dub,1,reggae/dub
+03z0rpIkm5g_2,03z0rpIkm5g,aspect_list,mood,noisy,1,noisy
+03z0rpIkm5g_2,03z0rpIkm5g,aspect_list,vocals,male,-1,flat male vocal
+03z0rpIkm5g_3,03z0rpIkm5g,caption,mood,energetic,1,energetic
+03z0rpIkm5g_3,03z0rpIkm5g,caption,genre,reggae/dub,1,reggae/dub
+03z0rpIkm5g_3,03z0rpIkm5g,caption,instruments,808 bass,1,punchy 808 bass
+03z0rpIkm5g_3,03z0rpIkm5g,caption,instruments,snare,1,punchy snare
+03z0rpIkm5g_3,03z0rpIkm5g,caption,instruments,hi hats,1,shimmering hi hats
+03z0rpIkm5g_3,03z0rpIkm5g,caption,instruments,piano chords,1,groovy piano chords
+03z0rpIkm5g_3,03z0rpIkm5g,caption,vocals,flat male vocal,-1,flat male vocal
+03z0rpIkm5g_4,03z0rpIkm5g,caption,mood,energetic,1,energetic
+03z0rpIkm5g_4,03z0rpIkm5g,caption,genre,reggae/dub,1,reggae/dub
+03z0rpIkm5g_4,03z0rpIkm5g,caption,instruments,808 bass,1,punchy 808 bass
+03z0rpIkm5g_4,03z0rpIkm5g,caption,instruments,snare,1,punchy snare
+03z0rpIkm5g_4,03z0rpIkm5g,caption,instruments,hi hats,1,shimmering hi hats
+03z0rpIkm5g_4,03z0rpIkm5g,caption,instruments,piano chords,1,groovy piano chords
+03z0rpIkm5g_4,03z0rpIkm5g,caption,vocals,flat male vocal,-1,flat male vocal
+07-3grCQ8EU_1,07-3grCQ8EU,aspect_list,genre,polish folk music,1,polish folk music
+07-3grCQ8EU_1,07-3grCQ8EU,aspect_list,mood,festive,1,festive
+07-3grCQ8EU_1,07-3grCQ8EU,aspect_list,mood,joyful,1,joyful
+07-3grCQ8EU_1,07-3grCQ8EU,aspect_list,mood,folk dance,1,folk dance
+07-3grCQ8EU_1,07-3grCQ8EU,aspect_list,instruments,polish fiddle,1,polish fiddle
+07-3grCQ8EU_1,07-3grCQ8EU,aspect_list,instruments,mandolin,1,mandolin
+07-3grCQ8EU_1,07-3grCQ8EU,aspect_list,instruments,baraban,1,baraban
+07-3grCQ8EU_2,07-3grCQ8EU,aspect_list,genre,polish folk music,1,polish folk music
+07-3grCQ8EU_2,07-3grCQ8EU,aspect_list,mood,festive,1,festive
+07-3grCQ8EU_2,07-3grCQ8EU,aspect_list,mood,joyful,1,joyful
+07-3grCQ8EU_2,07-3grCQ8EU,aspect_list,mood,folk dance,1,folk dance
+07-3grCQ8EU_2,07-3grCQ8EU,aspect_list,instruments,polish fiddle,1,polish fiddle
+07-3grCQ8EU_2,07-3grCQ8EU,aspect_list,instruments,mandolin,1,mandolin
+07-3grCQ8EU_2,07-3grCQ8EU,aspect_list,instruments,baraban,1,baraban
+07-3grCQ8EU_3,07-3grCQ8EU,caption,mood,polish folk,1,Polish folk
+07-3grCQ8EU_3,07-3grCQ8EU,caption,instruments,polish fiddle,1,Polish fiddle
+07-3grCQ8EU_3,07-3grCQ8EU,caption,vocals,vocals,-1,instrumental
+07-3grCQ8EU_4,07-3grCQ8EU,caption,mood,polish folk,1,Polish folk
+07-3grCQ8EU_4,07-3grCQ8EU,caption,instruments,polish fiddle,1,Polish fiddle
+07-3grCQ8EU_4,07-3grCQ8EU,caption,vocals,vocals,-1,instrumental
+08u-jdwjM74_1,08u-jdwjM74,aspect_list,genre,pop,1,pop
+08u-jdwjM74_1,08u-jdwjM74,aspect_list,instruments,bass,1,bass
+08u-jdwjM74_1,08u-jdwjM74,aspect_list,instruments,synth,1,synth
+08u-jdwjM74_1,08u-jdwjM74,aspect_list,instruments,programmed percussion,1,programmed percussion
+08u-jdwjM74_1,08u-jdwjM74,aspect_list,vocals,male voice,1,male voice
+08u-jdwjM74_1,08u-jdwjM74,aspect_list,other,slow tempo,-1,slow tempo
+08u-jdwjM74_1,08u-jdwjM74,aspect_list,mood,romantic,1,romantic
+08u-jdwjM74_2,08u-jdwjM74,aspect_list,genre,pop,1,pop
+08u-jdwjM74_2,08u-jdwjM74,aspect_list,instruments,bass,1,bass
+08u-jdwjM74_2,08u-jdwjM74,aspect_list,instruments,synth,1,synth
+08u-jdwjM74_2,08u-jdwjM74,aspect_list,instruments,programmed percussion,1,programmed percussion
+08u-jdwjM74_2,08u-jdwjM74,aspect_list,vocals,male voice,1,male voice
+08u-jdwjM74_2,08u-jdwjM74,aspect_list,other,slow tempo,-1,slow tempo
+08u-jdwjM74_2,08u-jdwjM74,aspect_list,mood,romantic,1,romantic
+08u-jdwjM74_3,08u-jdwjM74,caption,mood,pop,1,pop
+08u-jdwjM74_3,08u-jdwjM74,caption,vocals,male voice singing the main melody,1,male voice singing the main melody
+08u-jdwjM74_3,08u-jdwjM74,caption,instruments,programmed percussion playing a simple beat,1,programmed percussion playing a simple beat
+08u-jdwjM74_4,08u-jdwjM74,caption,mood,pop,1,pop
+08u-jdwjM74_4,08u-jdwjM74,caption,vocals,male voice singing the main melody,1,male voice singing the main melody
+08u-jdwjM74_4,08u-jdwjM74,caption,instruments,programmed percussion playing a simple beat,1,programmed percussion playing a simple beat
+0DYH0sqDXB8_1,0DYH0sqDXB8,aspect_list,mood,easygoing,1,easygoing
+0DYH0sqDXB8_1,0DYH0sqDXB8,aspect_list,mood,chill,1,chill
+0DYH0sqDXB8_1,0DYH0sqDXB8,aspect_list,mood,groovy,1,groovy
+0DYH0sqDXB8_2,0DYH0sqDXB8,aspect_list,mood,easygoing,1,easygoing
+0DYH0sqDXB8_2,0DYH0sqDXB8,aspect_list,mood,chill,1,chill
+0DYH0sqDXB8_2,0DYH0sqDXB8,aspect_list,mood,groovy,1,groovy
+0DYH0sqDXB8_3,0DYH0sqDXB8,caption,mood,easygoing,1,easygoing
+0DYH0sqDXB8_3,0DYH0sqDXB8,caption,mood,chill,1,chill
+0DYH0sqDXB8_3,0DYH0sqDXB8,caption,mood,groovy,1,groovy
+0DYH0sqDXB8_3,0DYH0sqDXB8,caption,instruments,synth pad chords,1,synth pad chords
+0DYH0sqDXB8_3,0DYH0sqDXB8,caption,instruments,synth keys chords,1,synth keys chords
+0DYH0sqDXB8_3,0DYH0sqDXB8,caption,instruments,punchy snare,1,punchy snare
+0DYH0sqDXB8_3,0DYH0sqDXB8,caption,instruments,heartbeat kick,1,heartbeat kick
+0DYH0sqDXB8_3,0DYH0sqDXB8,caption,instruments,shimmering hi hats,1,shimmering hi hats
+0DYH0sqDXB8_4,0DYH0sqDXB8,caption,mood,easygoing,1,easygoing
+0DYH0sqDXB8_4,0DYH0sqDXB8,caption,mood,chill,1,chill
+0DYH0sqDXB8_4,0DYH0sqDXB8,caption,mood,groovy,1,groovy
+0DYH0sqDXB8_4,0DYH0sqDXB8,caption,instruments,synth pad chords,1,synth pad chords
+0DYH0sqDXB8_4,0DYH0sqDXB8,caption,instruments,synth keys chords,1,synth keys chords
+0DYH0sqDXB8_4,0DYH0sqDXB8,caption,instruments,punchy snare,1,punchy snare
+0DYH0sqDXB8_4,0DYH0sqDXB8,caption,instruments,heartbeat kick,1,heartbeat kick
+0DYH0sqDXB8_4,0DYH0sqDXB8,caption,instruments,shimmering hi hats,1,shimmering hi hats
+0Gxn9FtaJFc_1,0Gxn9FtaJFc,aspect_list,genre,rock,1,rock
+0Gxn9FtaJFc_1,0Gxn9FtaJFc,aspect_list,vocals,male vocal,-1,male vocal
+0Gxn9FtaJFc_1,0Gxn9FtaJFc,aspect_list,instruments,synth,1,synth
+0Gxn9FtaJFc_1,0Gxn9FtaJFc,aspect_list,instruments,piano,1,piano
+0Gxn9FtaJFc_1,0Gxn9FtaJFc,aspect_list,instruments,bass guitar,1,bass guitar
+0Gxn9FtaJFc_1,0Gxn9FtaJFc,aspect_list,instruments,acoustic drums,1,acoustic drums
+0Gxn9FtaJFc_1,0Gxn9FtaJFc,aspect_list,tempo,slow,1,slow
+0Gxn9FtaJFc_1,0Gxn9FtaJFc,aspect_list,mood,melancholic,1,melancholic
+0Gxn9FtaJFc_2,0Gxn9FtaJFc,aspect_list,genre,rock,1,rock
+0Gxn9FtaJFc_2,0Gxn9FtaJFc,aspect_list,vocals,male vocal,-1,male vocal
+0Gxn9FtaJFc_2,0Gxn9FtaJFc,aspect_list,instruments,synth,1,synth
+0Gxn9FtaJFc_2,0Gxn9FtaJFc,aspect_list,instruments,piano,1,piano
+0Gxn9FtaJFc_2,0Gxn9FtaJFc,aspect_list,instruments,bass guitar,1,bass guitar
+0Gxn9FtaJFc_2,0Gxn9FtaJFc,aspect_list,instruments,acoustic drums,1,acoustic drums
+0Gxn9FtaJFc_2,0Gxn9FtaJFc,aspect_list,tempo,slow,1,slow
+0Gxn9FtaJFc_2,0Gxn9FtaJFc,aspect_list,mood,melancholic,1,melancholic
+0Gxn9FtaJFc_3,0Gxn9FtaJFc,caption,genre,rock,1,rock music piece
+0Gxn9FtaJFc_3,0Gxn9FtaJFc,caption,vocals,male vocal,-1,male vocal
+0Gxn9FtaJFc_3,0Gxn9FtaJFc,caption,instruments,synth,1,synth
+0Gxn9FtaJFc_3,0Gxn9FtaJFc,caption,instruments,piano,1,piano
+0Gxn9FtaJFc_3,0Gxn9FtaJFc,caption,mood,minor scale,1,in a minor scale
+0Gxn9FtaJFc_3,0Gxn9FtaJFc,caption,instruments,bass guitar,1,bass guitar
+0Gxn9FtaJFc_4,0Gxn9FtaJFc,caption,genre,rock,1,rock music piece
+0Gxn9FtaJFc_4,0Gxn9FtaJFc,caption,vocals,male vocal,-1,male vocal
+0Gxn9FtaJFc_4,0Gxn9FtaJFc,caption,instruments,synth,1,synth
+0Gxn9FtaJFc_4,0Gxn9FtaJFc,caption,instruments,piano,1,piano
+0Gxn9FtaJFc_4,0Gxn9FtaJFc,caption,mood,minor scale,1,in a minor scale
+0Gxn9FtaJFc_4,0Gxn9FtaJFc,caption,instruments,bass guitar,1,bass guitar
+0JbGxIR8JTk_1,0JbGxIR8JTk,aspect_list,instruments,acoustic-electric nylon string guitar,1,acoustic-electric nylon string guitar
+0JbGxIR8JTk_1,0JbGxIR8JTk,aspect_list,vocals,male singer,-1,male singer
+0JbGxIR8JTk_1,0JbGxIR8JTk,aspect_list,mood,afrobeat,1,afrobeat
+0JbGxIR8JTk_1,0JbGxIR8JTk,aspect_list,other,carribean,1,carribean
+0JbGxIR8JTk_1,0JbGxIR8JTk,aspect_list,other,various african percussion,1,various african percussion
+0JbGxIR8JTk_1,0JbGxIR8JTk,aspect_list,instruments,electric bass,1,electric bass
+0JbGxIR8JTk_1,0JbGxIR8JTk,aspect_list,instruments,syncopated drumset,1,syncopated drumset
+0JbGxIR8JTk_1,0JbGxIR8JTk,aspect_list,vocals,free singing,1,free singing
+0JbGxIR8JTk_2,0JbGxIR8JTk,aspect_list,instruments,acoustic-electric nylon string guitar,1,acoustic-electric nylon string guitar
+0JbGxIR8JTk_2,0JbGxIR8JTk,aspect_list,vocals,male singer,-1,male singer
+0JbGxIR8JTk_2,0JbGxIR8JTk,aspect_list,mood,afrobeat,1,afrobeat
+0JbGxIR8JTk_2,0JbGxIR8JTk,aspect_list,other,carribean,1,carribean
+0JbGxIR8JTk_2,0JbGxIR8JTk,aspect_list,other,various african percussion,1,various african percussion
+0JbGxIR8JTk_2,0JbGxIR8JTk,aspect_list,instruments,electric bass,1,electric bass
+0JbGxIR8JTk_2,0JbGxIR8JTk,aspect_list,instruments,syncopated drumset,1,syncopated drumset
+0JbGxIR8JTk_2,0JbGxIR8JTk,aspect_list,vocals,free singing,1,free singing
+0JbGxIR8JTk_3,0JbGxIR8JTk,caption,genre,afrobeat,1,Afrobeat inspired
+0JbGxIR8JTk_3,0JbGxIR8JTk,caption,mood,island,1,island flavor
+0JbGxIR8JTk_3,0JbGxIR8JTk,caption,instruments,fingerpicked acoustic-electric nylon string guitar,1,fingerpicked acoustic-electric nylon string guitar carries the harmony
+0JbGxIR8JTk_3,0JbGxIR8JTk,caption,vocals,male singer,1,a male singer sings freely
+0JbGxIR8JTk_3,0JbGxIR8JTk,caption,tempo,syncopated,1,syncopated electric bass
+0JbGxIR8JTk_4,0JbGxIR8JTk,caption,genre,afrobeat,1,Afrobeat inspired
+0JbGxIR8JTk_4,0JbGxIR8JTk,caption,mood,island,1,island flavor
+0JbGxIR8JTk_4,0JbGxIR8JTk,caption,instruments,fingerpicked acoustic-electric nylon string guitar,1,fingerpicked acoustic-electric nylon string guitar carries the harmony
+0JbGxIR8JTk_4,0JbGxIR8JTk,caption,vocals,male singer,1,a male singer sings freely
+0JbGxIR8JTk_4,0JbGxIR8JTk,caption,tempo,syncopated,1,syncopated electric bass
+0LLlcPiatiU_1,0LLlcPiatiU,aspect_list,tempo,medium,1,medium
+0LLlcPiatiU_1,0LLlcPiatiU,aspect_list,instruments,horns playing,1,horns playing
+0LLlcPiatiU_1,0LLlcPiatiU,aspect_list,instruments,keyboard arpeggiated tones,1,keyboard arpeggiated tones
+0LLlcPiatiU_1,0LLlcPiatiU,aspect_list,genre,hip hop,1,hip hop
+0LLlcPiatiU_1,0LLlcPiatiU,aspect_list,vocals,male singer,-1,male singer
+0LLlcPiatiU_1,0LLlcPiatiU,aspect_list,other,camera flash sounds,-1,camera flash sounds
+0LLlcPiatiU_1,0LLlcPiatiU,aspect_list,other,camera clicking tones,-1,camera clicking tones
+0LLlcPiatiU_2,0LLlcPiatiU,aspect_list,tempo,medium,1,medium
+0LLlcPiatiU_2,0LLlcPiatiU,aspect_list,instruments,horns playing,1,horns playing
+0LLlcPiatiU_2,0LLlcPiatiU,aspect_list,instruments,keyboard arpeggiated tones,1,keyboard arpeggiated tones
+0LLlcPiatiU_2,0LLlcPiatiU,aspect_list,genre,hip hop,1,hip hop
+0LLlcPiatiU_2,0LLlcPiatiU,aspect_list,vocals,male singer,-1,male singer
+0LLlcPiatiU_2,0LLlcPiatiU,aspect_list,other,camera flash sounds,-1,camera flash sounds
+0LLlcPiatiU_2,0LLlcPiatiU,aspect_list,other,camera clicking tones,-1,camera clicking tones
+0LLlcPiatiU_3,0LLlcPiatiU,caption,tempo,medium,1,medium
+0LLlcPiatiU_3,0LLlcPiatiU,caption,vocals,faint male vocal,-1,faint male vocal
+0LLlcPiatiU_3,0LLlcPiatiU,caption,instruments,drumming rhythm,1,slick drumming rhythm
+0LLlcPiatiU_3,0LLlcPiatiU,caption,instruments,bass line,1,booming bass line
+0LLlcPiatiU_3,0LLlcPiatiU,caption,instruments,siren tones,1,siren tones
+0LLlcPiatiU_3,0LLlcPiatiU,caption,instruments,keyboard playing arpeggiated tones,1,keyboard playing arpeggiated tones
+0LLlcPiatiU_4,0LLlcPiatiU,caption,tempo,medium,1,medium
+0LLlcPiatiU_4,0LLlcPiatiU,caption,vocals,faint male vocal,-1,faint male vocal
+0LLlcPiatiU_4,0LLlcPiatiU,caption,instruments,drumming rhythm,1,slick drumming rhythm
+0LLlcPiatiU_4,0LLlcPiatiU,caption,instruments,bass line,1,booming bass line
+0LLlcPiatiU_4,0LLlcPiatiU,caption,instruments,siren tones,1,siren tones
+0LLlcPiatiU_4,0LLlcPiatiU,caption,instruments,keyboard playing arpeggiated tones,1,keyboard playing arpeggiated tones
+0OY8XXZ98rw_1,0OY8XXZ98rw,aspect_list,genre,metal,1,metal
+0OY8XXZ98rw_1,0OY8XXZ98rw,aspect_list,instruments,double pedal kick,1,double pedal kick
+0OY8XXZ98rw_1,0OY8XXZ98rw,aspect_list,instruments,snare,1,punchy snare
+0OY8XXZ98rw_1,0OY8XXZ98rw,aspect_list,instruments,cymbals,1,shimmering cymbals
+0OY8XXZ98rw_1,0OY8XXZ98rw,aspect_list,vocals,male vocal,-1,distorted flat male vocal
+0OY8XXZ98rw_1,0OY8XXZ98rw,aspect_list,instruments,guitar,1,wide aggressive electric guitar riff
+0OY8XXZ98rw_1,0OY8XXZ98rw,aspect_list,instruments,bass guitar,1,distorted bass guitar
+0OY8XXZ98rw_1,0OY8XXZ98rw,aspect_list,mood,energetic,1,energetic
+0OY8XXZ98rw_1,0OY8XXZ98rw,aspect_list,mood,aggressive,1,aggressive
+0OY8XXZ98rw_1,0OY8XXZ98rw,aspect_list,mood,distorted,1,distorted
+0OY8XXZ98rw_1,0OY8XXZ98rw,aspect_list,mood,manic,1,manic
+0OY8XXZ98rw_2,0OY8XXZ98rw,aspect_list,genre,metal,1,metal
+0OY8XXZ98rw_2,0OY8XXZ98rw,aspect_list,instruments,double pedal kick,1,double pedal kick
+0OY8XXZ98rw_2,0OY8XXZ98rw,aspect_list,instruments,snare,1,punchy snare
+0OY8XXZ98rw_2,0OY8XXZ98rw,aspect_list,instruments,cymbals,1,shimmering cymbals
+0OY8XXZ98rw_2,0OY8XXZ98rw,aspect_list,vocals,male vocal,-1,distorted flat male vocal
+0OY8XXZ98rw_2,0OY8XXZ98rw,aspect_list,instruments,guitar,1,wide aggressive electric guitar riff
+0OY8XXZ98rw_2,0OY8XXZ98rw,aspect_list,instruments,bass guitar,1,distorted bass guitar
+0OY8XXZ98rw_2,0OY8XXZ98rw,aspect_list,mood,energetic,1,energetic
+0OY8XXZ98rw_2,0OY8XXZ98rw,aspect_list,mood,aggressive,1,aggressive
+0OY8XXZ98rw_2,0OY8XXZ98rw,aspect_list,mood,distorted,1,distorted
+0OY8XXZ98rw_2,0OY8XXZ98rw,aspect_list,mood,manic,1,manic
+0OY8XXZ98rw_3,0OY8XXZ98rw,caption,mood,metal,1,Metal
+0OY8XXZ98rw_3,0OY8XXZ98rw,caption,vocals,distorted flat male vocal,1,distorted flat male vocal
+0OY8XXZ98rw_3,0OY8XXZ98rw,caption,instruments,electric guitar riffs,1,wide aggressive electric guitar riffs
+0OY8XXZ98rw_3,0OY8XXZ98rw,caption,instruments,distorted bass guitar,1,distorted bass guitar
+0OY8XXZ98rw_3,0OY8XXZ98rw,caption,instruments,punchy snare,1,punchy snare
+0OY8XXZ98rw_3,0OY8XXZ98rw,caption,instruments,double pedal kick,1,double pedal kick
+0OY8XXZ98rw_3,0OY8XXZ98rw,caption,instruments,shimmering cymbals,1,shimmering cymbals
+0OY8XXZ98rw_4,0OY8XXZ98rw,caption,mood,metal,1,Metal
+0OY8XXZ98rw_4,0OY8XXZ98rw,caption,vocals,distorted flat male vocal,1,distorted flat male vocal
+0OY8XXZ98rw_4,0OY8XXZ98rw,caption,instruments,electric guitar riffs,1,wide aggressive electric guitar riffs
+0OY8XXZ98rw_4,0OY8XXZ98rw,caption,instruments,distorted bass guitar,1,distorted bass guitar
+0OY8XXZ98rw_4,0OY8XXZ98rw,caption,instruments,punchy snare,1,punchy snare
+0OY8XXZ98rw_4,0OY8XXZ98rw,caption,instruments,double pedal kick,1,double pedal kick
+0OY8XXZ98rw_4,0OY8XXZ98rw,caption,instruments,shimmering cymbals,1,shimmering cymbals
+0QAaln-hjPw_1,0QAaln-hjPw,aspect_list,tempo,uptempo,1,uptempo
+0QAaln-hjPw_1,0QAaln-hjPw,aspect_list,instruments,synth bass,1,synth bass
+0QAaln-hjPw_1,0QAaln-hjPw,aspect_list,instruments,synth lead sound,1,synth lead sound
+0QAaln-hjPw_1,0QAaln-hjPw,aspect_list,instruments,digital drums,1,digital drums
+0QAaln-hjPw_1,0QAaln-hjPw,aspect_list,vocals,male voice sample,-1,male voice sample
+0QAaln-hjPw_2,0QAaln-hjPw,aspect_list,tempo,uptempo,1,uptempo
+0QAaln-hjPw_2,0QAaln-hjPw,aspect_list,instruments,synth bass,1,synth bass
+0QAaln-hjPw_2,0QAaln-hjPw,aspect_list,instruments,synth lead sound,1,synth lead sound
+0QAaln-hjPw_2,0QAaln-hjPw,aspect_list,instruments,digital drums,1,digital drums
+0QAaln-hjPw_2,0QAaln-hjPw,aspect_list,vocals,male voice sample,-1,male voice sample
+0QAaln-hjPw_3,0QAaln-hjPw,caption,instruments,digital drums,1,digital drums
+0QAaln-hjPw_3,0QAaln-hjPw,caption,instruments,synth bass line,1,synth bass line
+0QAaln-hjPw_3,0QAaln-hjPw,caption,mood,creating the foundation of this song,1,creating the foundation of this song
+0QAaln-hjPw_3,0QAaln-hjPw,caption,other,some drum elements are panned to both sides of the speakers,1,some drum elements are panned to both sides of the speakers
+0QAaln-hjPw_3,0QAaln-hjPw,caption,instruments,synth lead sound,1,synth lead sound
+0QAaln-hjPw_4,0QAaln-hjPw,caption,instruments,digital drums,1,digital drums
+0QAaln-hjPw_4,0QAaln-hjPw,caption,instruments,synth bass line,1,synth bass line
+0QAaln-hjPw_4,0QAaln-hjPw,caption,mood,creating the foundation of this song,1,creating the foundation of this song
+0QAaln-hjPw_4,0QAaln-hjPw,caption,other,some drum elements are panned to both sides of the speakers,1,some drum elements are panned to both sides of the speakers
+0QAaln-hjPw_4,0QAaln-hjPw,caption,instruments,synth lead sound,1,synth lead sound
+0S5zWt91Bwo_1,0S5zWt91Bwo,aspect_list,tempo,uptempo,1,uptempo
+0S5zWt91Bwo_1,0S5zWt91Bwo,aspect_list,instruments,acoustic guitars,1,acoustic guitars
+0S5zWt91Bwo_1,0S5zWt91Bwo,aspect_list,instruments,mandolin,1,mandolin
+0S5zWt91Bwo_1,0S5zWt91Bwo,aspect_list,instruments,upright bass,1,upright bass
+0S5zWt91Bwo_1,0S5zWt91Bwo,aspect_list,mood,cheerful,1,cheerful
+0S5zWt91Bwo_2,0S5zWt91Bwo,aspect_list,tempo,uptempo,1,uptempo
+0S5zWt91Bwo_2,0S5zWt91Bwo,aspect_list,instruments,acoustic guitars,1,acoustic guitars
+0S5zWt91Bwo_2,0S5zWt91Bwo,aspect_list,instruments,mandolin,1,mandolin
+0S5zWt91Bwo_2,0S5zWt91Bwo,aspect_list,instruments,upright bass,1,upright bass
+0S5zWt91Bwo_2,0S5zWt91Bwo,aspect_list,mood,cheerful,1,cheerful
+0S5zWt91Bwo_3,0S5zWt91Bwo,caption,instruments,acoustic guitars,1,being strummed fast
+0S5zWt91Bwo_3,0S5zWt91Bwo,caption,instruments,mandolin,1,playing the lead melody in a higher pitch
+0S5zWt91Bwo_3,0S5zWt91Bwo,caption,instruments,upright bass,1,providing an almost walking bassline
+0S5zWt91Bwo_4,0S5zWt91Bwo,caption,instruments,acoustic guitars,1,being strummed fast
+0S5zWt91Bwo_4,0S5zWt91Bwo,caption,instruments,mandolin,1,playing the lead melody in a higher pitch
+0S5zWt91Bwo_4,0S5zWt91Bwo,caption,instruments,upright bass,1,providing an almost walking bassline
+0VjPCd62oKg_1,0VjPCd62oKg,aspect_list,mood,mind stimulating,1,mind stimulating
+0VjPCd62oKg_1,0VjPCd62oKg,aspect_list,other,songs for toddlers,1,songs for toddlers
+0VjPCd62oKg_1,0VjPCd62oKg,aspect_list,other,kindergarten,1,kindergarten
+0VjPCd62oKg_1,0VjPCd62oKg,aspect_list,instruments,sound of water,1,sound of water
+0VjPCd62oKg_1,0VjPCd62oKg,aspect_list,instruments,water splashing,1,water splashing
+0VjPCd62oKg_1,0VjPCd62oKg,aspect_list,instruments,duck song,1,duck song
+0VjPCd62oKg_1,0VjPCd62oKg,aspect_list,instruments,ducks,1,ducks
+0VjPCd62oKg_1,0VjPCd62oKg,aspect_list,genre,animated song,1,animated song
+0VjPCd62oKg_2,0VjPCd62oKg,aspect_list,mood,mind stimulating,1,mind stimulating
+0VjPCd62oKg_2,0VjPCd62oKg,aspect_list,other,songs for toddlers,1,songs for toddlers
+0VjPCd62oKg_2,0VjPCd62oKg,aspect_list,other,kindergarten,1,kindergarten
+0VjPCd62oKg_2,0VjPCd62oKg,aspect_list,instruments,sound of water,1,sound of water
+0VjPCd62oKg_2,0VjPCd62oKg,aspect_list,instruments,water splashing,1,water splashing
+0VjPCd62oKg_2,0VjPCd62oKg,aspect_list,instruments,duck song,1,duck song
+0VjPCd62oKg_2,0VjPCd62oKg,aspect_list,instruments,ducks,1,ducks
+0VjPCd62oKg_2,0VjPCd62oKg,aspect_list,genre,animated song,1,animated song
+0VjPCd62oKg_3,0VjPCd62oKg,caption,mood,none,-1,music nor vocals
+0VjPCd62oKg_3,0VjPCd62oKg,caption,other,audio clip begins with the sound of splashing water followed by ducks quacking before it fades and stops,-1,audio clip begins with the sound of splashing water followed by ducks quacking before it fades and stops
+0VjPCd62oKg_4,0VjPCd62oKg,caption,mood,none,-1,music nor vocals
+0VjPCd62oKg_4,0VjPCd62oKg,caption,other,audio clip begins with the sound of splashing water followed by ducks quacking before it fades and stops,-1,audio clip begins with the sound of splashing water followed by ducks quacking before it fades and stops
+0ZXWSO_Y2C0_1,0ZXWSO_Y2C0,aspect_list,genre,melodic death metal,1,melodic death metal
+0ZXWSO_Y2C0_1,0ZXWSO_Y2C0,aspect_list,genre,progressive metal,1,progressive metal
+0ZXWSO_Y2C0_1,0ZXWSO_Y2C0,aspect_list,vocals,male vocal,1,male vocal
+0ZXWSO_Y2C0_1,0ZXWSO_Y2C0,aspect_list,other,pig squeal,1,pig squeal
+0ZXWSO_Y2C0_1,0ZXWSO_Y2C0,aspect_list,instruments,distorted electric guitar,1,distorted electric guitar
+0ZXWSO_Y2C0_1,0ZXWSO_Y2C0,aspect_list,instruments,bass guitar,1,bass guitar
+0ZXWSO_Y2C0_1,0ZXWSO_Y2C0,aspect_list,instruments,acoustic drums,1,acoustic drums
+0ZXWSO_Y2C0_1,0ZXWSO_Y2C0,aspect_list,mood,aggressive,1,aggressive
+0ZXWSO_Y2C0_1,0ZXWSO_Y2C0,aspect_list,mood,violent,1,violent
+0ZXWSO_Y2C0_1,0ZXWSO_Y2C0,aspect_list,mood,chaotic,1,chaotic
+0ZXWSO_Y2C0_2,0ZXWSO_Y2C0,aspect_list,genre,melodic death metal,1,melodic death metal
+0ZXWSO_Y2C0_2,0ZXWSO_Y2C0,aspect_list,genre,progressive metal,1,progressive metal
+0ZXWSO_Y2C0_2,0ZXWSO_Y2C0,aspect_list,vocals,male vocal,1,male vocal
+0ZXWSO_Y2C0_2,0ZXWSO_Y2C0,aspect_list,other,pig squeal,1,pig squeal
+0ZXWSO_Y2C0_2,0ZXWSO_Y2C0,aspect_list,instruments,distorted electric guitar,1,distorted electric guitar
+0ZXWSO_Y2C0_2,0ZXWSO_Y2C0,aspect_list,instruments,bass guitar,1,bass guitar
+0ZXWSO_Y2C0_2,0ZXWSO_Y2C0,aspect_list,instruments,acoustic drums,1,acoustic drums
+0ZXWSO_Y2C0_2,0ZXWSO_Y2C0,aspect_list,mood,aggressive,1,aggressive
+0ZXWSO_Y2C0_2,0ZXWSO_Y2C0,aspect_list,mood,violent,1,violent
+0ZXWSO_Y2C0_2,0ZXWSO_Y2C0,aspect_list,mood,chaotic,1,chaotic
+0ZXWSO_Y2C0_3,0ZXWSO_Y2C0,caption,genre,melodic death metal,1,melodic death metal
+0ZXWSO_Y2C0_3,0ZXWSO_Y2C0,caption,mood,hard-hitting,1,hard-hitting
+0ZXWSO_Y2C0_3,0ZXWSO_Y2C0,caption,vocals,male vocal singing using the pig squeal technique,-1,male vocal singing using the pig squeal technique
+0ZXWSO_Y2C0_3,0ZXWSO_Y2C0,caption,instruments,electric guitar with heavy distortion,1,electric guitar with heavy distortion
+0ZXWSO_Y2C0_4,0ZXWSO_Y2C0,caption,genre,melodic death metal,1,melodic death metal
+0ZXWSO_Y2C0_4,0ZXWSO_Y2C0,caption,mood,hard-hitting,1,hard-hitting
+0ZXWSO_Y2C0_4,0ZXWSO_Y2C0,caption,vocals,male vocal singing using the pig squeal technique,-1,male vocal singing using the pig squeal technique
+0ZXWSO_Y2C0_4,0ZXWSO_Y2C0,caption,instruments,electric guitar with heavy distortion,1,electric guitar with heavy distortion
+0abzD7hBTRk_1,0abzD7hBTRk,aspect_list,tempo,medium fast,1,medium fast
+0abzD7hBTRk_1,0abzD7hBTRk,aspect_list,vocals,male vocalist,1,male vocalist
+0abzD7hBTRk_1,0abzD7hBTRk,aspect_list,mood,boomy,1,boomy
+0abzD7hBTRk_1,0abzD7hBTRk,aspect_list,mood,buoyant,1,buoyant
+0abzD7hBTRk_1,0abzD7hBTRk,aspect_list,genre,rap,1,rap
+0abzD7hBTRk_1,0abzD7hBTRk,aspect_list,genre,dance groove,1,dance groove
+0abzD7hBTRk_1,0abzD7hBTRk,aspect_list,instruments,vocal percussionist,1,vocal percussionist
+0abzD7hBTRk_1,0abzD7hBTRk,aspect_list,mood,youthful,1,youthful
+0abzD7hBTRk_1,0abzD7hBTRk,aspect_list,mood,rhythmic,1,rhythmic
+0abzD7hBTRk_1,0abzD7hBTRk,aspect_list,mood,engaging,1,engaging
+0abzD7hBTRk_1,0abzD7hBTRk,aspect_list,instruments,beat boxing,1,beat boxing
+0abzD7hBTRk_1,0abzD7hBTRk,aspect_list,instruments,turn table imitation,1,turn table imitation
+0abzD7hBTRk_1,0abzD7hBTRk,aspect_list,mood,vigorous,1,vigorous
+0abzD7hBTRk_2,0abzD7hBTRk,aspect_list,tempo,medium fast,1,medium fast
+0abzD7hBTRk_2,0abzD7hBTRk,aspect_list,vocals,male vocalist,1,male vocalist
+0abzD7hBTRk_2,0abzD7hBTRk,aspect_list,mood,boomy,1,boomy
+0abzD7hBTRk_2,0abzD7hBTRk,aspect_list,mood,buoyant,1,buoyant
+0abzD7hBTRk_2,0abzD7hBTRk,aspect_list,genre,rap,1,rap
+0abzD7hBTRk_2,0abzD7hBTRk,aspect_list,genre,dance groove,1,dance groove
+0abzD7hBTRk_2,0abzD7hBTRk,aspect_list,instruments,vocal percussionist,1,vocal percussionist
+0abzD7hBTRk_2,0abzD7hBTRk,aspect_list,mood,youthful,1,youthful
+0abzD7hBTRk_2,0abzD7hBTRk,aspect_list,mood,rhythmic,1,rhythmic
+0abzD7hBTRk_2,0abzD7hBTRk,aspect_list,mood,engaging,1,engaging
+0abzD7hBTRk_2,0abzD7hBTRk,aspect_list,instruments,beat boxing,1,beat boxing
+0abzD7hBTRk_2,0abzD7hBTRk,aspect_list,instruments,turn table imitation,1,turn table imitation
+0abzD7hBTRk_2,0abzD7hBTRk,aspect_list,mood,vigorous,1,vigorous
+0abzD7hBTRk_3,0abzD7hBTRk,caption,mood,lively,1,lively
+0abzD7hBTRk_3,0abzD7hBTRk,caption,vocals,male vocalist,-1,male vocalist
+0abzD7hBTRk_3,0abzD7hBTRk,caption,tempo,medium fast,1,medium fast
+0abzD7hBTRk_3,0abzD7hBTRk,caption,instruments,beat box,1,beat box
+0abzD7hBTRk_3,0abzD7hBTRk,caption,mood,vocal percussion,1,vocal percussion
+0abzD7hBTRk_4,0abzD7hBTRk,caption,mood,lively,1,lively
+0abzD7hBTRk_4,0abzD7hBTRk,caption,vocals,male vocalist,-1,male vocalist
+0abzD7hBTRk_4,0abzD7hBTRk,caption,tempo,medium fast,1,medium fast
+0abzD7hBTRk_4,0abzD7hBTRk,caption,instruments,beat box,1,beat box
+0abzD7hBTRk_4,0abzD7hBTRk,caption,mood,vocal percussion,1,vocal percussion
+0dPx94RPy2M_1,0dPx94RPy2M,aspect_list,genre,rock music,1,rock music
+0dPx94RPy2M_1,0dPx94RPy2M,aspect_list,instruments,electric guitar,1,electric guitar
+0dPx94RPy2M_1,0dPx94RPy2M,aspect_list,instruments,keyboard,1,keyboard
+0dPx94RPy2M_1,0dPx94RPy2M,aspect_list,instruments,acoustic sounding drums,1,acoustic sounding drums
+0dPx94RPy2M_1,0dPx94RPy2M,aspect_list,mood,generic,1,generic
+0dPx94RPy2M_1,0dPx94RPy2M,aspect_list,mood,simple tune,1,simple tune
+0dPx94RPy2M_1,0dPx94RPy2M,aspect_list,vocals,vocals,-1,instrumental
+0dPx94RPy2M_2,0dPx94RPy2M,aspect_list,genre,rock music,1,rock music
+0dPx94RPy2M_2,0dPx94RPy2M,aspect_list,instruments,electric guitar,1,electric guitar
+0dPx94RPy2M_2,0dPx94RPy2M,aspect_list,instruments,keyboard,1,keyboard
+0dPx94RPy2M_2,0dPx94RPy2M,aspect_list,instruments,acoustic sounding drums,1,acoustic sounding drums
+0dPx94RPy2M_2,0dPx94RPy2M,aspect_list,mood,generic,1,generic
+0dPx94RPy2M_2,0dPx94RPy2M,aspect_list,mood,simple tune,1,simple tune
+0dPx94RPy2M_2,0dPx94RPy2M,aspect_list,vocals,vocals,-1,instrumental
+0dPx94RPy2M_3,0dPx94RPy2M,caption,mood,instrumental rock,1,instrumental rock
+0dPx94RPy2M_3,0dPx94RPy2M,caption,other,sounds coming from a drill,-1,sounds coming from a drill
+0dPx94RPy2M_3,0dPx94RPy2M,caption,instruments,keyboard,1,keyboard
+0dPx94RPy2M_4,0dPx94RPy2M,caption,mood,instrumental rock,1,instrumental rock
+0dPx94RPy2M_4,0dPx94RPy2M,caption,other,sounds coming from a drill,-1,sounds coming from a drill
+0dPx94RPy2M_4,0dPx94RPy2M,caption,instruments,keyboard,1,keyboard
+0hfU27A6tus_1,0hfU27A6tus,aspect_list,genre,folk music,1,folk music
+0hfU27A6tus_1,0hfU27A6tus,aspect_list,instruments,banjo,1,banjo
+0hfU27A6tus_1,0hfU27A6tus,aspect_list,instruments,mandolin,1,mandolin
+0hfU27A6tus_1,0hfU27A6tus,aspect_list,instruments,irish bouzouki guitark,1,irish bouzouki guitark
+0hfU27A6tus_1,0hfU27A6tus,aspect_list,vocals,eldery male vocals,1,eldery male vocals
+0hfU27A6tus_1,0hfU27A6tus,aspect_list,mood,live performance,1,live performance
+0hfU27A6tus_2,0hfU27A6tus,aspect_list,genre,folk music,1,folk music
+0hfU27A6tus_2,0hfU27A6tus,aspect_list,instruments,banjo,1,banjo
+0hfU27A6tus_2,0hfU27A6tus,aspect_list,instruments,mandolin,1,mandolin
+0hfU27A6tus_2,0hfU27A6tus,aspect_list,instruments,irish bouzouki guitark,1,irish bouzouki guitark
+0hfU27A6tus_2,0hfU27A6tus,aspect_list,vocals,eldery male vocals,1,eldery male vocals
+0hfU27A6tus_2,0hfU27A6tus,aspect_list,mood,live performance,1,live performance
+0hfU27A6tus_3,0hfU27A6tus,caption,genre,irish folk,1,Irish folk
+0hfU27A6tus_3,0hfU27A6tus,caption,instruments,banjo,1,banjo
+0hfU27A6tus_3,0hfU27A6tus,caption,instruments,mandolin,1,mandolin
+0hfU27A6tus_3,0hfU27A6tus,caption,vocals,elderly,-1,elderly
+0hfU27A6tus_3,0hfU27A6tus,caption,mood,simple motif,1,simple motif
+0hfU27A6tus_3,0hfU27A6tus,caption,mood,revolves around two chords,1,revolves around two chords
+0hfU27A6tus_4,0hfU27A6tus,caption,genre,irish folk,1,Irish folk
+0hfU27A6tus_4,0hfU27A6tus,caption,instruments,banjo,1,banjo
+0hfU27A6tus_4,0hfU27A6tus,caption,instruments,mandolin,1,mandolin
+0hfU27A6tus_4,0hfU27A6tus,caption,vocals,elderly,-1,elderly
+0hfU27A6tus_4,0hfU27A6tus,caption,mood,simple motif,1,simple motif
+0hfU27A6tus_4,0hfU27A6tus,caption,mood,revolves around two chords,1,revolves around two chords
+0khKvVDyYV4_1,0khKvVDyYV4,aspect_list,instruments,shimmering hi hats,1,shimmering hi hats
+0khKvVDyYV4_1,0khKvVDyYV4,aspect_list,mood,happy,1,happy
+0khKvVDyYV4_1,0khKvVDyYV4,aspect_list,mood,fun,1,fun
+0khKvVDyYV4_1,0khKvVDyYV4,aspect_list,vocals,sweet female vocal,1,sweet female vocal
+0khKvVDyYV4_1,0khKvVDyYV4,aspect_list,instruments,shimmering bells melody,1,shimmering bells melody
+0khKvVDyYV4_1,0khKvVDyYV4,aspect_list,instruments,groovy bass guitar,1,groovy bass guitar
+0khKvVDyYV4_2,0khKvVDyYV4,aspect_list,instruments,shimmering hi hats,1,shimmering hi hats
+0khKvVDyYV4_2,0khKvVDyYV4,aspect_list,mood,happy,1,happy
+0khKvVDyYV4_2,0khKvVDyYV4,aspect_list,mood,fun,1,fun
+0khKvVDyYV4_2,0khKvVDyYV4,aspect_list,vocals,sweet female vocal,1,sweet female vocal
+0khKvVDyYV4_2,0khKvVDyYV4,aspect_list,instruments,shimmering bells melody,1,shimmering bells melody
+0khKvVDyYV4_2,0khKvVDyYV4,aspect_list,instruments,groovy bass guitar,1,groovy bass guitar
+0pewITE1550_1,0pewITE1550,aspect_list,tempo,medium,-1,medium
+0pewITE1550_1,0pewITE1550,aspect_list,vocals,vocals,-1,instrumental
+0pewITE1550_1,0pewITE1550,aspect_list,instruments,various percussion instruments,1,various percussion instruments
+0pewITE1550_1,0pewITE1550,aspect_list,mood,groovy,1,groovy
+0pewITE1550_1,0pewITE1550,aspect_list,other,dance rhythm,1,dance rhythm
+0pewITE1550_1,0pewITE1550,aspect_list,genre,samba,1,samba
+0pewITE1550_2,0pewITE1550,aspect_list,tempo,medium,-1,medium
+0pewITE1550_2,0pewITE1550,aspect_list,vocals,vocals,-1,instrumental
+0pewITE1550_2,0pewITE1550,aspect_list,instruments,various percussion instruments,1,various percussion instruments
+0pewITE1550_2,0pewITE1550,aspect_list,mood,groovy,1,groovy
+0pewITE1550_2,0pewITE1550,aspect_list,other,dance rhythm,1,dance rhythm
+0pewITE1550_2,0pewITE1550,aspect_list,genre,samba,1,samba
+0pewITE1550_3,0pewITE1550,caption,tempo,medium,1,medium
+0pewITE1550_3,0pewITE1550,caption,instruments,marching band drums,1,marching band drums
+0pewITE1550_3,0pewITE1550,caption,mood,highly energetic and spirited,1,highly energetic and spirited
+0pewITE1550_3,0pewITE1550,caption,other,bad in audio quality,-1,bad in audio quality
+0pewITE1550_4,0pewITE1550,caption,tempo,medium,1,medium
+0pewITE1550_4,0pewITE1550,caption,instruments,marching band drums,1,marching band drums
+0pewITE1550_4,0pewITE1550,caption,mood,highly energetic and spirited,1,highly energetic and spirited
+0pewITE1550_4,0pewITE1550,caption,other,bad in audio quality,-1,bad in audio quality
+0soVCtJgDTk_1,0soVCtJgDTk,aspect_list,mood,epic,1,epic
+0soVCtJgDTk_1,0soVCtJgDTk,aspect_list,instruments,orchestra percussions,1,orchestra percussions
+0soVCtJgDTk_1,0soVCtJgDTk,aspect_list,instruments,synth sound effects,1,synth sound effects
+0soVCtJgDTk_1,0soVCtJgDTk,aspect_list,other,advertisement,-1,advertisement
+0soVCtJgDTk_1,0soVCtJgDTk,aspect_list,other,camera shuttering sound effects,-1,camera shuttering sound effects
+0soVCtJgDTk_1,0soVCtJgDTk,aspect_list,tempo,high pitched down sweeps,-1,high pitched down sweeps
+0soVCtJgDTk_2,0soVCtJgDTk,aspect_list,mood,epic,1,epic
+0soVCtJgDTk_2,0soVCtJgDTk,aspect_list,instruments,orchestra percussions,1,orchestra percussions
+0soVCtJgDTk_2,0soVCtJgDTk,aspect_list,instruments,synth sound effects,1,synth sound effects
+0soVCtJgDTk_2,0soVCtJgDTk,aspect_list,other,advertisement,-1,advertisement
+0soVCtJgDTk_2,0soVCtJgDTk,aspect_list,other,camera shuttering sound effects,-1,camera shuttering sound effects
+0soVCtJgDTk_2,0soVCtJgDTk,aspect_list,tempo,high pitched down sweeps,-1,high pitched down sweeps
+0soVCtJgDTk_3,0soVCtJgDTk,caption,instruments,orchestra percussions,1,orchestra percussions
+0soVCtJgDTk_4,0soVCtJgDTk,caption,instruments,orchestra percussions,1,orchestra percussions
+0wYi8B9PXDY_1,0wYi8B9PXDY,aspect_list,vocals,male vocal,1,male vocal
+0wYi8B9PXDY_1,0wYi8B9PXDY,aspect_list,vocals,humming,1,humming
+0wYi8B9PXDY_1,0wYi8B9PXDY,aspect_list,mood,bored,1,bored
+0wYi8B9PXDY_1,0wYi8B9PXDY,aspect_list,mood,monotonous,1,monotonous
+0wYi8B9PXDY_1,0wYi8B9PXDY,aspect_list,genre,video game music,1,video game music
+0wYi8B9PXDY_2,0wYi8B9PXDY,aspect_list,vocals,male vocal,1,male vocal
+0wYi8B9PXDY_2,0wYi8B9PXDY,aspect_list,vocals,humming,1,humming
+0wYi8B9PXDY_2,0wYi8B9PXDY,aspect_list,mood,bored,1,bored
+0wYi8B9PXDY_2,0wYi8B9PXDY,aspect_list,mood,monotonous,1,monotonous
+0wYi8B9PXDY_2,0wYi8B9PXDY,aspect_list,genre,video game music,1,video game music
+0wYi8B9PXDY_3,0wYi8B9PXDY,caption,mood,low-to-medium range,1,low-to-medium range
+0wYi8B9PXDY_3,0wYi8B9PXDY,caption,mood,idleness,1,conveys a feeling of idleness
+0wYi8B9PXDY_3,0wYi8B9PXDY,caption,vocals,male vocal,-1,hummed by a male vocal
+0wYi8B9PXDY_4,0wYi8B9PXDY,caption,mood,low-to-medium range,1,low-to-medium range
+0wYi8B9PXDY_4,0wYi8B9PXDY,caption,mood,idleness,1,conveys a feeling of idleness
+0wYi8B9PXDY_4,0wYi8B9PXDY,caption,vocals,male vocal,-1,hummed by a male vocal
+11D0JdB7_4k_1,11D0JdB7_4k,aspect_list,instruments,didgeridoo,1,didgeridoo
+11D0JdB7_4k_1,11D0JdB7_4k,aspect_list,mood,droning sound,1,droning sound
+11D0JdB7_4k_1,11D0JdB7_4k,aspect_list,mood,low pitch sounds,1,low pitch sounds
+11D0JdB7_4k_1,11D0JdB7_4k,aspect_list,vocals,no voices,-1,no voices
+11D0JdB7_4k_1,11D0JdB7_4k,aspect_list,instruments,no other instruments,-1,no other instruments
+11D0JdB7_4k_2,11D0JdB7_4k,aspect_list,instruments,didgeridoo,1,didgeridoo
+11D0JdB7_4k_2,11D0JdB7_4k,aspect_list,mood,droning sound,1,droning sound
+11D0JdB7_4k_2,11D0JdB7_4k,aspect_list,mood,low pitch sounds,1,low pitch sounds
+11D0JdB7_4k_2,11D0JdB7_4k,aspect_list,vocals,no voices,-1,no voices
+11D0JdB7_4k_2,11D0JdB7_4k,aspect_list,instruments,no other instruments,-1,no other instruments
+11D0JdB7_4k_3,11D0JdB7_4k,caption,instruments,didgeridoo,1,features a didgeridoo being played
+11D0JdB7_4k_3,11D0JdB7_4k,caption,mood,droning,1,produces a droning sound
+11D0JdB7_4k_3,11D0JdB7_4k,caption,mood,bass,1,the bass sound
+11D0JdB7_4k_4,11D0JdB7_4k,caption,instruments,didgeridoo,1,features a didgeridoo being played
+11D0JdB7_4k_4,11D0JdB7_4k,caption,mood,droning,1,produces a droning sound
+11D0JdB7_4k_4,11D0JdB7_4k,caption,mood,bass,1,the bass sound
+15Mw2jyyHk0_1,15Mw2jyyHk0,aspect_list,instruments,spanish guitar,1,spanish guitar
+15Mw2jyyHk0_1,15Mw2jyyHk0,aspect_list,tempo,extremely rapid guitar rhythm,1,extremely rapid guitar rhythm
+15Mw2jyyHk0_1,15Mw2jyyHk0,aspect_list,mood,energetic,1,energetic
+15Mw2jyyHk0_1,15Mw2jyyHk0,aspect_list,mood,vigorous,1,vigorous
+15Mw2jyyHk0_1,15Mw2jyyHk0,aspect_list,mood,spirited,1,spirited
+15Mw2jyyHk0_1,15Mw2jyyHk0,aspect_list,mood,rhythmic guitar,1,rhythmic guitar
+15Mw2jyyHk0_1,15Mw2jyyHk0,aspect_list,mood,acoustic guitar accompaniment,1,acoustic guitar accompaniment
+15Mw2jyyHk0_1,15Mw2jyyHk0,aspect_list,other,dexterity,1,dexterity
+15Mw2jyyHk0_1,15Mw2jyyHk0,aspect_list,other,muffled audio,-1,muffled audio
+15Mw2jyyHk0_1,15Mw2jyyHk0,aspect_list,other,inferior quality audio,-1,inferior quality audio
+15Mw2jyyHk0_2,15Mw2jyyHk0,aspect_list,instruments,spanish guitar,1,spanish guitar
+15Mw2jyyHk0_2,15Mw2jyyHk0,aspect_list,tempo,extremely rapid guitar rhythm,1,extremely rapid guitar rhythm
+15Mw2jyyHk0_2,15Mw2jyyHk0,aspect_list,mood,energetic,1,energetic
+15Mw2jyyHk0_2,15Mw2jyyHk0,aspect_list,mood,vigorous,1,vigorous
+15Mw2jyyHk0_2,15Mw2jyyHk0,aspect_list,mood,spirited,1,spirited
+15Mw2jyyHk0_2,15Mw2jyyHk0,aspect_list,mood,rhythmic guitar,1,rhythmic guitar
+15Mw2jyyHk0_2,15Mw2jyyHk0,aspect_list,mood,acoustic guitar accompaniment,1,acoustic guitar accompaniment
+15Mw2jyyHk0_2,15Mw2jyyHk0,aspect_list,other,dexterity,1,dexterity
+15Mw2jyyHk0_2,15Mw2jyyHk0,aspect_list,other,muffled audio,-1,muffled audio
+15Mw2jyyHk0_2,15Mw2jyyHk0,aspect_list,other,inferior quality audio,-1,inferior quality audio
+15Mw2jyyHk0_3,15Mw2jyyHk0,caption,tempo,fast,1,fast
+15Mw2jyyHk0_3,15Mw2jyyHk0,caption,vocals,vocals,-1,instrumental
+15Mw2jyyHk0_3,15Mw2jyyHk0,caption,instruments,spanish guitar,1,Spanish guitar
+15Mw2jyyHk0_3,15Mw2jyyHk0,caption,instruments,acoustic guitar,1,acoustic guitar
+15Mw2jyyHk0_3,15Mw2jyyHk0,caption,mood,energetic,1,energetic
+15Mw2jyyHk0_4,15Mw2jyyHk0,caption,tempo,fast,1,fast
+15Mw2jyyHk0_4,15Mw2jyyHk0,caption,vocals,vocals,-1,instrumental
+15Mw2jyyHk0_4,15Mw2jyyHk0,caption,instruments,spanish guitar,1,Spanish guitar
+15Mw2jyyHk0_4,15Mw2jyyHk0,caption,instruments,acoustic guitar,1,acoustic guitar
+15Mw2jyyHk0_4,15Mw2jyyHk0,caption,mood,energetic,1,energetic
+19-GI2LzOtc_1,19-GI2LzOtc,aspect_list,mood,epic,1,epic
+19-GI2LzOtc_1,19-GI2LzOtc,aspect_list,mood,powerful,1,powerful
+19-GI2LzOtc_1,19-GI2LzOtc,aspect_list,mood,passionate,1,passionate
+19-GI2LzOtc_2,19-GI2LzOtc,aspect_list,mood,epic,1,epic
+19-GI2LzOtc_2,19-GI2LzOtc,aspect_list,mood,powerful,1,powerful
+19-GI2LzOtc_2,19-GI2LzOtc,aspect_list,mood,passionate,1,passionate
+19-GI2LzOtc_3,19-GI2LzOtc,caption,mood,epic,1,epic
+19-GI2LzOtc_3,19-GI2LzOtc,caption,mood,powerful,1,powerful
+19-GI2LzOtc_3,19-GI2LzOtc,caption,mood,passionate,1,passionate
+19-GI2LzOtc_3,19-GI2LzOtc,caption,vocals,wide choir singing,1,wide choir singing
+19-GI2LzOtc_3,19-GI2LzOtc,caption,instruments,strings,1,widely spread strings
+19-GI2LzOtc_3,19-GI2LzOtc,caption,instruments,brass melody,1,widely spread strings
+19-GI2LzOtc_3,19-GI2LzOtc,caption,instruments,sizzling triangle,1,sizzling triangle
+19-GI2LzOtc_4,19-GI2LzOtc,caption,mood,epic,1,epic
+19-GI2LzOtc_4,19-GI2LzOtc,caption,mood,powerful,1,powerful
+19-GI2LzOtc_4,19-GI2LzOtc,caption,mood,passionate,1,passionate
+19-GI2LzOtc_4,19-GI2LzOtc,caption,vocals,wide choir singing,1,wide choir singing
+19-GI2LzOtc_4,19-GI2LzOtc,caption,instruments,strings,1,widely spread strings
+19-GI2LzOtc_4,19-GI2LzOtc,caption,instruments,brass melody,1,widely spread strings
+19-GI2LzOtc_4,19-GI2LzOtc,caption,instruments,sizzling triangle,1,sizzling triangle
+1Ccis4FDGwY_1,1Ccis4FDGwY,aspect_list,mood,mellow,-1,mellow
+1Ccis4FDGwY_1,1Ccis4FDGwY,aspect_list,vocals,passionate,-1,passionate
+1Ccis4FDGwY_1,1Ccis4FDGwY,aspect_list,tempo,soft,-1,soft
+1Ccis4FDGwY_2,1Ccis4FDGwY,aspect_list,mood,mellow,-1,mellow
+1Ccis4FDGwY_2,1Ccis4FDGwY,aspect_list,vocals,passionate,-1,passionate
+1Ccis4FDGwY_2,1Ccis4FDGwY,aspect_list,tempo,soft,-1,soft
+1Ccis4FDGwY_3,1Ccis4FDGwY,caption,instruments,electric guitar,1,The low quality recording features an electric guitar melody playing in the left channel only in the first half of the loop.
+1Ccis4FDGwY_4,1Ccis4FDGwY,caption,instruments,electric guitar,1,The low quality recording features an electric guitar melody playing in the left channel only in the first half of the loop.
+1IK4OeOqAEo_1,1IK4OeOqAEo,aspect_list,tempo,slow,1,slow
+1IK4OeOqAEo_1,1IK4OeOqAEo,aspect_list,vocals,female singer,1,female singer
+1IK4OeOqAEo_1,1IK4OeOqAEo,aspect_list,instruments,soft piano accompaniment,1,soft piano accompaniment
+1IK4OeOqAEo_1,1IK4OeOqAEo,aspect_list,mood,lonely,1,lonely
+1IK4OeOqAEo_1,1IK4OeOqAEo,aspect_list,mood,pain,1,pain
+1IK4OeOqAEo_1,1IK4OeOqAEo,aspect_list,mood,heart break,1,heart break
+1IK4OeOqAEo_1,1IK4OeOqAEo,aspect_list,mood,sad,1,sad
+1IK4OeOqAEo_1,1IK4OeOqAEo,aspect_list,genre,pop,1,pop
+1IK4OeOqAEo_1,1IK4OeOqAEo,aspect_list,mood,dreamy,1,dreamy
+1IK4OeOqAEo_1,1IK4OeOqAEo,aspect_list,mood,love song,1,love song
+1IK4OeOqAEo_1,1IK4OeOqAEo,aspect_list,mood,young love,1,young love
+1IK4OeOqAEo_1,1IK4OeOqAEo,aspect_list,mood,emotional,1,emotional
+1IK4OeOqAEo_1,1IK4OeOqAEo,aspect_list,mood,sentimental,1,sentimental
+1IK4OeOqAEo_1,1IK4OeOqAEo,aspect_list,mood,romantic,1,romantic
+1IK4OeOqAEo_1,1IK4OeOqAEo,aspect_list,mood,melancholic,1,melancholic
+1IK4OeOqAEo_2,1IK4OeOqAEo,aspect_list,tempo,slow,1,slow
+1IK4OeOqAEo_2,1IK4OeOqAEo,aspect_list,vocals,female singer,1,female singer
+1IK4OeOqAEo_2,1IK4OeOqAEo,aspect_list,instruments,soft piano accompaniment,1,soft piano accompaniment
+1IK4OeOqAEo_2,1IK4OeOqAEo,aspect_list,mood,lonely,1,lonely
+1IK4OeOqAEo_2,1IK4OeOqAEo,aspect_list,mood,pain,1,pain
+1IK4OeOqAEo_2,1IK4OeOqAEo,aspect_list,mood,heart break,1,heart break
+1IK4OeOqAEo_2,1IK4OeOqAEo,aspect_list,mood,sad,1,sad
+1IK4OeOqAEo_2,1IK4OeOqAEo,aspect_list,genre,pop,1,pop
+1IK4OeOqAEo_2,1IK4OeOqAEo,aspect_list,mood,dreamy,1,dreamy
+1IK4OeOqAEo_2,1IK4OeOqAEo,aspect_list,mood,love song,1,love song
+1IK4OeOqAEo_2,1IK4OeOqAEo,aspect_list,mood,young love,1,young love
+1IK4OeOqAEo_2,1IK4OeOqAEo,aspect_list,mood,emotional,1,emotional
+1IK4OeOqAEo_2,1IK4OeOqAEo,aspect_list,mood,sentimental,1,sentimental
+1IK4OeOqAEo_2,1IK4OeOqAEo,aspect_list,mood,romantic,1,romantic
+1IK4OeOqAEo_2,1IK4OeOqAEo,aspect_list,mood,melancholic,1,melancholic
+1IK4OeOqAEo_3,1IK4OeOqAEo,caption,vocals,female vocalist,1,female vocalist
+1IK4OeOqAEo_3,1IK4OeOqAEo,caption,mood,melancholic,1,melancholic
+1IK4OeOqAEo_3,1IK4OeOqAEo,caption,tempo,slow,1,slow
+1IK4OeOqAEo_3,1IK4OeOqAEo,caption,mood,romantic,1,romantic
+1IK4OeOqAEo_3,1IK4OeOqAEo,caption,instruments,piano,1,piano
+1IK4OeOqAEo_4,1IK4OeOqAEo,caption,vocals,female vocalist,1,female vocalist
+1IK4OeOqAEo_4,1IK4OeOqAEo,caption,mood,melancholic,1,melancholic
+1IK4OeOqAEo_4,1IK4OeOqAEo,caption,tempo,slow,1,slow
+1IK4OeOqAEo_4,1IK4OeOqAEo,caption,mood,romantic,1,romantic
+1IK4OeOqAEo_4,1IK4OeOqAEo,caption,instruments,piano,1,piano
+1JwoLPCIGhs_1,1JwoLPCIGhs,aspect_list,genre,blues,1,blues
+1JwoLPCIGhs_1,1JwoLPCIGhs,aspect_list,instruments,acoustic rhythm guitar,1,subtly strummed acoustic rhythm guitar
+1JwoLPCIGhs_1,1JwoLPCIGhs,aspect_list,instruments,electric guitar solo melody,1,electric guitar solo melody
+1JwoLPCIGhs_1,1JwoLPCIGhs,aspect_list,mood,passionate,1,passionate
+1JwoLPCIGhs_1,1JwoLPCIGhs,aspect_list,mood,easygoing,1,easygoing
+1JwoLPCIGhs_1,1JwoLPCIGhs,aspect_list,mood,cool,1,cool
+1JwoLPCIGhs_2,1JwoLPCIGhs,aspect_list,genre,blues,1,blues
+1JwoLPCIGhs_2,1JwoLPCIGhs,aspect_list,instruments,acoustic rhythm guitar,1,subtly strummed acoustic rhythm guitar
+1JwoLPCIGhs_2,1JwoLPCIGhs,aspect_list,instruments,electric guitar solo melody,1,electric guitar solo melody
+1JwoLPCIGhs_2,1JwoLPCIGhs,aspect_list,mood,passionate,1,passionate
+1JwoLPCIGhs_2,1JwoLPCIGhs,aspect_list,mood,easygoing,1,easygoing
+1JwoLPCIGhs_2,1JwoLPCIGhs,aspect_list,mood,cool,1,cool
+1JwoLPCIGhs_3,1JwoLPCIGhs,caption,mood,passionate,1,passionate
+1JwoLPCIGhs_3,1JwoLPCIGhs,caption,mood,easygoing,1,easygoing
+1JwoLPCIGhs_3,1JwoLPCIGhs,caption,mood,cool,1,cool
+1JwoLPCIGhs_3,1JwoLPCIGhs,caption,instruments,acoustic rhythm guitar,1,"subtly strummed, acoustic rhythm guitar"
+1JwoLPCIGhs_3,1JwoLPCIGhs,caption,instruments,electric guitar solo melody,1,electric guitar solo melody
+1JwoLPCIGhs_4,1JwoLPCIGhs,caption,mood,passionate,1,passionate
+1JwoLPCIGhs_4,1JwoLPCIGhs,caption,mood,easygoing,1,easygoing
+1JwoLPCIGhs_4,1JwoLPCIGhs,caption,mood,cool,1,cool
+1JwoLPCIGhs_4,1JwoLPCIGhs,caption,instruments,acoustic rhythm guitar,1,"subtly strummed, acoustic rhythm guitar"
+1JwoLPCIGhs_4,1JwoLPCIGhs,caption,instruments,electric guitar solo melody,1,electric guitar solo melody
+1OIfQHKnAcw_1,1OIfQHKnAcw,aspect_list,vocals,male singer,1,male singer
+1OIfQHKnAcw_1,1OIfQHKnAcw,aspect_list,instruments,piano accompaniment,1,piano accompaniment
+1OIfQHKnAcw_1,1OIfQHKnAcw,aspect_list,mood,modern love,1,modern love
+1OIfQHKnAcw_1,1OIfQHKnAcw,aspect_list,mood,loneliness,1,loneliness
+1OIfQHKnAcw_1,1OIfQHKnAcw,aspect_list,mood,breakup song,1,breakup song
+1OIfQHKnAcw_1,1OIfQHKnAcw,aspect_list,genre,modern pop hits,1,modern pop hits
+1OIfQHKnAcw_1,1OIfQHKnAcw,aspect_list,other,youtube music videos,1,youtube music videos
+1OIfQHKnAcw_1,1OIfQHKnAcw,aspect_list,other,youtube music artist,1,youtube music artist
+1OIfQHKnAcw_1,1OIfQHKnAcw,aspect_list,other,music covers,1,music covers
+1OIfQHKnAcw_1,1OIfQHKnAcw,aspect_list,other,courtship song,1,courtship song
+1OIfQHKnAcw_2,1OIfQHKnAcw,aspect_list,vocals,male singer,1,male singer
+1OIfQHKnAcw_2,1OIfQHKnAcw,aspect_list,instruments,piano accompaniment,1,piano accompaniment
+1OIfQHKnAcw_2,1OIfQHKnAcw,aspect_list,mood,modern love,1,modern love
+1OIfQHKnAcw_2,1OIfQHKnAcw,aspect_list,mood,loneliness,1,loneliness
+1OIfQHKnAcw_2,1OIfQHKnAcw,aspect_list,mood,breakup song,1,breakup song
+1OIfQHKnAcw_2,1OIfQHKnAcw,aspect_list,genre,modern pop hits,1,modern pop hits
+1OIfQHKnAcw_2,1OIfQHKnAcw,aspect_list,other,youtube music videos,1,youtube music videos
+1OIfQHKnAcw_2,1OIfQHKnAcw,aspect_list,other,youtube music artist,1,youtube music artist
+1OIfQHKnAcw_2,1OIfQHKnAcw,aspect_list,other,music covers,1,music covers
+1OIfQHKnAcw_2,1OIfQHKnAcw,aspect_list,other,courtship song,1,courtship song
+1OIfQHKnAcw_3,1OIfQHKnAcw,caption,mood,emotional,1,emotional
+1OIfQHKnAcw_3,1OIfQHKnAcw,caption,mood,romantic,1,romantic
+1OIfQHKnAcw_3,1OIfQHKnAcw,caption,tempo,medium,1,medium tempo
+1OIfQHKnAcw_3,1OIfQHKnAcw,caption,instruments,piano,1,piano accompaniment
+1OIfQHKnAcw_3,1OIfQHKnAcw,caption,other,home music video,1,home music video
+1OIfQHKnAcw_4,1OIfQHKnAcw,caption,mood,emotional,1,emotional
+1OIfQHKnAcw_4,1OIfQHKnAcw,caption,mood,romantic,1,romantic
+1OIfQHKnAcw_4,1OIfQHKnAcw,caption,tempo,medium,1,medium tempo
+1OIfQHKnAcw_4,1OIfQHKnAcw,caption,instruments,piano,1,piano accompaniment
+1OIfQHKnAcw_4,1OIfQHKnAcw,caption,other,home music video,1,home music video
+1QSD-dzEv7Y_1,1QSD-dzEv7Y,aspect_list,instruments,flute,1,flute
+1QSD-dzEv7Y_1,1QSD-dzEv7Y,aspect_list,instruments,bansuri flute,1,bansuri flute
+1QSD-dzEv7Y_1,1QSD-dzEv7Y,aspect_list,instruments,piano,1,piano
+1QSD-dzEv7Y_1,1QSD-dzEv7Y,aspect_list,instruments,e-bass,1,e-bass
+1QSD-dzEv7Y_1,1QSD-dzEv7Y,aspect_list,other,amateur recording,-1,amateur recording
+1QSD-dzEv7Y_1,1QSD-dzEv7Y,aspect_list,mood,soothing,1,soothing
+1QSD-dzEv7Y_2,1QSD-dzEv7Y,aspect_list,instruments,flute,1,flute
+1QSD-dzEv7Y_2,1QSD-dzEv7Y,aspect_list,instruments,bansuri flute,1,bansuri flute
+1QSD-dzEv7Y_2,1QSD-dzEv7Y,aspect_list,instruments,piano,1,piano
+1QSD-dzEv7Y_2,1QSD-dzEv7Y,aspect_list,instruments,e-bass,1,e-bass
+1QSD-dzEv7Y_2,1QSD-dzEv7Y,aspect_list,other,amateur recording,-1,amateur recording
+1QSD-dzEv7Y_2,1QSD-dzEv7Y,aspect_list,mood,soothing,1,soothing
+1QSD-dzEv7Y_3,1QSD-dzEv7Y,caption,instruments,bansuri flute,1,playing a bansuri flute
+1QSD-dzEv7Y_3,1QSD-dzEv7Y,caption,instruments,piano,1,piano is playing a repeating melody
+1QSD-dzEv7Y_3,1QSD-dzEv7Y,caption,instruments,e-bass,1,an e-bass
+1QSD-dzEv7Y_3,1QSD-dzEv7Y,caption,mood,full of reverb,1,the flute is full of reverb
+1QSD-dzEv7Y_4,1QSD-dzEv7Y,caption,instruments,bansuri flute,1,playing a bansuri flute
+1QSD-dzEv7Y_4,1QSD-dzEv7Y,caption,instruments,piano,1,piano is playing a repeating melody
+1QSD-dzEv7Y_4,1QSD-dzEv7Y,caption,instruments,e-bass,1,an e-bass
+1QSD-dzEv7Y_4,1QSD-dzEv7Y,caption,mood,full of reverb,1,the flute is full of reverb
+1SqihV_DnEg_1,1SqihV_DnEg,aspect_list,mood,dreamy,1,dreamy
+1SqihV_DnEg_1,1SqihV_DnEg,aspect_list,instruments,xylophone,1,xylophone
+1SqihV_DnEg_1,1SqihV_DnEg,aspect_list,vocals,mellow male vocals,1,mellow male vocals
+1SqihV_DnEg_1,1SqihV_DnEg,aspect_list,instruments,bass guitar,1,bass guitar
+1SqihV_DnEg_1,1SqihV_DnEg,aspect_list,tempo,mid tempo,1,mid tempo
+1SqihV_DnEg_1,1SqihV_DnEg,aspect_list,genre,kids music,1,kids music
+1SqihV_DnEg_1,1SqihV_DnEg,aspect_list,mood,nostalgic,1,nostalgic
+1SqihV_DnEg_2,1SqihV_DnEg,aspect_list,mood,dreamy,1,dreamy
+1SqihV_DnEg_2,1SqihV_DnEg,aspect_list,instruments,xylophone,1,xylophone
+1SqihV_DnEg_2,1SqihV_DnEg,aspect_list,vocals,mellow male vocals,1,mellow male vocals
+1SqihV_DnEg_2,1SqihV_DnEg,aspect_list,instruments,bass guitar,1,bass guitar
+1SqihV_DnEg_2,1SqihV_DnEg,aspect_list,tempo,mid tempo,1,mid tempo
+1SqihV_DnEg_2,1SqihV_DnEg,aspect_list,genre,kids music,1,kids music
+1SqihV_DnEg_2,1SqihV_DnEg,aspect_list,mood,nostalgic,1,nostalgic
+1SqihV_DnEg_3,1SqihV_DnEg,caption,mood,lullaby,1,a lullaby song
+1SqihV_DnEg_3,1SqihV_DnEg,caption,vocals,male vocal,1,mellow male vocal
+1SqihV_DnEg_3,1SqihV_DnEg,caption,mood,mellow,1,mellow voice
+1SqihV_DnEg_3,1SqihV_DnEg,caption,instruments,xylophone,1,soft xylophone
+1SqihV_DnEg_3,1SqihV_DnEg,caption,instruments,bass guitar,1,deep bass guitar
+1SqihV_DnEg_4,1SqihV_DnEg,caption,mood,lullaby,1,a lullaby song
+1SqihV_DnEg_4,1SqihV_DnEg,caption,vocals,male vocal,1,mellow male vocal
+1SqihV_DnEg_4,1SqihV_DnEg,caption,mood,mellow,1,mellow voice
+1SqihV_DnEg_4,1SqihV_DnEg,caption,instruments,xylophone,1,soft xylophone
+1SqihV_DnEg_4,1SqihV_DnEg,caption,instruments,bass guitar,1,deep bass guitar
+1W2FOzSXsxs_1,1W2FOzSXsxs,aspect_list,vocals,female voice,-1,female voice
+1W2FOzSXsxs_1,1W2FOzSXsxs,aspect_list,mood,story-telling,1,story-telling mood
+1W2FOzSXsxs_1,1W2FOzSXsxs,aspect_list,tempo,slow,1,slow tempo
+1W2FOzSXsxs_1,1W2FOzSXsxs,aspect_list,instruments,piano,1,piano song
+1W2FOzSXsxs_1,1W2FOzSXsxs,aspect_list,other,minimal instruments,1,minimal instruments
+1W2FOzSXsxs_1,1W2FOzSXsxs,aspect_list,other,no percussion,1,no percussion
+1W2FOzSXsxs_1,1W2FOzSXsxs,aspect_list,genre,easy listening,1,easy listening
+1W2FOzSXsxs_2,1W2FOzSXsxs,aspect_list,vocals,female voice,-1,female voice
+1W2FOzSXsxs_2,1W2FOzSXsxs,aspect_list,mood,story-telling,1,story-telling mood
+1W2FOzSXsxs_2,1W2FOzSXsxs,aspect_list,tempo,slow,1,slow tempo
+1W2FOzSXsxs_2,1W2FOzSXsxs,aspect_list,instruments,piano,1,piano song
+1W2FOzSXsxs_2,1W2FOzSXsxs,aspect_list,other,minimal instruments,1,minimal instruments
+1W2FOzSXsxs_2,1W2FOzSXsxs,aspect_list,other,no percussion,1,no percussion
+1W2FOzSXsxs_2,1W2FOzSXsxs,aspect_list,genre,easy listening,1,easy listening
+1W2FOzSXsxs_3,1W2FOzSXsxs,caption,mood,story-telling,1,story-telling
+1W2FOzSXsxs_3,1W2FOzSXsxs,caption,vocals,female voice singing the main melody,1,female voice singing the main melody
+1W2FOzSXsxs_3,1W2FOzSXsxs,caption,instruments,piano,1,piano
+1W2FOzSXsxs_4,1W2FOzSXsxs,caption,mood,story-telling,1,story-telling
+1W2FOzSXsxs_4,1W2FOzSXsxs,caption,vocals,female voice singing the main melody,1,female voice singing the main melody
+1W2FOzSXsxs_4,1W2FOzSXsxs,caption,instruments,piano,1,piano
+1_YHHL_t2GI_1,1_YHHL_t2GI,aspect_list,mood,noisy,-1,noisy
+1_YHHL_t2GI_1,1_YHHL_t2GI,aspect_list,genre,rock,1,rock
+1_YHHL_t2GI_1,1_YHHL_t2GI,aspect_list,vocals,passionate male vocal,1,passionate male vocal
+1_YHHL_t2GI_1,1_YHHL_t2GI,aspect_list,instruments,electric guitar melody,1,electric guitar melody
+1_YHHL_t2GI_2,1_YHHL_t2GI,aspect_list,mood,noisy,-1,noisy
+1_YHHL_t2GI_2,1_YHHL_t2GI,aspect_list,genre,rock,1,rock
+1_YHHL_t2GI_2,1_YHHL_t2GI,aspect_list,vocals,passionate male vocal,1,passionate male vocal
+1_YHHL_t2GI_2,1_YHHL_t2GI,aspect_list,instruments,electric guitar melody,1,electric guitar melody
+1_YHHL_t2GI_3,1_YHHL_t2GI,caption,mood,passionate,1,passionate
+1_YHHL_t2GI_3,1_YHHL_t2GI,caption,vocals,male vocal,1,male vocal
+1_YHHL_t2GI_3,1_YHHL_t2GI,caption,instruments,kick and snare hits,1,punchy kick and snare hits
+1_YHHL_t2GI_4,1_YHHL_t2GI,caption,mood,passionate,1,passionate
+1_YHHL_t2GI_4,1_YHHL_t2GI,caption,vocals,male vocal,1,male vocal
+1_YHHL_t2GI_4,1_YHHL_t2GI,caption,instruments,kick and snare hits,1,punchy kick and snare hits
+1gDNqOQFopY_1,1gDNqOQFopY,aspect_list,tempo,moderate,1,moderate
+1gDNqOQFopY_1,1gDNqOQFopY,aspect_list,vocals,no words,1,no words
+1gDNqOQFopY_1,1gDNqOQFopY,aspect_list,instruments,piano,1,piano
+1gDNqOQFopY_1,1gDNqOQFopY,aspect_list,other,quirky sounds,1,quirky sounds
+1gDNqOQFopY_1,1gDNqOQFopY,aspect_list,other,no percussion,1,no percussion
+1gDNqOQFopY_1,1gDNqOQFopY,aspect_list,other,minimal instruments,1,minimal instruments
+1gDNqOQFopY_1,1gDNqOQFopY,aspect_list,genre,comedy,1,comedy
+1gDNqOQFopY_2,1gDNqOQFopY,aspect_list,tempo,moderate,1,moderate
+1gDNqOQFopY_2,1gDNqOQFopY,aspect_list,vocals,no words,1,no words
+1gDNqOQFopY_2,1gDNqOQFopY,aspect_list,instruments,piano,1,piano
+1gDNqOQFopY_2,1gDNqOQFopY,aspect_list,other,quirky sounds,1,quirky sounds
+1gDNqOQFopY_2,1gDNqOQFopY,aspect_list,other,no percussion,1,no percussion
+1gDNqOQFopY_2,1gDNqOQFopY,aspect_list,other,minimal instruments,1,minimal instruments
+1gDNqOQFopY_2,1gDNqOQFopY,aspect_list,genre,comedy,1,comedy
+1gDNqOQFopY_3,1gDNqOQFopY,caption,vocals,male voice,1,male voice
+1gDNqOQFopY_3,1gDNqOQFopY,caption,mood,quacking melody followed by yodeling,1,quacking melody followed by yodeling
+1gDNqOQFopY_3,1gDNqOQFopY,caption,other,no words,-1,There are no words in this song.
+1gDNqOQFopY_4,1gDNqOQFopY,caption,vocals,male voice,1,male voice
+1gDNqOQFopY_4,1gDNqOQFopY,caption,mood,quacking melody followed by yodeling,1,quacking melody followed by yodeling
+1gDNqOQFopY_4,1gDNqOQFopY,caption,other,no words,-1,There are no words in this song.
+1j13NdQiw8c_1,1j13NdQiw8c,aspect_list,tempo,fast,1,fast
+1j13NdQiw8c_1,1j13NdQiw8c,aspect_list,mood,lively,1,lively
+1j13NdQiw8c_1,1j13NdQiw8c,aspect_list,mood,fresh,1,fresh
+1j13NdQiw8c_1,1j13NdQiw8c,aspect_list,mood,youthful,1,youthful
+1j13NdQiw8c_1,1j13NdQiw8c,aspect_list,mood,simple vivacious,1,simple vivacious
+1j13NdQiw8c_1,1j13NdQiw8c,aspect_list,other,ambient nature sounds,1,ambient nature sounds
+1j13NdQiw8c_1,1j13NdQiw8c,aspect_list,instruments,keyboard harmony,1,keyboard harmony
+1j13NdQiw8c_1,1j13NdQiw8c,aspect_list,instruments,lively drums,1,lively drums
+1j13NdQiw8c_1,1j13NdQiw8c,aspect_list,other,people talking,1,people talking
+1j13NdQiw8c_1,1j13NdQiw8c,aspect_list,other,clapping,1,clapping
+1j13NdQiw8c_1,1j13NdQiw8c,aspect_list,other,cheering,1,cheering
+1j13NdQiw8c_1,1j13NdQiw8c,aspect_list,other,tambourine beats,1,tambourine beats
+1j13NdQiw8c_2,1j13NdQiw8c,aspect_list,tempo,fast,1,fast
+1j13NdQiw8c_2,1j13NdQiw8c,aspect_list,mood,lively,1,lively
+1j13NdQiw8c_2,1j13NdQiw8c,aspect_list,mood,fresh,1,fresh
+1j13NdQiw8c_2,1j13NdQiw8c,aspect_list,mood,youthful,1,youthful
+1j13NdQiw8c_2,1j13NdQiw8c,aspect_list,mood,simple vivacious,1,simple vivacious
+1j13NdQiw8c_2,1j13NdQiw8c,aspect_list,other,ambient nature sounds,1,ambient nature sounds
+1j13NdQiw8c_2,1j13NdQiw8c,aspect_list,instruments,keyboard harmony,1,keyboard harmony
+1j13NdQiw8c_2,1j13NdQiw8c,aspect_list,instruments,lively drums,1,lively drums
+1j13NdQiw8c_2,1j13NdQiw8c,aspect_list,other,people talking,1,people talking
+1j13NdQiw8c_2,1j13NdQiw8c,aspect_list,other,clapping,1,clapping
+1j13NdQiw8c_2,1j13NdQiw8c,aspect_list,other,cheering,1,cheering
+1j13NdQiw8c_2,1j13NdQiw8c,aspect_list,other,tambourine beats,1,tambourine beats
+1j13NdQiw8c_3,1j13NdQiw8c,caption,tempo,fast,1,fast
+1j13NdQiw8c_3,1j13NdQiw8c,caption,vocals,vocals,-1,instrumental
+1j13NdQiw8c_3,1j13NdQiw8c,caption,instruments,keyboard,1,lively keyboard harmony
+1j13NdQiw8c_3,1j13NdQiw8c,caption,instruments,drums,1,steady drumming
+1j13NdQiw8c_3,1j13NdQiw8c,caption,instruments,bass,1,groovy bass lines
+1j13NdQiw8c_3,1j13NdQiw8c,caption,instruments,harmonica,1,harmonica melodic
+1j13NdQiw8c_4,1j13NdQiw8c,caption,tempo,fast,1,fast
+1j13NdQiw8c_4,1j13NdQiw8c,caption,vocals,vocals,-1,instrumental
+1j13NdQiw8c_4,1j13NdQiw8c,caption,instruments,keyboard,1,lively keyboard harmony
+1j13NdQiw8c_4,1j13NdQiw8c,caption,instruments,drums,1,steady drumming
+1j13NdQiw8c_4,1j13NdQiw8c,caption,instruments,bass,1,groovy bass lines
+1j13NdQiw8c_4,1j13NdQiw8c,caption,instruments,harmonica,1,harmonica melodic
+1l7BjFDQLUM_1,1l7BjFDQLUM,aspect_list,vocals,no singer,-1,no singer
+1l7BjFDQLUM_1,1l7BjFDQLUM,aspect_list,instruments,keyboard,1,keyboard
+1l7BjFDQLUM_1,1l7BjFDQLUM,aspect_list,instruments,organ,1,organ
+1l7BjFDQLUM_1,1l7BjFDQLUM,aspect_list,instruments,bells,1,bells
+1l7BjFDQLUM_1,1l7BjFDQLUM,aspect_list,instruments,percussive elements,1,percussive elements
+1l7BjFDQLUM_1,1l7BjFDQLUM,aspect_list,mood,cheerful,1,cheerful
+1l7BjFDQLUM_1,1l7BjFDQLUM,aspect_list,mood,playful,1,playful
+1l7BjFDQLUM_1,1l7BjFDQLUM,aspect_list,mood,cozy,1,cozy
+1l7BjFDQLUM_2,1l7BjFDQLUM,aspect_list,vocals,no singer,-1,no singer
+1l7BjFDQLUM_2,1l7BjFDQLUM,aspect_list,instruments,keyboard,1,keyboard
+1l7BjFDQLUM_2,1l7BjFDQLUM,aspect_list,instruments,organ,1,organ
+1l7BjFDQLUM_2,1l7BjFDQLUM,aspect_list,instruments,bells,1,bells
+1l7BjFDQLUM_2,1l7BjFDQLUM,aspect_list,instruments,percussive elements,1,percussive elements
+1l7BjFDQLUM_2,1l7BjFDQLUM,aspect_list,mood,cheerful,1,cheerful
+1l7BjFDQLUM_2,1l7BjFDQLUM,aspect_list,mood,playful,1,playful
+1l7BjFDQLUM_2,1l7BjFDQLUM,aspect_list,mood,cozy,1,cozy
+1l7BjFDQLUM_3,1l7BjFDQLUM,caption,vocals,vocals,-1,There is no singer in this piece.
+1l7BjFDQLUM_3,1l7BjFDQLUM,caption,instruments,organ,1,There is an organ
+1l7BjFDQLUM_3,1l7BjFDQLUM,caption,instruments,keyboard,1,playing the main melody while
+1l7BjFDQLUM_3,1l7BjFDQLUM,caption,instruments,bells,1,bells and other percussive elements
+1l7BjFDQLUM_3,1l7BjFDQLUM,caption,instruments,percussive elements,1,provide the rhythmic background.
+1l7BjFDQLUM_4,1l7BjFDQLUM,caption,vocals,vocals,-1,There is no singer in this piece.
+1l7BjFDQLUM_4,1l7BjFDQLUM,caption,instruments,organ,1,There is an organ
+1l7BjFDQLUM_4,1l7BjFDQLUM,caption,instruments,keyboard,1,playing the main melody while
+1l7BjFDQLUM_4,1l7BjFDQLUM,caption,instruments,bells,1,bells and other percussive elements
+1l7BjFDQLUM_4,1l7BjFDQLUM,caption,instruments,percussive elements,1,provide the rhythmic background.
+1pR0SgbqP3M_1,1pR0SgbqP3M,aspect_list,tempo,fast,1,fast
+1pR0SgbqP3M_1,1pR0SgbqP3M,aspect_list,vocals,male vocalist,1,male vocalist
+1pR0SgbqP3M_1,1pR0SgbqP3M,aspect_list,instruments,trumpet,1,lively trumpet
+1pR0SgbqP3M_1,1pR0SgbqP3M,aspect_list,genre,synth pop,1,synth pop
+1pR0SgbqP3M_1,1pR0SgbqP3M,aspect_list,genre,funk pop,1,funk pop
+1pR0SgbqP3M_1,1pR0SgbqP3M,aspect_list,mood,electrifying,1,electrifying
+1pR0SgbqP3M_1,1pR0SgbqP3M,aspect_list,mood,passionate,1,passionate
+1pR0SgbqP3M_1,1pR0SgbqP3M,aspect_list,mood,vital,1,vital
+1pR0SgbqP3M_1,1pR0SgbqP3M,aspect_list,mood,catchy,1,catchy
+1pR0SgbqP3M_1,1pR0SgbqP3M,aspect_list,mood,engaging,1,engaging
+1pR0SgbqP3M_1,1pR0SgbqP3M,aspect_list,mood,buoyant,1,buoyant
+1pR0SgbqP3M_1,1pR0SgbqP3M,aspect_list,mood,groovy,1,groovy
+1pR0SgbqP3M_1,1pR0SgbqP3M,aspect_list,instruments,saxophone,1,saxophone
+1pR0SgbqP3M_1,1pR0SgbqP3M,aspect_list,instruments,keyboard harmony,1,keyboard harmony
+1pR0SgbqP3M_1,1pR0SgbqP3M,aspect_list,instruments,drumming,1,slick drumming
+1pR0SgbqP3M_1,1pR0SgbqP3M,aspect_list,instruments,synthesiser,1,synthesiser
+1pR0SgbqP3M_2,1pR0SgbqP3M,aspect_list,tempo,fast,1,fast
+1pR0SgbqP3M_2,1pR0SgbqP3M,aspect_list,vocals,male vocalist,1,male vocalist
+1pR0SgbqP3M_2,1pR0SgbqP3M,aspect_list,instruments,trumpet,1,lively trumpet
+1pR0SgbqP3M_2,1pR0SgbqP3M,aspect_list,genre,synth pop,1,synth pop
+1pR0SgbqP3M_2,1pR0SgbqP3M,aspect_list,genre,funk pop,1,funk pop
+1pR0SgbqP3M_2,1pR0SgbqP3M,aspect_list,mood,electrifying,1,electrifying
+1pR0SgbqP3M_2,1pR0SgbqP3M,aspect_list,mood,passionate,1,passionate
+1pR0SgbqP3M_2,1pR0SgbqP3M,aspect_list,mood,vital,1,vital
+1pR0SgbqP3M_2,1pR0SgbqP3M,aspect_list,mood,catchy,1,catchy
+1pR0SgbqP3M_2,1pR0SgbqP3M,aspect_list,mood,engaging,1,engaging
+1pR0SgbqP3M_2,1pR0SgbqP3M,aspect_list,mood,buoyant,1,buoyant
+1pR0SgbqP3M_2,1pR0SgbqP3M,aspect_list,mood,groovy,1,groovy
+1pR0SgbqP3M_2,1pR0SgbqP3M,aspect_list,instruments,saxophone,1,saxophone
+1pR0SgbqP3M_2,1pR0SgbqP3M,aspect_list,instruments,keyboard harmony,1,keyboard harmony
+1pR0SgbqP3M_2,1pR0SgbqP3M,aspect_list,instruments,drumming,1,slick drumming
+1pR0SgbqP3M_2,1pR0SgbqP3M,aspect_list,instruments,synthesiser,1,synthesiser
+1pR0SgbqP3M_3,1pR0SgbqP3M,caption,mood,lively,1,lively
+1pR0SgbqP3M_3,1pR0SgbqP3M,caption,tempo,fast,1,fast
+1pR0SgbqP3M_3,1pR0SgbqP3M,caption,instruments,trumpets,1,animated trumpets
+1pR0SgbqP3M_3,1pR0SgbqP3M,caption,instruments,saxophone,1,groovy saxophone
+1pR0SgbqP3M_3,1pR0SgbqP3M,caption,instruments,drumming,1,slick drumming
+1pR0SgbqP3M_3,1pR0SgbqP3M,caption,instruments,bass line,1,funky bass line
+1pR0SgbqP3M_3,1pR0SgbqP3M,caption,instruments,keyboard harmony,1,keyboard harmony
+1pR0SgbqP3M_3,1pR0SgbqP3M,caption,instruments,synthesiser arrangements,1,synthesiser arrangements
+1pR0SgbqP3M_4,1pR0SgbqP3M,caption,mood,lively,1,lively
+1pR0SgbqP3M_4,1pR0SgbqP3M,caption,tempo,fast,1,fast
+1pR0SgbqP3M_4,1pR0SgbqP3M,caption,instruments,trumpets,1,animated trumpets
+1pR0SgbqP3M_4,1pR0SgbqP3M,caption,instruments,saxophone,1,groovy saxophone
+1pR0SgbqP3M_4,1pR0SgbqP3M,caption,instruments,drumming,1,slick drumming
+1pR0SgbqP3M_4,1pR0SgbqP3M,caption,instruments,bass line,1,funky bass line
+1pR0SgbqP3M_4,1pR0SgbqP3M,caption,instruments,keyboard harmony,1,keyboard harmony
+1pR0SgbqP3M_4,1pR0SgbqP3M,caption,instruments,synthesiser arrangements,1,synthesiser arrangements
+1y1lEOGBcWM_1,1y1lEOGBcWM,aspect_list,mood,suspenseful,1,suspenseful
+1y1lEOGBcWM_1,1y1lEOGBcWM,aspect_list,mood,mellow,-1,mystical
+1y1lEOGBcWM_1,1y1lEOGBcWM,aspect_list,mood,emotional,1,emotional
+1y1lEOGBcWM_1,1y1lEOGBcWM,aspect_list,instruments,piano,1,piano melody
+1y1lEOGBcWM_1,1y1lEOGBcWM,aspect_list,instruments,synth,1,synth pad chords
+1y1lEOGBcWM_2,1y1lEOGBcWM,aspect_list,mood,suspenseful,1,suspenseful
+1y1lEOGBcWM_2,1y1lEOGBcWM,aspect_list,mood,mellow,-1,mystical
+1y1lEOGBcWM_2,1y1lEOGBcWM,aspect_list,mood,emotional,1,emotional
+1y1lEOGBcWM_2,1y1lEOGBcWM,aspect_list,instruments,piano,1,piano melody
+1y1lEOGBcWM_2,1y1lEOGBcWM,aspect_list,instruments,synth,1,synth pad chords
+1y1lEOGBcWM_3,1y1lEOGBcWM,caption,mood,suspenseful,1,suspenseful
+1y1lEOGBcWM_3,1y1lEOGBcWM,caption,mood,intense,1,intense
+1y1lEOGBcWM_3,1y1lEOGBcWM,caption,mood,mystical,1,mystical
+1y1lEOGBcWM_3,1y1lEOGBcWM,caption,mood,passionate,1,passionate
+1y1lEOGBcWM_3,1y1lEOGBcWM,caption,mood,other,1,"sounds intense, mystical, but also passionate, as something you would hear in movies."
+1y1lEOGBcWM_3,1y1lEOGBcWM,caption,instruments,piano,1,piano
+1y1lEOGBcWM_3,1y1lEOGBcWM,caption,instruments,synth pad,1,synth pad chords
+1y1lEOGBcWM_4,1y1lEOGBcWM,caption,mood,suspenseful,1,suspenseful
+1y1lEOGBcWM_4,1y1lEOGBcWM,caption,mood,intense,1,intense
+1y1lEOGBcWM_4,1y1lEOGBcWM,caption,mood,mystical,1,mystical
+1y1lEOGBcWM_4,1y1lEOGBcWM,caption,mood,passionate,1,passionate
+1y1lEOGBcWM_4,1y1lEOGBcWM,caption,mood,other,1,"sounds intense, mystical, but also passionate, as something you would hear in movies."
+1y1lEOGBcWM_4,1y1lEOGBcWM,caption,instruments,piano,1,piano
+1y1lEOGBcWM_4,1y1lEOGBcWM,caption,instruments,synth pad,1,synth pad chords
+20Vh6z6Ie0E_1,20Vh6z6Ie0E,aspect_list,genre,pop,1,pop
+20Vh6z6Ie0E_1,20Vh6z6Ie0E,aspect_list,vocals,passionate female vocal,1,passionate female vocal
+20Vh6z6Ie0E_1,20Vh6z6Ie0E,aspect_list,instruments,sustained strings melody,1,sustained strings melody
+20Vh6z6Ie0E_1,20Vh6z6Ie0E,aspect_list,instruments,groovy piano melody,1,groovy piano melody
+20Vh6z6Ie0E_1,20Vh6z6Ie0E,aspect_list,instruments,smooth bass,1,smooth bass
+20Vh6z6Ie0E_1,20Vh6z6Ie0E,aspect_list,other,wide shimmering shakers,1,wide shimmering shakers
+20Vh6z6Ie0E_1,20Vh6z6Ie0E,aspect_list,other,snaps,1,snaps
+20Vh6z6Ie0E_1,20Vh6z6Ie0E,aspect_list,other,snappy rimshots,1,snappy rimshots
+20Vh6z6Ie0E_1,20Vh6z6Ie0E,aspect_list,mood,euphoric,1,euphoric
+20Vh6z6Ie0E_1,20Vh6z6Ie0E,aspect_list,mood,happy,1,happy
+20Vh6z6Ie0E_1,20Vh6z6Ie0E,aspect_list,mood,nostalgic,1,nostalgic
+20Vh6z6Ie0E_2,20Vh6z6Ie0E,aspect_list,genre,pop,1,pop
+20Vh6z6Ie0E_2,20Vh6z6Ie0E,aspect_list,vocals,passionate female vocal,1,passionate female vocal
+20Vh6z6Ie0E_2,20Vh6z6Ie0E,aspect_list,instruments,sustained strings melody,1,sustained strings melody
+20Vh6z6Ie0E_2,20Vh6z6Ie0E,aspect_list,instruments,groovy piano melody,1,groovy piano melody
+20Vh6z6Ie0E_2,20Vh6z6Ie0E,aspect_list,instruments,smooth bass,1,smooth bass
+20Vh6z6Ie0E_2,20Vh6z6Ie0E,aspect_list,other,wide shimmering shakers,1,wide shimmering shakers
+20Vh6z6Ie0E_2,20Vh6z6Ie0E,aspect_list,other,snaps,1,snaps
+20Vh6z6Ie0E_2,20Vh6z6Ie0E,aspect_list,other,snappy rimshots,1,snappy rimshots
+20Vh6z6Ie0E_2,20Vh6z6Ie0E,aspect_list,mood,euphoric,1,euphoric
+20Vh6z6Ie0E_2,20Vh6z6Ie0E,aspect_list,mood,happy,1,happy
+20Vh6z6Ie0E_2,20Vh6z6Ie0E,aspect_list,mood,nostalgic,1,nostalgic
+20Vh6z6Ie0E_3,20Vh6z6Ie0E,caption,mood,passionate,1,passionate
+20Vh6z6Ie0E_3,20Vh6z6Ie0E,caption,vocals,female,1,passionate female vocal singing
+20Vh6z6Ie0E_3,20Vh6z6Ie0E,caption,instruments,piano,1,groovy piano melody
+20Vh6z6Ie0E_3,20Vh6z6Ie0E,caption,instruments,strings,1,sustained strings melody
+20Vh6z6Ie0E_3,20Vh6z6Ie0E,caption,instruments,bass,1,smooth bass
+20Vh6z6Ie0E_3,20Vh6z6Ie0E,caption,other,shimmering shake,1,widely spread shimmering shake
+20Vh6z6Ie0E_4,20Vh6z6Ie0E,caption,mood,passionate,1,passionate
+20Vh6z6Ie0E_4,20Vh6z6Ie0E,caption,vocals,female,1,passionate female vocal singing
+20Vh6z6Ie0E_4,20Vh6z6Ie0E,caption,instruments,piano,1,groovy piano melody
+20Vh6z6Ie0E_4,20Vh6z6Ie0E,caption,instruments,strings,1,sustained strings melody
+20Vh6z6Ie0E_4,20Vh6z6Ie0E,caption,instruments,bass,1,smooth bass
+20Vh6z6Ie0E_4,20Vh6z6Ie0E,caption,other,shimmering shake,1,widely spread shimmering shake
+25RWrqQol7Y_1,25RWrqQol7Y,aspect_list,genre,electronic,1,electronic
+25RWrqQol7Y_1,25RWrqQol7Y,aspect_list,mood,dramatic,1,dramatic
+25RWrqQol7Y_1,25RWrqQol7Y,aspect_list,mood,aggressive,1,aggressive
+25RWrqQol7Y_1,25RWrqQol7Y,aspect_list,mood,violent,1,violent
+25RWrqQol7Y_1,25RWrqQol7Y,aspect_list,instruments,synth bass,1,synth bass
+25RWrqQol7Y_2,25RWrqQol7Y,aspect_list,genre,electronic,1,electronic
+25RWrqQol7Y_2,25RWrqQol7Y,aspect_list,mood,dramatic,1,dramatic
+25RWrqQol7Y_2,25RWrqQol7Y,aspect_list,mood,aggressive,1,aggressive
+25RWrqQol7Y_2,25RWrqQol7Y,aspect_list,mood,violent,1,violent
+25RWrqQol7Y_2,25RWrqQol7Y,aspect_list,instruments,synth bass,1,synth bass
+25RWrqQol7Y_3,25RWrqQol7Y,caption,genre,electronic_music/dubstep,1,electronic music/dubstep influence on the sounds
+25RWrqQol7Y_3,25RWrqQol7Y,caption,instruments,bass_synth,1,a strong bass synth can be heard playing
+25RWrqQol7Y_3,25RWrqQol7Y,caption,other,glass_shattering,1,the sounds of glass shattering
+25RWrqQol7Y_4,25RWrqQol7Y,caption,genre,electronic_music/dubstep,1,electronic music/dubstep influence on the sounds
+25RWrqQol7Y_4,25RWrqQol7Y,caption,instruments,bass_synth,1,a strong bass synth can be heard playing
+25RWrqQol7Y_4,25RWrqQol7Y,caption,other,glass_shattering,1,the sounds of glass shattering
+298Q_pSLflU_1,298Q_pSLflU,aspect_list,genre,techno,1,techno
+298Q_pSLflU_1,298Q_pSLflU,aspect_list,instruments,synthesizer pads,1,synthesizer pads
+298Q_pSLflU_1,298Q_pSLflU,aspect_list,tempo,fast,1,fast
+298Q_pSLflU_1,298Q_pSLflU,aspect_list,mood,uplifting,1,uplifting energy
+298Q_pSLflU_2,298Q_pSLflU,aspect_list,genre,techno,1,techno
+298Q_pSLflU_2,298Q_pSLflU,aspect_list,instruments,synthesizer pads,1,synthesizer pads
+298Q_pSLflU_2,298Q_pSLflU,aspect_list,tempo,fast,1,fast
+298Q_pSLflU_2,298Q_pSLflU,aspect_list,mood,uplifting,1,uplifting energy
+298Q_pSLflU_3,298Q_pSLflU,caption,instruments,synthesizer,1,contains a lot of different synthesizer sounds
+298Q_pSLflU_3,298Q_pSLflU,caption,vocals,vocals,-1,One is playing a lead melody in a higher register while two others are playing a rhythmic repeating melody in the mid and low register.
+298Q_pSLflU_4,298Q_pSLflU,caption,instruments,synthesizer,1,contains a lot of different synthesizer sounds
+298Q_pSLflU_4,298Q_pSLflU,caption,vocals,vocals,-1,One is playing a lead melody in a higher register while two others are playing a rhythmic repeating melody in the mid and low register.
+2G4lyzAZ1vk_1,2G4lyzAZ1vk,aspect_list,genre,r&b/soul,1,r&b/soul
+2G4lyzAZ1vk_1,2G4lyzAZ1vk,aspect_list,vocals,female voice singing,1,female voice singing
+2G4lyzAZ1vk_1,2G4lyzAZ1vk,aspect_list,instruments,e-guitar,1,e-guitar
+2G4lyzAZ1vk_1,2G4lyzAZ1vk,aspect_list,mood,sensual,1,sensual
+2G4lyzAZ1vk_1,2G4lyzAZ1vk,aspect_list,mood,soulful,1,soulful
+2G4lyzAZ1vk_1,2G4lyzAZ1vk,aspect_list,other,amateur recording,-1,amateur recording
+2G4lyzAZ1vk_1,2G4lyzAZ1vk,aspect_list,tempo,medium to uptempo,1,medium to uptempo
+2G4lyzAZ1vk_2,2G4lyzAZ1vk,aspect_list,genre,r&b/soul,1,r&b/soul
+2G4lyzAZ1vk_2,2G4lyzAZ1vk,aspect_list,vocals,female voice singing,1,female voice singing
+2G4lyzAZ1vk_2,2G4lyzAZ1vk,aspect_list,instruments,e-guitar,1,e-guitar
+2G4lyzAZ1vk_2,2G4lyzAZ1vk,aspect_list,mood,sensual,1,sensual
+2G4lyzAZ1vk_2,2G4lyzAZ1vk,aspect_list,mood,soulful,1,soulful
+2G4lyzAZ1vk_2,2G4lyzAZ1vk,aspect_list,other,amateur recording,-1,amateur recording
+2G4lyzAZ1vk_2,2G4lyzAZ1vk,aspect_list,tempo,medium to uptempo,1,medium to uptempo
+2G4lyzAZ1vk_3,2G4lyzAZ1vk,caption,mood,soulful,1,soulfully
+2G4lyzAZ1vk_3,2G4lyzAZ1vk,caption,vocals,female voice,1,female voice
+2G4lyzAZ1vk_3,2G4lyzAZ1vk,caption,mood,airy and sensual,1,sounding a little airy and sensual
+2G4lyzAZ1vk_3,2G4lyzAZ1vk,caption,instruments,e-guitar,1,e-guitar
+2G4lyzAZ1vk_3,2G4lyzAZ1vk,caption,genre,karaoke,1,This song may be playing at home singing along to a karaoke song
+2G4lyzAZ1vk_4,2G4lyzAZ1vk,caption,mood,soulful,1,soulfully
+2G4lyzAZ1vk_4,2G4lyzAZ1vk,caption,vocals,female voice,1,female voice
+2G4lyzAZ1vk_4,2G4lyzAZ1vk,caption,mood,airy and sensual,1,sounding a little airy and sensual
+2G4lyzAZ1vk_4,2G4lyzAZ1vk,caption,instruments,e-guitar,1,e-guitar
+2G4lyzAZ1vk_4,2G4lyzAZ1vk,caption,genre,karaoke,1,This song may be playing at home singing along to a karaoke song
+2Ic1zm9mBjk_1,2Ic1zm9mBjk,aspect_list,tempo,medium,1,medium
+2Ic1zm9mBjk_1,2Ic1zm9mBjk,aspect_list,instruments,sitar,1,sitar
+2Ic1zm9mBjk_1,2Ic1zm9mBjk,aspect_list,vocals,vocals,-1,live performance
+2Ic1zm9mBjk_1,2Ic1zm9mBjk,aspect_list,instruments,tabla,1,percussively
+2Ic1zm9mBjk_1,2Ic1zm9mBjk,aspect_list,genre,hindustani,1,hindustani
+2Ic1zm9mBjk_1,2Ic1zm9mBjk,aspect_list,other,himdustani music hits,1,himdustani music hits
+2Ic1zm9mBjk_2,2Ic1zm9mBjk,aspect_list,tempo,medium,1,medium
+2Ic1zm9mBjk_2,2Ic1zm9mBjk,aspect_list,instruments,sitar,1,sitar
+2Ic1zm9mBjk_2,2Ic1zm9mBjk,aspect_list,vocals,vocals,-1,live performance
+2Ic1zm9mBjk_2,2Ic1zm9mBjk,aspect_list,instruments,tabla,1,percussively
+2Ic1zm9mBjk_2,2Ic1zm9mBjk,aspect_list,genre,hindustani,1,hindustani
+2Ic1zm9mBjk_2,2Ic1zm9mBjk,aspect_list,other,himdustani music hits,1,himdustani music hits
+2Ic1zm9mBjk_3,2Ic1zm9mBjk,caption,tempo,medium,1,medium
+2Ic1zm9mBjk_3,2Ic1zm9mBjk,caption,instruments,sitar,1,sitar playing solo
+2Ic1zm9mBjk_3,2Ic1zm9mBjk,caption,instruments,tabla,1,tabla playing percussively
+2Ic1zm9mBjk_3,2Ic1zm9mBjk,caption,other,other indian percussion instruments,1,other Indian percussion instruments
+2Ic1zm9mBjk_3,2Ic1zm9mBjk,caption,mood,emotional and poignant,1,emotional and poignant
+2Ic1zm9mBjk_4,2Ic1zm9mBjk,caption,tempo,medium,1,medium
+2Ic1zm9mBjk_4,2Ic1zm9mBjk,caption,instruments,sitar,1,sitar playing solo
+2Ic1zm9mBjk_4,2Ic1zm9mBjk,caption,instruments,tabla,1,tabla playing percussively
+2Ic1zm9mBjk_4,2Ic1zm9mBjk,caption,other,other indian percussion instruments,1,other Indian percussion instruments
+2Ic1zm9mBjk_4,2Ic1zm9mBjk,caption,mood,emotional and poignant,1,emotional and poignant
+2KkNk9Ao7G4_1,2KkNk9Ao7G4,aspect_list,mood,groovy,1,groovy
+2KkNk9Ao7G4_1,2KkNk9Ao7G4,aspect_list,mood,weird,1,weird
+2KkNk9Ao7G4_1,2KkNk9Ao7G4,aspect_list,genre,background music,1,background music
+2KkNk9Ao7G4_2,2KkNk9Ao7G4,aspect_list,mood,groovy,1,groovy
+2KkNk9Ao7G4_2,2KkNk9Ao7G4,aspect_list,mood,weird,1,weird
+2KkNk9Ao7G4_2,2KkNk9Ao7G4,aspect_list,genre,background music,1,background music
+2KkNk9Ao7G4_3,2KkNk9Ao7G4,caption,tempo,punchy,1,punchy
+2KkNk9Ao7G4_3,2KkNk9Ao7G4,caption,mood,"groovy, weird",1,"groovy, weird"
+2KkNk9Ao7G4_3,2KkNk9Ao7G4,caption,instruments,"""kick, snare, hi hats, buzzy synth bass, 8 bit synth lead melody""",-1,shimmering hi hats
+2KkNk9Ao7G4_4,2KkNk9Ao7G4,caption,tempo,punchy,1,punchy
+2KkNk9Ao7G4_4,2KkNk9Ao7G4,caption,mood,"groovy, weird",1,"groovy, weird"
+2KkNk9Ao7G4_4,2KkNk9Ao7G4,caption,instruments,"""kick, snare, hi hats, buzzy synth bass, 8 bit synth lead melody""",-1,shimmering hi hats
+2Q20hVyYjBM_1,2Q20hVyYjBM,aspect_list,tempo,slow,1,slow
+2Q20hVyYjBM_1,2Q20hVyYjBM,aspect_list,vocals,male singer,1,male singer
+2Q20hVyYjBM_1,2Q20hVyYjBM,aspect_list,mood,foreign language,1,foreign language
+2Q20hVyYjBM_1,2Q20hVyYjBM,aspect_list,genre,world music,1,world music
+2Q20hVyYjBM_1,2Q20hVyYjBM,aspect_list,genre,country music,1,country music
+2Q20hVyYjBM_1,2Q20hVyYjBM,aspect_list,instruments,acordion,1,acordion
+2Q20hVyYjBM_1,2Q20hVyYjBM,aspect_list,mood,vocal emphasis,1,vocal emphasis
+2Q20hVyYjBM_1,2Q20hVyYjBM,aspect_list,genre,folk song,1,folk song
+2Q20hVyYjBM_1,2Q20hVyYjBM,aspect_list,genre,pop,1,pop
+2Q20hVyYjBM_1,2Q20hVyYjBM,aspect_list,genre,folk pop,1,folk pop
+2Q20hVyYjBM_1,2Q20hVyYjBM,aspect_list,genre,regional music,1,regional music
+2Q20hVyYjBM_2,2Q20hVyYjBM,aspect_list,tempo,slow,1,slow
+2Q20hVyYjBM_2,2Q20hVyYjBM,aspect_list,vocals,male singer,1,male singer
+2Q20hVyYjBM_2,2Q20hVyYjBM,aspect_list,mood,foreign language,1,foreign language
+2Q20hVyYjBM_2,2Q20hVyYjBM,aspect_list,genre,world music,1,world music
+2Q20hVyYjBM_2,2Q20hVyYjBM,aspect_list,genre,country music,1,country music
+2Q20hVyYjBM_2,2Q20hVyYjBM,aspect_list,instruments,acordion,1,acordion
+2Q20hVyYjBM_2,2Q20hVyYjBM,aspect_list,mood,vocal emphasis,1,vocal emphasis
+2Q20hVyYjBM_2,2Q20hVyYjBM,aspect_list,genre,folk song,1,folk song
+2Q20hVyYjBM_2,2Q20hVyYjBM,aspect_list,genre,pop,1,pop
+2Q20hVyYjBM_2,2Q20hVyYjBM,aspect_list,genre,folk pop,1,folk pop
+2Q20hVyYjBM_2,2Q20hVyYjBM,aspect_list,genre,regional music,1,regional music
+2Q20hVyYjBM_3,2Q20hVyYjBM,caption,mood,passionate,1,passionate
+2Q20hVyYjBM_3,2Q20hVyYjBM,caption,vocals,male vocalist,1,male vocalist
+2Q20hVyYjBM_3,2Q20hVyYjBM,caption,tempo,slow,1,slow
+2Q20hVyYjBM_3,2Q20hVyYjBM,caption,mood,narrative,1,narrative
+2Q20hVyYjBM_3,2Q20hVyYjBM,caption,genre,folk,1,Folk
+2Q20hVyYjBM_3,2Q20hVyYjBM,caption,instruments,accordion,1,accordion
+2Q20hVyYjBM_4,2Q20hVyYjBM,caption,mood,passionate,1,passionate
+2Q20hVyYjBM_4,2Q20hVyYjBM,caption,vocals,male vocalist,1,male vocalist
+2Q20hVyYjBM_4,2Q20hVyYjBM,caption,tempo,slow,1,slow
+2Q20hVyYjBM_4,2Q20hVyYjBM,caption,mood,narrative,1,narrative
+2Q20hVyYjBM_4,2Q20hVyYjBM,caption,genre,folk,1,Folk
+2Q20hVyYjBM_4,2Q20hVyYjBM,caption,instruments,accordion,1,accordion
+2ShO1jZYZeA_1,2ShO1jZYZeA,aspect_list,genre,techno,1,techno
+2ShO1jZYZeA_1,2ShO1jZYZeA,aspect_list,instruments,synth sounds,1,synth sounds
+2ShO1jZYZeA_1,2ShO1jZYZeA,aspect_list,instruments,programmed percussion,1,programmed percussion
+2ShO1jZYZeA_1,2ShO1jZYZeA,aspect_list,tempo,fast,1,fast
+2ShO1jZYZeA_1,2ShO1jZYZeA,aspect_list,vocals,no voices,-1,no voices
+2ShO1jZYZeA_2,2ShO1jZYZeA,aspect_list,genre,techno,1,techno
+2ShO1jZYZeA_2,2ShO1jZYZeA,aspect_list,instruments,synth sounds,1,synth sounds
+2ShO1jZYZeA_2,2ShO1jZYZeA,aspect_list,instruments,programmed percussion,1,programmed percussion
+2ShO1jZYZeA_2,2ShO1jZYZeA,aspect_list,tempo,fast,1,fast
+2ShO1jZYZeA_2,2ShO1jZYZeA,aspect_list,vocals,no voices,-1,no voices
+2ShO1jZYZeA_3,2ShO1jZYZeA,caption,tempo,fast,1,playing at a fast tempo
+2ShO1jZYZeA_3,2ShO1jZYZeA,caption,instruments,programmed percussion,1,programmed percussion
+2ShO1jZYZeA_3,2ShO1jZYZeA,caption,mood,techno,1,techno song
+2ShO1jZYZeA_4,2ShO1jZYZeA,caption,tempo,fast,1,playing at a fast tempo
+2ShO1jZYZeA_4,2ShO1jZYZeA,caption,instruments,programmed percussion,1,programmed percussion
+2ShO1jZYZeA_4,2ShO1jZYZeA,caption,mood,techno,1,techno song
+2VFVe0RCn7g_1,2VFVe0RCn7g,aspect_list,tempo,faster,1,faster
+2VFVe0RCn7g_1,2VFVe0RCn7g,aspect_list,instruments,e-guitar,1,e-guitar
+2VFVe0RCn7g_1,2VFVe0RCn7g,aspect_list,mood,classical,1,classical melody
+2VFVe0RCn7g_1,2VFVe0RCn7g,aspect_list,other,amateur,-1,amateur recording
+2VFVe0RCn7g_2,2VFVe0RCn7g,aspect_list,tempo,faster,1,faster
+2VFVe0RCn7g_2,2VFVe0RCn7g,aspect_list,instruments,e-guitar,1,e-guitar
+2VFVe0RCn7g_2,2VFVe0RCn7g,aspect_list,mood,classical,1,classical melody
+2VFVe0RCn7g_2,2VFVe0RCn7g,aspect_list,other,amateur,-1,amateur recording
+2VFVe0RCn7g_3,2VFVe0RCn7g,caption,instruments,e-guitar,1,distorted e-guitar
+2VFVe0RCn7g_3,2VFVe0RCn7g,caption,mood,finger-tapping,1,finger-tapping a classical music piece
+2VFVe0RCn7g_3,2VFVe0RCn7g,caption,other,amateur recording,-1,This is an amateur recording and not of the best sound-quality
+2VFVe0RCn7g_4,2VFVe0RCn7g,caption,instruments,e-guitar,1,distorted e-guitar
+2VFVe0RCn7g_4,2VFVe0RCn7g,caption,mood,finger-tapping,1,finger-tapping a classical music piece
+2VFVe0RCn7g_4,2VFVe0RCn7g,caption,other,amateur recording,-1,This is an amateur recording and not of the best sound-quality
+2ZfthfWQowE_1,2ZfthfWQowE,aspect_list,tempo,medium fast,1,medium fast
+2ZfthfWQowE_1,2ZfthfWQowE,aspect_list,instruments,african tribal percussions,1,african tribal percussions
+2ZfthfWQowE_1,2ZfthfWQowE,aspect_list,instruments,violins playing,1,violins playing
+2ZfthfWQowE_1,2ZfthfWQowE,aspect_list,mood,groovy,1,groovy
+2ZfthfWQowE_1,2ZfthfWQowE,aspect_list,other,poor audio quality,-1,poor audio quality
+2ZfthfWQowE_1,2ZfthfWQowE,aspect_list,instruments,cymbals crashing,1,cymbals crashing
+2ZfthfWQowE_1,2ZfthfWQowE,aspect_list,instruments,philharmonic orchestra,1,philharmonic orchestra
+2ZfthfWQowE_1,2ZfthfWQowE,aspect_list,mood,energetic,1,energetic
+2ZfthfWQowE_2,2ZfthfWQowE,aspect_list,tempo,medium fast,1,medium fast
+2ZfthfWQowE_2,2ZfthfWQowE,aspect_list,instruments,african tribal percussions,1,african tribal percussions
+2ZfthfWQowE_2,2ZfthfWQowE,aspect_list,instruments,violins playing,1,violins playing
+2ZfthfWQowE_2,2ZfthfWQowE,aspect_list,mood,groovy,1,groovy
+2ZfthfWQowE_2,2ZfthfWQowE,aspect_list,other,poor audio quality,-1,poor audio quality
+2ZfthfWQowE_2,2ZfthfWQowE,aspect_list,instruments,cymbals crashing,1,cymbals crashing
+2ZfthfWQowE_2,2ZfthfWQowE,aspect_list,instruments,philharmonic orchestra,1,philharmonic orchestra
+2ZfthfWQowE_2,2ZfthfWQowE,aspect_list,mood,energetic,1,energetic
+2ZfthfWQowE_3,2ZfthfWQowE,caption,tempo,medium fast,1,medium fast
+2ZfthfWQowE_3,2ZfthfWQowE,caption,instruments,african folk drumming rhythm,1,African folk drumming rhythm
+2ZfthfWQowE_3,2ZfthfWQowE,caption,instruments,string section,1,string section
+2ZfthfWQowE_3,2ZfthfWQowE,caption,instruments,violins playing,1,violins playing
+2ZfthfWQowE_3,2ZfthfWQowE,caption,instruments,horns and woodwinds playing in harmony,1,horns and woodwinds playing in harmony
+2ZfthfWQowE_3,2ZfthfWQowE,caption,mood,adventurous,1,adventurous
+2ZfthfWQowE_4,2ZfthfWQowE,caption,tempo,medium fast,1,medium fast
+2ZfthfWQowE_4,2ZfthfWQowE,caption,instruments,african folk drumming rhythm,1,African folk drumming rhythm
+2ZfthfWQowE_4,2ZfthfWQowE,caption,instruments,string section,1,string section
+2ZfthfWQowE_4,2ZfthfWQowE,caption,instruments,violins playing,1,violins playing
+2ZfthfWQowE_4,2ZfthfWQowE,caption,instruments,horns and woodwinds playing in harmony,1,horns and woodwinds playing in harmony
+2ZfthfWQowE_4,2ZfthfWQowE,caption,mood,adventurous,1,adventurous
