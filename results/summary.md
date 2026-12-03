@@ -84,7 +84,7 @@ GroupKFold picks tau = 0.55, 0.55, 0.55, 0.55, 0.55 (one per fold). Out-of-fold 
 
 ## 6. Tempo (listening check)
 
-24 labelled tracks: verdict accuracy 0.71, tempo class accuracy 0.71.
+24 labelled tracks: verdict accuracy 0.79, tempo class accuracy 0.79.
 
 ## 7. Emotion (8 SunoCaps emotions, zero-shot)
 
