@@ -6,14 +6,14 @@ Scores for ROC-AUC (`pred_score` = max over the requirements of a category): 1 -
 
 ## Verdicts
 
-2240 rows: satisfied 1521, ignored 566, changed 77, hallucinated 51, not_checked 8, none 17, unknown 0 (none = no hallucinated vocals).
+2238 rows: satisfied 1520, ignored 565, changed 77, hallucinated 51, not_checked 8, none 17, unknown 0 (none = no hallucinated vocals).
 
 ## 1. Per category, subset A (main result)
 
 | category | positives | cells | precision | recall | F1 | ROC-AUC | trivial F1 | note |
 |---|---|---|---|---|---|---|---|---|
 | genre | 14 | 183 | 0.21 [0.00, 0.48] | 0.36 [0.00, 0.83] | 0.26 [0.00, 0.52] | 0.76 [0.59, 0.93] | 0.22 [0.04, 0.38] |  |
-| instruments | 36 | 183 | 0.26 [0.13, 0.41] | 0.61 [0.38, 0.83] | 0.37 [0.20, 0.52] | 0.59 [0.44, 0.73] | 0.35 [0.20, 0.49] |  |
+| instruments | 36 | 183 | 0.26 [0.13, 0.41] | 0.61 [0.38, 0.83] | 0.37 [0.20, 0.52] | 0.58 [0.44, 0.73] | 0.35 [0.20, 0.49] |  |
 | vocals | 70 | 183 | 0.64 [0.49, 0.78] | 0.97 [0.93, 1.00] | 0.77 [0.65, 0.87] | 0.88 [0.80, 0.95] | 0.55 [0.40, 0.68] |  |
 | tempo | 0 | 183 | 0.00 [0.00, 0.00] | – | 0.00 [0.00, 0.00] | – | 0.00 [0.00, 0.00] | not enough labels |
 | mood | 0 | 183 | 0.00 [0.00, 0.00] | – | 0.00 [0.00, 0.00] | – | 0.00 [0.00, 0.00] | not enough labels |
@@ -46,10 +46,10 @@ Micro and macro use the categories with enough labels (genre, instruments, vocal
 
 | subset | system | positives | ROC-AUC | F1 | precision | recall |
 |---|---|---|---|---|---|---|
-| A_commented | modular system | 162/183 | 0.57 [0.39, 0.77] | 0.93 [0.88, 0.97] | 0.88 [0.80, 0.96] | 0.98 [0.94, 1.00] |
+| A_commented | modular system | 162/183 | 0.57 [0.39, 0.76] | 0.93 [0.88, 0.97] | 0.88 [0.80, 0.96] | 0.98 [0.94, 1.00] |
 | A_commented | CLAP global similarity | 162/183 | 0.49 [0.25, 0.80] | 0.93 [0.88, 0.97] | 0.88 [0.80, 0.96] | 0.98 [0.95, 0.99] |
 | A_commented | trivial (n categories with a requirement) | 162/183 | 0.58 [0.35, 0.79] | 0.94 [0.89, 0.98] | 0.89 [0.81, 0.96] | 1.00 [1.00, 1.00] |
-| A_commented | modular (own rule: any category flagged) | 162/183 | 0.57 [0.39, 0.77] | 0.91 [0.86, 0.95] | 0.89 [0.81, 0.96] | 0.94 [0.89, 0.98] |
+| A_commented | modular (own rule: any category flagged) | 162/183 | 0.57 [0.39, 0.76] | 0.91 [0.86, 0.95] | 0.89 [0.81, 0.96] | 0.94 [0.89, 0.98] |
 | B_all | modular system | 162/256 | 0.60 [0.49, 0.69] | 0.76 [0.68, 0.83] | 0.64 [0.53, 0.73] | 0.94 [0.89, 0.98] |
 | B_all | CLAP global similarity | 162/256 | 0.56 [0.44, 0.68] | 0.78 [0.70, 0.85] | 0.65 [0.55, 0.75] | 0.98 [0.96, 1.00] |
 | B_all | trivial (n categories with a requirement) | 162/256 | 0.51 [0.41, 0.62] | 0.77 [0.68, 0.84] | 0.63 [0.52, 0.73] | 0.99 [0.96, 1.00] |
@@ -103,13 +103,13 @@ The main system uses the Essentia voice model for vocal presence and hallucinate
 | source | category | n | satisfied | ignored | changed | hallucinated |
 |---|---|---|---|---|---|---|
 | model | genre | 166 | 0.86 | 0.14 | 0.00 | 0.00 |
-| model | instruments | 475 | 0.70 | 0.30 | 0.00 | 0.00 |
+| model | instruments | 473 | 0.70 | 0.30 | 0.00 | 0.00 |
 | model | vocals | 287 | 0.61 | 0.16 | 0.11 | 0.11 |
 | model | tempo | 64 | 0.58 | 0.00 | 0.42 | 0.00 |
 | model | mood | 286 | 0.73 | 0.27 | 0.00 | 0.00 |
 | model | other | 294 | 0.57 | 0.43 | 0.00 | 0.00 |
 | experts | genre | 166 | 0.92 | 0.00 | 0.08 | 0.00 |
-| experts | instruments | 478 | 0.92 | 0.06 | 0.00 | 0.01 |
+| experts | instruments | 476 | 0.92 | 0.07 | 0.00 | 0.01 |
 | experts | vocals | 264 | 0.73 | 0.14 | 0.09 | 0.04 |
 | experts | tempo | 64 | 1.00 | 0.00 | 0.00 | 0.00 |
 | experts | mood | 286 | 1.00 | 0.00 | 0.00 | 0.00 |
@@ -123,7 +123,7 @@ Expert *satisfied* = parsed requirements minus expert ignored/changed records (a
 
 | measure | pairs | aspect list | caption | difference (aspect - caption) | Wilcoxon p |
 |---|---|---|---|---|---|
-| model: share of satisfied requirements (all categories) | 64 | 0.701 | 0.697 | 0.004 [-0.052, 0.065] | 0.723 |
+| model: share of satisfied requirements (all categories) | 64 | 0.701 | 0.697 | 0.004 [-0.051, 0.065] | 0.734 |
 | model: share of satisfied requirements (genre) | 33 | 0.871 | 0.879 | -0.008 [-0.152, 0.129] | 1.000 |
 | model: share of satisfied requirements (instruments) | 59 | 0.712 | 0.698 | 0.014 [-0.091, 0.121] | 0.912 |
 | model: share of satisfied requirements (vocals) | 44 | 0.699 | 0.677 | 0.022 [-0.052, 0.102] | 0.757 |
@@ -136,23 +136,23 @@ Rates, not counts: aspect prompts have ~10.5 requirements, captions ~6.5.
 
 ## 10. CLAP vs Essentia vs their average
 
-Essentia scores for 256 tracks (0 missing). 962 of 970 `essentia_*` requirements got an Essentia score (the rest keep CLAP: label not in the Essentia models or track missing); 256 tracks have an Essentia voice score. Same verdict rules, tau and calibration for every system; subset A (commented tracks).
+Essentia scores for 256 tracks (0 missing). 960 of 968 `essentia_*` requirements got an Essentia score (the rest keep CLAP: label not in the Essentia models or track missing); 256 tracks have an Essentia voice score. Same verdict rules, tau and calibration for every system; subset A (commented tracks).
 
 | category | positives | F1 CLAP | F1 Essentia | F1 average | F1 trivial | AUC CLAP | AUC Essentia | AUC average |
 |---|---|---|---|---|---|---|---|---|
 | genre | 14 | 0.26 [0.00, 0.52] | 0.29 [0.00, 0.55] | 0.29 [0.00, 0.55] | 0.22 [0.04, 0.38] | 0.76 [0.59, 0.93] | 0.83 [0.67, 0.96] | 0.81 [0.62, 0.95] |
-| instruments | 36 | 0.37 [0.20, 0.52] | 0.34 [0.19, 0.49] | 0.35 [0.17, 0.50] | 0.35 [0.20, 0.49] | 0.59 [0.44, 0.73] | 0.60 [0.46, 0.73] | 0.60 [0.45, 0.75] |
+| instruments | 36 | 0.37 [0.20, 0.52] | 0.35 [0.19, 0.50] | 0.35 [0.18, 0.52] | 0.35 [0.20, 0.49] | 0.58 [0.44, 0.73] | 0.61 [0.47, 0.75] | 0.61 [0.46, 0.76] |
 | vocals | 70 | 0.75 [0.62, 0.85] | 0.77 [0.65, 0.87] | 0.77 [0.65, 0.87] | 0.55 [0.40, 0.68] | 0.84 [0.75, 0.91] | 0.88 [0.80, 0.95] | 0.89 [0.82, 0.96] |
 | other | 72 | 0.64 [0.50, 0.76] | 0.64 [0.50, 0.76] | 0.64 [0.50, 0.76] | 0.71 [0.57, 0.81] | 0.78 [0.68, 0.86] | 0.78 [0.68, 0.86] | 0.78 [0.68, 0.86] |
-| micro | 192 | 0.58 [0.50, 0.65] | 0.59 [0.52, 0.66] | 0.59 [0.51, 0.67] | 0.48 [0.43, 0.53] | 0.78 [0.72, 0.83] | 0.80 [0.75, 0.85] | 0.80 [0.74, 0.85] |
-| macro | 192 | 0.51 [0.41, 0.59] | 0.51 [0.40, 0.60] | 0.51 [0.40, 0.60] | 0.46 [0.40, 0.51] | 0.74 [0.67, 0.81] | 0.77 [0.70, 0.83] | 0.77 [0.70, 0.84] |
+| micro | 192 | 0.58 [0.50, 0.65] | 0.59 [0.52, 0.67] | 0.60 [0.52, 0.67] | 0.48 [0.43, 0.53] | 0.78 [0.72, 0.83] | 0.80 [0.75, 0.85] | 0.80 [0.75, 0.86] |
+| macro | 192 | 0.51 [0.41, 0.59] | 0.51 [0.41, 0.60] | 0.51 [0.41, 0.61] | 0.46 [0.40, 0.51] | 0.74 [0.67, 0.81] | 0.77 [0.71, 0.83] | 0.77 [0.70, 0.84] |
 
 Track level (any mismatch):
 
 | subset | system | ROC-AUC | F1 |
 |---|---|---|---|
 | A_commented | clap | 0.55 [0.40, 0.71] | 0.93 [0.88, 0.97] |
-| B_all | clap | 0.62 [0.52, 0.71] | 0.77 [0.69, 0.83] |
+| B_all | clap | 0.62 [0.52, 0.71] | 0.77 [0.69, 0.84] |
 | A_commented | essentia | 0.66 [0.45, 0.85] | 0.92 [0.87, 0.97] |
 | B_all | essentia | 0.62 [0.51, 0.71] | 0.74 [0.66, 0.81] |
 | A_commented | average | 0.62 [0.42, 0.82] | 0.92 [0.87, 0.96] |
@@ -171,10 +171,30 @@ Paired difference **Essentia − CLAP** (same bootstrap resamples for both; a CI
 | level | subset | category | Δ F1 (or Δ accuracy) | Δ ROC-AUC |
 |---|---|---|---|---|
 | category | A_commented | genre | 0.02 [0.00, 0.06] | 0.07 [-0.00, 0.16] |
-| category | A_commented | instruments | -0.02 [-0.10, 0.05] | 0.01 [-0.11, 0.10] |
+| category | A_commented | instruments | -0.02 [-0.09, 0.06] | 0.02 [-0.11, 0.12] |
 | category | A_commented | vocals | 0.02 [-0.06, 0.10] | 0.04 [-0.04, 0.13] |
 | category | A_commented | other | 0.00 [0.00, 0.00] | 0.00 [0.00, 0.00] |
 | category | A_commented | micro | 0.01 [-0.02, 0.05] | 0.02 [-0.01, 0.05] |
 | track | A_commented | any mismatch | -0.01 [-0.03, 0.01] | 0.10 [-0.02, 0.22] |
-| track | B_all | any mismatch | -0.03 [-0.07, 0.01] | -0.00 [-0.07, 0.07] |
+| track | B_all | any mismatch | -0.03 [-0.07, 0.00] | -0.00 [-0.07, 0.07] |
 | vocal presence | all | accuracy | 0.10 [0.01, 0.18] |  |
+
+## 11. Text prompts: single phrase vs ensemble
+
+Ensemble = normalised mean of "music with {x}", "a song featuring {x}", "the sound of {x}", "{x} playing"; prohibitions keep the single phrase. Same cells, paired difference ensemble − phrase. The main system uses: **phrase**.
+
+| ensemble for | subset | category | F1 phrase | F1 ensemble | Δ F1 | AUC phrase | AUC ensemble | Δ ROC-AUC |
+|---|---|---|---|---|---|---|---|---|
+| instruments | A_commented | instruments | 0.367 | 0.331 | -0.036 [-0.130, 0.065] | 0.585 | 0.569 | -0.016 [-0.119, 0.085] |
+| instruments | A_commented | micro | 0.592 | 0.580 | -0.013 [-0.038, 0.014] | 0.786 | 0.785 | -0.001 [-0.015, 0.013] |
+| instruments | A_commented | any mismatch | 0.927 | 0.927 | 0.000 [0.000, 0.000] | 0.568 | 0.559 | -0.009 [-0.044, 0.014] |
+| instruments | B_all | any mismatch | 0.760 | 0.762 | 0.002 [-0.007, 0.014] | 0.596 | 0.579 | -0.017 [-0.040, 0.005] |
+| genre | A_commented | genre | 0.263 | 0.300 | 0.037 [-0.053, 0.157] | 0.761 | 0.774 | 0.012 [-0.134, 0.123] |
+| genre | A_commented | micro | 0.592 | 0.594 | 0.002 [-0.013, 0.015] | 0.786 | 0.789 | 0.002 [-0.007, 0.012] |
+| genre | A_commented | any mismatch | 0.927 | 0.927 | 0.000 [0.000, 0.000] | 0.568 | 0.577 | 0.008 [-0.002, 0.032] |
+| genre | B_all | any mismatch | 0.760 | 0.760 | 0.000 [0.000, 0.000] | 0.596 | 0.597 | 0.002 [-0.001, 0.006] |
+| instruments + genre | A_commented | instruments | 0.367 | 0.331 | -0.036 [-0.130, 0.065] | 0.585 | 0.569 | -0.016 [-0.119, 0.085] |
+| instruments + genre | A_commented | genre | 0.263 | 0.300 | 0.037 [-0.053, 0.157] | 0.761 | 0.774 | 0.012 [-0.134, 0.123] |
+| instruments + genre | A_commented | micro | 0.592 | 0.581 | -0.011 [-0.039, 0.018] | 0.786 | 0.788 | 0.001 [-0.017, 0.019] |
+| instruments + genre | A_commented | any mismatch | 0.927 | 0.927 | 0.000 [0.000, 0.000] | 0.568 | 0.567 | -0.002 [-0.041, 0.028] |
+| instruments + genre | B_all | any mismatch | 0.760 | 0.762 | 0.002 [-0.007, 0.014] | 0.596 | 0.581 | -0.015 [-0.039, 0.008] |

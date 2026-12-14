@@ -133,7 +133,7 @@ TERM_ALIASES = {
     "e-bass": "bass", "e-guitar": "electric guitar", "electronic guitar": "electric guitar",
     "guitar string": "guitar", "guitark": "guitar", "guitarist": "guitar", "sitarist": "sitar",
     "acordion": "accordion", "synthesiser": "synthesizer", "hi hat": "hi-hat", "drumset": "drum kit",
-    "drumming": "drums", "baraban": "drum", "stringed instrument": "strings", "turn table": "turntable",
+    "drumming": "drums", "baraban": "drum", "stringed instrument": "guitar", "turn table": "turntable",
     "percussive elements": "percussion",
     # vocals
     "beat boxing": "beatbox", "beat box": "beatbox", "beatboxing": "beatbox", "vocalisation": "vocals",

@@ -21,10 +21,11 @@ from aimv.data import PROCESSED_DIR, PROJECT_ROOT, load_sunocaps  # noqa: E402
 from aimv.evaluation import (MIN_POSITIVES, binary_metrics, category_metrics, cluster_bootstrap,  # noqa: E402
                              fmt_ci, metrics_with_ci, multiclass_metrics_with_ci, oof_threshold_predictions,
                              paired_difference, with_ci)
-from aimv.verdicts import (DEFAULT_TAU, ESSENTIA_CSV, ESSENTIA_PREFIX, SYSTEMS, TEMPO_COLS,  # noqa: E402
-                           add_essentia_voice, all_verdicts, apply_tau, audio_evidence, clap_percentiles,
-                           essentia_percentiles, load_essentia_scores, predictions_per_category, softmax_probs,
-                           stack_track_embeddings, system_inputs, use_essentia_voice)
+from aimv.verdicts import (DEFAULT_TAU, ENSEMBLE_CATEGORIES, ENSEMBLE_TEXTS, ESSENTIA_CSV,  # noqa: E402
+                           ESSENTIA_PREFIX, SYSTEMS, TEMPO_COLS, add_essentia_voice, all_verdicts, apply_tau,
+                           audio_evidence, clap_percentiles, essentia_percentiles, load_essentia_scores,
+                           predictions_per_category, softmax_probs, stack_track_embeddings, system_inputs,
+                           use_essentia_voice)
 from aimv.vocab import SUNOCAPS_EMOTIONS  # noqa: E402
 
 RESULTS = PROJECT_ROOT / "results"
@@ -294,6 +295,44 @@ def compare_systems(inp, track_ids, evidence, clap_scores, class_means, tau, ess
             info, pd.concat(all_v))
 
 
+def compare_text_modes(inp, track_ids, E, evidence, embed_text, class_means, tau, n_boot):
+    """text ensemble vs single phrase on the same cells."""
+    gt = inp["gt_track"].set_index("track_id")
+    modes = {"phrase": [], "instruments": ["instruments"], "genre": ["genre"],
+             "instruments + genre": ["instruments", "genre"]}
+    parts = {}  # mode -> {(level, subset, category): (y, pred, score, groups)}
+    for mode, categories in modes.items():
+        scores = clap_percentiles(inp["reqs"], track_ids, E, embed_text, categories)
+        v = all_verdicts(inp["reqs"], evidence, scores, class_means, tau, inp["bpm"])
+        preds = predictions_per_category(v, track_ids).merge(inp["gt_cat"][GT_COLS], on=["track_id", "category"])
+        cells = subsets(preds)["A_commented"]
+        positives = cells.groupby("category")["gt_mismatch"].sum()
+        enough = [c for c in CATEGORIES if positives[c] >= MIN_POSITIVES]
+        parts[mode] = {}
+        for c, names in (("instruments", ["instruments"]), ("genre", ["genre"]), ("micro", enough)):
+            m = cells[cells["category"].isin(names)]
+            parts[mode]["category", "A_commented", c] = (m["gt_mismatch"].to_numpy(bool), m["pred_mismatch"],
+                                                         m["pred_score"], m["original_id"].to_numpy())
+        t = gt.join(preds.groupby("track_id")["pred_score"].max().rename("score"))
+        for name, part in (("A_commented", t[t["has_comment"]]), ("B_all", t)):
+            y, groups = part["any_mismatch"].to_numpy(bool), part["original_id"].to_numpy()
+            pred, _ = oof_threshold_predictions(y, part["score"], groups)
+            parts[mode]["track", name, "any mismatch"] = (y, pred, part["score"], groups)
+
+    rows = []
+    for mode in list(modes)[1:]:
+        for key, (y, pred_a, score_a, groups) in parts["phrase"].items():
+            if key[2] in ("instruments", "genre") and key[2] not in modes[mode]:
+                continue  # this category is the same in both modes
+            _, pred_b, score_b, _ = parts[mode][key]
+            a, b = binary_metrics(y, pred_a, score_a), binary_metrics(y, pred_b, score_b)
+            rows.append(dict(ensemble_for=mode, level=key[0], subset=key[1], category=key[2],
+                             f1_phrase=a["f1"], f1_ensemble=b["f1"], roc_auc_phrase=a["roc_auc"],
+                             roc_auc_ensemble=b["roc_auc"],
+                             **paired_difference(y, pred_a, score_a, pred_b, score_b, groups, n_boot)))
+    return pd.DataFrame(rows)
+
+
 def paired_row(name, wide, n_boot):
     wide = wide.dropna()
     diff = (wide["aspect_list"] - wide["caption"]).to_numpy()
@@ -398,7 +437,8 @@ def md_table(header, rows) -> str:
 
 
 def write_summary(path, n_boot, tau, per_cat, track, sweep_cv, enough, vocals, n_vocal_sheet, n_vocal_extra,
-                  tempo_listen, emotion, shares, ptype, verdicts, vocals_model, systems=None):
+                  tempo_listen, emotion, shares, ptype, verdicts, vocals_model, text_mode, text_modes,
+                  systems=None):
     voice = {"clap": "CLAP", "essentia": "Essentia"}[vocals_model]
     out = ["# Results summary", "",
            f"Model `laion/larger_clap_general` (cached embeddings), tau = {tau}, 95% CIs from a cluster bootstrap "
@@ -516,6 +556,16 @@ def write_summary(path, n_boot, tau, per_cat, track, sweep_cv, enough, vocals, n
         out += ["Paired difference **Essentia − CLAP** (same bootstrap resamples for both; a CI that excludes 0 "
                 "means a real difference):", "",
                 md_table(["level", "subset", "category", "Δ F1 (or Δ accuracy)", "Δ ROC-AUC"], rows), ""]
+
+    out += ["## 11. Text prompts: single phrase vs ensemble", "",
+            "Ensemble = normalised mean of " + ", ".join(f'"{t.format(x="{x}")}"' for t in ENSEMBLE_TEXTS)
+            + "; prohibitions keep the single phrase. Same cells, paired difference ensemble − phrase. "
+            f"The main system uses: **{text_mode}**.", ""]
+    rows = [[r["ensemble_for"], r["subset"], r["category"], f"{r['f1_phrase']:.3f}", f"{r['f1_ensemble']:.3f}",
+             fmt_ci(r, "f1_diff", 3), f"{r['roc_auc_phrase']:.3f}", f"{r['roc_auc_ensemble']:.3f}",
+             fmt_ci(r, "roc_auc_diff", 3)] for _, r in text_modes.iterrows()]
+    out += [md_table(["ensemble for", "subset", "category", "F1 phrase", "F1 ensemble", "Δ F1", "AUC phrase",
+                      "AUC ensemble", "Δ ROC-AUC"], rows), ""]
     path.write_text("\n".join(out))
 
 
@@ -524,6 +574,7 @@ def main():
     ap.add_argument("--tau", type=float, default=DEFAULT_TAU)
     ap.add_argument("--n-boot", type=int, default=1000)
     ap.add_argument("--vocals", choices=["essentia", "clap"], default="essentia")
+    ap.add_argument("--text-mode", choices=["phrase", "ensemble"], default="phrase")
     args = ap.parse_args()
     import matplotlib
 
@@ -543,7 +594,8 @@ def main():
     evidence = use_essentia_voice(clap_evidence, essentia) if vocals_model == "essentia" else clap_evidence
     print(f"vocal presence model: {vocals_model}")
     class_means = evidence[TEMPO_COLS].mean().to_numpy()
-    clap_scores = clap_percentiles(inp["reqs"], track_ids, E, scorer.embed_text)
+    ensemble = ENSEMBLE_CATEGORIES if args.text_mode == "ensemble" else []
+    clap_scores = clap_percentiles(inp["reqs"], track_ids, E, scorer.embed_text, ensemble)
     verdicts = all_verdicts(inp["reqs"], evidence, clap_scores, class_means, args.tau, inp["bpm"])
     verdicts.assign(params=verdicts["params"].map(lambda p: json.dumps(p) if isinstance(p, dict) else "")).to_csv(
         PROCESSED_DIR / "requirement_verdicts.csv", index=False)
@@ -584,6 +636,10 @@ def main():
     ptype = prompt_type_comparison(verdicts, inp["gt_track"], args.n_boot)
     ptype.to_csv(RESULTS / "metrics_prompt_type.csv", index=False)
 
+    print("text modes ...", flush=True)
+    text_modes = compare_text_modes(inp, track_ids, E, evidence, scorer.embed_text, class_means, args.tau, args.n_boot)
+    text_modes.to_csv(RESULTS / "metrics_text_modes.csv", index=False)
+
     systems = None
     if essentia is None:
         print(f"no {ESSENTIA_CSV.name} in data/processed/ - skipping the Essentia comparison "
@@ -600,7 +656,8 @@ def main():
         systems = (sys_cat, sys_track, sys_vocals, sys_paired, info)
 
     write_summary(RESULTS / "summary.md", args.n_boot, args.tau, per_cat, track, sweep_cv, enough, vocals,
-                  n_vocal_sheet, n_vocal_extra, tempo_listen, emotion, shares, ptype, verdicts, vocals_model, systems)
+                  n_vocal_sheet, n_vocal_extra, tempo_listen, emotion, shares, ptype, verdicts, vocals_model,
+                  args.text_mode, text_modes, systems)
     print(f"done -> {RESULTS / 'summary.md'}")
 
 
