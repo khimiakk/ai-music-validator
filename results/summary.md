@@ -198,3 +198,36 @@ Ensemble = normalised mean of "music with {x}", "a song featuring {x}", "the sou
 | instruments + genre | A_commented | micro | 0.592 | 0.581 | -0.011 [-0.039, 0.018] | 0.786 | 0.788 | 0.001 [-0.017, 0.019] |
 | instruments + genre | A_commented | any mismatch | 0.927 | 0.927 | 0.000 [0.000, 0.000] | 0.568 | 0.567 | -0.002 [-0.041, 0.028] |
 | instruments + genre | B_all | any mismatch | 0.760 | 0.762 | 0.002 [-0.007, 0.014] | 0.596 | 0.581 | -0.015 [-0.039, 0.008] |
+
+## 12. CLAP vs MuQ-MuLan
+
+Model `OpenMuQ/MuQ-MuLan-large` (24 kHz audio) with the same 3 x 10 s windows, requirements, texts, percentile calibration and tau. Both systems are zero-shot for everything, also for vocals and tempo, so CLAP here is the `clap` system of section 10. The main system stays CLAP.
+
+Sanity check, rank of each track's own prompt among the 64 prompts of its type (random = 32.5):
+
+| model | prompt type | tracks | median rank | top-1 | top-5 |
+|---|---|---|---|---|---|
+| clap | aspect_list | 128 | 9.0 | 11.7% | 37.5% |
+| clap | caption | 128 | 8.0 | 11.7% | 38.3% |
+| muq | aspect_list | 128 | 5.0 | 17.2% | 53.1% |
+| muq | caption | 128 | 9.0 | 14.8% | 43.8% |
+
+Paired difference **MuQ − CLAP** (same cells and bootstrap resamples):
+
+| level | subset | category | F1 CLAP | F1 MuQ | Δ F1 | AUC CLAP | AUC MuQ | Δ ROC-AUC |
+|---|---|---|---|---|---|---|---|---|
+| category | A_commented | genre | 0.263 | 0.353 | 0.090 [-0.121, 0.254] | 0.761 | 0.780 | 0.018 [-0.082, 0.092] |
+| category | A_commented | instruments | 0.367 | 0.288 | -0.079 [-0.175, 0.020] | 0.585 | 0.515 | -0.069 [-0.215, 0.052] |
+| category | A_commented | vocals | 0.750 | 0.523 | -0.227 [-0.360, -0.114] | 0.841 | 0.627 | -0.214 [-0.328, -0.102] |
+| category | A_commented | other | 0.644 | 0.649 | 0.005 [-0.134, 0.130] | 0.776 | 0.786 | 0.009 [-0.085, 0.100] |
+| category | A_commented | micro | 0.581 | 0.493 | -0.088 [-0.161, -0.016] | 0.780 | 0.715 | -0.065 [-0.127, -0.008] |
+| track | A_commented | any mismatch | 0.930 | 0.938 | 0.009 [-0.007, 0.027] | 0.553 | 0.538 | -0.016 [-0.266, 0.227] |
+| track | B_all | any mismatch | 0.774 | 0.776 | 0.002 [-0.037, 0.046] | 0.619 | 0.494 | -0.125 [-0.224, -0.008] |
+| track (global similarity) | A_commented | any mismatch | 0.927 | 0.930 | 0.003 [-0.016, 0.021] | 0.487 | 0.528 | 0.041 [-0.164, 0.238] |
+| track (global similarity) | B_all | any mismatch | 0.783 | 0.748 | -0.035 [-0.064, -0.007] | 0.560 | 0.582 | 0.022 [-0.065, 0.110] |
+
+Global similarity = the whole prompt vs the track, without requirements.
+
+Vocal presence accuracy (256 tracks): CLAP 0.820, MuQ 0.613, difference -0.207 [-0.301, -0.117].
+
+Tempo verdict accuracy (24 listened tracks): CLAP 0.71, MuQ 0.75.

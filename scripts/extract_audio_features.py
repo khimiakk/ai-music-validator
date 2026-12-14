@@ -1,4 +1,4 @@
-"""tempo and CLAP window embeddings for every track."""
+"""tempo and CLAP (or MuQ-MuLan) window embeddings for every track."""
 from __future__ import annotations
 
 import argparse
@@ -18,6 +18,28 @@ from aimv.audio.tempo import estimate_tempo  # noqa: E402
 from aimv.data import AUDIO_DIR, PROCESSED_DIR, RAW_CSV, audio_path, load_sunocaps  # noqa: E402
 
 
+def extract_muq(track_ids, out, args):
+    """MuQ-MuLan embeddings of the same windows, in their own files."""
+    from aimv.audio.muq import MuQScorer
+
+    emb_path = out / "muq_audio_windows.npz"
+    embs = dict(np.load(emb_path)) if emb_path.exists() else {}
+    scorer = MuQScorer()
+    print(f"MuQ {scorer.model_name}: device={scorer.device}, sr={scorer.sr}", flush=True)
+    json.dump({"model": scorer.model_name, "logit_scale": scorer.logit_scale, "windows": args.windows,
+               "hop_s": args.hop, "win_s": 10.0}, open(out / "muq_meta.json", "w"), indent=2)
+    t0 = time.time()
+    for i, tid in enumerate(track_ids, 1):
+        if tid not in embs:
+            y = load_audio(audio_path(tid, args.audio_dir), sr=scorer.sr)
+            embs[tid] = scorer.embed_audio(windows(y, scorer.sr, win_s=10.0, n_windows=args.windows or None,
+                                                   hop_s=args.hop))
+        if i % 10 == 0 or i == len(track_ids):
+            np.savez(emb_path, **embs)
+            print(f"[{i}/{len(track_ids)}] {(time.time() - t0) / 60:.1f} min elapsed", flush=True)
+    print(f"Done. muq tracks={len(embs)}")
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--csv", default=str(RAW_CSV))
@@ -29,6 +51,7 @@ def main():
     ap.add_argument("--limit", type=int, default=None)
     ap.add_argument("--no-clap", action="store_true")
     ap.add_argument("--no-tempo", action="store_true")
+    ap.add_argument("--muq", action="store_true", help="only MuQ-MuLan embeddings, CLAP files are not touched")
     args = ap.parse_args()
 
     out = Path(args.out)
@@ -37,6 +60,8 @@ def main():
 
     df = load_sunocaps(args.csv)
     track_ids = df["track_id"].tolist()[: args.limit]
+    if args.muq:
+        return extract_muq(track_ids, out, args)
 
     feats = pd.read_csv(feat_path).set_index("track_id").to_dict("index") if feat_path.exists() else {}
     embs = dict(np.load(emb_path)) if emb_path.exists() else {}

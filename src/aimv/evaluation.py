@@ -133,6 +133,12 @@ def multiclass_metrics_with_ci(y_true, y_pred, labels, groups, n_boot=N_BOOT, se
     return dict(with_ci(point, boot, ["accuracy", "macro_f1"]), n=len(y_true))
 
 
+def own_prompt_ranks(audio, texts, own) -> np.ndarray:
+    """rank of each track's own text, 1 = best."""
+    sims = np.asarray(audio) @ np.asarray(texts).T
+    return (sims > sims[np.arange(len(sims)), own][:, None]).sum(axis=1) + 1
+
+
 def fmt_ci(row, key, digits=2) -> str:
     """format as '0.62 [0.51, 0.71]', or '–' when undefined."""
     v = row[key]
