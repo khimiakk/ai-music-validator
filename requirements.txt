@@ -8,3 +8,4 @@ torch
 transformers>=4.40
 pytest
 jupyter
+streamlit

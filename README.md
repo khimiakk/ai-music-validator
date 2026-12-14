@@ -57,6 +57,16 @@ skips the CLAP vs Essentia comparison (section 10 of `results/summary.md`).
 Sanity checks after step 1: `python scripts/check_audio_features.py` and
 `python scripts/compare_tempo.py` (writes to `results/`). Tests: `pytest`.
 
+## Dashboard
+
+```bash
+streamlit run app/dashboard.py
+```
+
+Opens at http://localhost:8501. *Overview*: dataset statistics, metric tables and figures. *Track*: filters, audio
+player, prompt, expert comment, requirement verdicts and system vs expert per category. It only reads cached files
+(`data/raw/`, `data/processed/`, `results/`), so run steps 1-4 first; missing files are skipped with a note.
+
 ## Ground truth (expert comments)
 
 The 183 expert comments become 213 mismatch records (`src/aimv/annotations.py`): the 19 notebook-02
