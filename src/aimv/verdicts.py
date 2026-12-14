@@ -123,6 +123,14 @@ def add_essentia_voice(evidence: pd.DataFrame, essentia: pd.DataFrame) -> pd.Dat
     return ev
 
 
+def use_essentia_voice(evidence: pd.DataFrame, essentia: pd.DataFrame) -> pd.DataFrame:
+    """p_vocals from Essentia, CLAP where it is missing."""
+    ev = add_essentia_voice(evidence, essentia)
+    ev["p_vocals_clap"] = ev["p_vocals"]
+    ev["p_vocals"] = ev["p_voice"].fillna(ev["p_vocals_clap"])
+    return ev
+
+
 def system_inputs(system: str, evidence: pd.DataFrame, clap_scores: pd.DataFrame,
                   essentia_scores: pd.DataFrame | None = None):
     """evidence and scores for the clap, essentia or average system."""

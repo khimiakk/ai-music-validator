@@ -24,7 +24,7 @@ from aimv.evaluation import (MIN_POSITIVES, binary_metrics, category_metrics, cl
 from aimv.verdicts import (DEFAULT_TAU, ESSENTIA_CSV, ESSENTIA_PREFIX, SYSTEMS, TEMPO_COLS,  # noqa: E402
                            add_essentia_voice, all_verdicts, apply_tau, audio_evidence, clap_percentiles,
                            essentia_percentiles, load_essentia_scores, predictions_per_category, softmax_probs,
-                           stack_track_embeddings, system_inputs)
+                           stack_track_embeddings, system_inputs, use_essentia_voice)
 from aimv.vocab import SUNOCAPS_EMOTIONS  # noqa: E402
 
 RESULTS = PROJECT_ROOT / "results"
@@ -146,7 +146,14 @@ def evaluate_vocals(evidence, gt_track, reqs, comments, n_boot):
         print(f"  {path.name} already exists, not overwriting it")
     else:
         sheet.to_csv(path, index=False)
-    return pd.DataFrame(rows), len(sheet)
+    # new disagreements that are not in the first sheet
+    extra = sheet[~sheet["track_id"].isin(pd.read_csv(path)["track_id"])]
+    extra_path = RESULTS / "vocals_listening_extra.csv"
+    if extra_path.exists():
+        print(f"  {extra_path.name} already exists, not overwriting it")
+    elif len(extra):
+        extra.to_csv(extra_path, index=False)
+    return pd.DataFrame(rows), len(sheet), len(extra)
 
 
 def evaluate_tempo_listening(verdicts, evidence, class_means):
@@ -390,16 +397,18 @@ def md_table(header, rows) -> str:
     return "\n".join(lines)
 
 
-def write_summary(path, n_boot, tau, per_cat, track, sweep_cv, enough, vocals, n_vocal_sheet, tempo_listen,
-                  emotion, shares, ptype, verdicts, systems=None):
+def write_summary(path, n_boot, tau, per_cat, track, sweep_cv, enough, vocals, n_vocal_sheet, n_vocal_extra,
+                  tempo_listen, emotion, shares, ptype, verdicts, vocals_model, systems=None):
+    voice = {"clap": "CLAP", "essentia": "Essentia"}[vocals_model]
     out = ["# Results summary", "",
            f"Model `laion/larger_clap_general` (cached embeddings), tau = {tau}, 95% CIs from a cluster bootstrap "
            f"over original_id ({n_boot} resamples). Subset A = commented tracks (main result), "
            "A-reviewed = A without cells that still need review, B = all 256 tracks with no comment = OK. "
            f"Categories with fewer than {MIN_POSITIVES} expert positives are marked *not enough labels*.", "",
            "Scores for ROC-AUC (`pred_score` = max over the requirements of a category): 1 - score percentile for "
-           "CLAP checks, the CLAP probability of the wrong answer for vocal presence / gender / hallucination, "
-           "0/1 for the rule-based tempo check. Essentia is postponed, so `essentia_*` requirements use CLAP.", ""]
+           f"CLAP checks, the probability of the wrong answer for vocal presence / hallucination ({voice}) and "
+           "gender (CLAP), 0/1 for the rule-based tempo check. `essentia_*` requirements use CLAP here; "
+           "section 10 compares the two models.", ""]
 
     counts = verdicts["verdict"].value_counts()
     out += ["## Verdicts", "", f"{len(verdicts)} rows: " + ", ".join(f"{k} {counts.get(k, 0)}" for k in
@@ -440,10 +449,14 @@ def write_summary(path, n_boot, tau, per_cat, track, sweep_cv, enough, vocals, n
     out += [md_table(["category", f"F1, tau = {tau}", "F1, tau by GroupKFold"], rows), "",
             "![tau sweep](figures/tau_sweep.png)", ""]
 
-    out += ["## 5. Vocal presence (CLAP vs vocals_present_gt)", ""]
+    out += [f"## 5. Vocal presence ({voice} vs vocals_present_gt)", ""]
+    if vocals_model == "essentia":
+        out += ["The main system uses the Essentia voice model for vocal presence and hallucinated vocals "
+                "(CLAP where the Essentia score is missing). Vocal gender and all other checks use CLAP.", ""]
     rows = [[r["label_source"], r["n"], fmt_ci(r, "accuracy"), fmt_ci(r, "macro_f1")] for _, r in vocals.iterrows()]
     out += [md_table(["label source", "tracks", "accuracy", "macro-F1"], rows), "",
-            f"{n_vocal_sheet} disagreements are in `results/vocals_listening.csv` for listening.", ""]
+            f"{n_vocal_sheet} disagreements: {n_vocal_sheet - n_vocal_extra} are in `results/vocals_listening.csv`, "
+            f"{n_vocal_extra} in `results/vocals_listening_extra.csv`.", ""]
 
     out += ["## 6. Tempo (listening check)", ""]
     if tempo_listen is None:
@@ -510,6 +523,7 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--tau", type=float, default=DEFAULT_TAU)
     ap.add_argument("--n-boot", type=int, default=1000)
+    ap.add_argument("--vocals", choices=["essentia", "clap"], default="essentia")
     args = ap.parse_args()
     import matplotlib
 
@@ -523,7 +537,11 @@ def main():
     track_ids, E = stack_track_embeddings(inp["window_embs"])
 
     print("verdicts ...", flush=True)
-    evidence = audio_evidence(track_ids, E, scorer.embed_text, logit_scale)
+    clap_evidence = audio_evidence(track_ids, E, scorer.embed_text, logit_scale)
+    essentia = load_essentia_scores()
+    vocals_model = args.vocals if essentia is not None else "clap"
+    evidence = use_essentia_voice(clap_evidence, essentia) if vocals_model == "essentia" else clap_evidence
+    print(f"vocal presence model: {vocals_model}")
     class_means = evidence[TEMPO_COLS].mean().to_numpy()
     clap_scores = clap_percentiles(inp["reqs"], track_ids, E, scorer.embed_text)
     verdicts = all_verdicts(inp["reqs"], evidence, clap_scores, class_means, args.tau, inp["bpm"])
@@ -550,7 +568,8 @@ def main():
     plot_tau_sweep(sweep, sweep_cv, enough, FIGURES / "tau_sweep.png")
 
     print("vocals, tempo, emotion ...", flush=True)
-    vocals, n_vocal_sheet = evaluate_vocals(evidence, inp["gt_track"], inp["reqs"], inp["comments"], args.n_boot)
+    vocals, n_vocal_sheet, n_vocal_extra = evaluate_vocals(evidence, inp["gt_track"], inp["reqs"], inp["comments"],
+                                                           args.n_boot)
     vocals.to_csv(RESULTS / "metrics_vocals.csv", index=False)
     tempo_listen = evaluate_tempo_listening(verdicts, evidence, class_means)
     emotion, confusion = evaluate_emotion(E, track_ids, inp["gt_track"], scorer.embed_text, logit_scale, args.n_boot)
@@ -565,14 +584,14 @@ def main():
     ptype = prompt_type_comparison(verdicts, inp["gt_track"], args.n_boot)
     ptype.to_csv(RESULTS / "metrics_prompt_type.csv", index=False)
 
-    essentia, systems = load_essentia_scores(), None
+    systems = None
     if essentia is None:
         print(f"no {ESSENTIA_CSV.name} in data/processed/ - skipping the Essentia comparison "
               "(run notebooks/04_essentia.ipynb in Colab first)")
     else:
         print(f"CLAP vs Essentia vs average ({len(essentia)} tracks with Essentia scores) ...", flush=True)
         sys_cat, sys_track, sys_vocals, sys_paired, info, sys_verdicts = compare_systems(
-            inp, track_ids, evidence, clap_scores, class_means, args.tau, essentia, args.n_boot)
+            inp, track_ids, clap_evidence, clap_scores, class_means, args.tau, essentia, args.n_boot)
         sys_cat.to_csv(RESULTS / "metrics_systems_per_category.csv", index=False)
         sys_track.to_csv(RESULTS / "metrics_systems_track_level.csv", index=False)
         sys_vocals.to_csv(RESULTS / "metrics_systems_vocals.csv", index=False)
@@ -581,7 +600,7 @@ def main():
         systems = (sys_cat, sys_track, sys_vocals, sys_paired, info)
 
     write_summary(RESULTS / "summary.md", args.n_boot, args.tau, per_cat, track, sweep_cv, enough, vocals,
-                  n_vocal_sheet, tempo_listen, emotion, shares, ptype, verdicts, systems)
+                  n_vocal_sheet, n_vocal_extra, tempo_listen, emotion, shares, ptype, verdicts, vocals_model, systems)
     print(f"done -> {RESULTS / 'summary.md'}")
 
 

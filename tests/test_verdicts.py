@@ -4,7 +4,7 @@ import pandas as pd
 import pytest
 
 from aimv.verdicts import (TEMPO_COLS, apply_tau, clap_percentiles, clap_verdict, hallucination_rows,
-                           predictions_per_category, requirement_verdicts, softmax_probs)
+                           predictions_per_category, requirement_verdicts, softmax_probs, use_essentia_voice)
 
 
 def unit(*v):
@@ -93,6 +93,13 @@ def test_hallucination_only_without_a_vocals_requirement():
     assert "a_1" not in rows.index  # the prompt asks for vocals
     assert rows.loc["b_1", "verdict"] == "hallucinated" and rows.loc["c_1", "verdict"] == "none"
     assert rows.loc["b_1", "category"] == "vocals" and rows.loc["b_1", "prompt_type"] == "aspect_list"
+
+
+def test_essentia_voice_with_clap_fallback():
+    essentia = pd.DataFrame({"voice__voice": [0.9]}, index=["a_1"])  # b_1 is missing
+    ev = use_essentia_voice(evidence(a_1=(0.1, 0.5), b_1=(0.3, 0.5)), essentia)
+    assert list(ev["p_vocals"]) == [0.9, 0.3]
+    assert list(ev["p_vocals_clap"]) == [0.1, 0.3]
 
 
 def test_predictions_per_category():
