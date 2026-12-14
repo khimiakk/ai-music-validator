@@ -33,6 +33,7 @@ FIGURES = RESULTS / "figures"
 TAUS = np.round(np.arange(0.30, 0.801, 0.05), 2)
 SHOWN_VERDICTS = ["satisfied", "ignored", "changed", "hallucinated"]
 MUQ_NPZ, MUQ_META = PROCESSED_DIR / "muq_audio_windows.npz", PROCESSED_DIR / "muq_meta.json"
+JUDGE_CSV = RESULTS / "metrics_judge.csv"  # written by analyze_judge.py
 GT_COLS = ["track_id", "category", "original_id", "prompt_type", "gt_mismatch", "gt_source", "gt_needs_review"]
 # chart colours: surface, text, muted text, grid, categorical slots
 SURFACE, INK, MUTED, GRID = "#fcfcfb", "#0b0b0b", "#52514e", "#e4e3df"
@@ -515,6 +516,78 @@ def md_table(header, rows) -> str:
     return "\n".join(lines)
 
 
+def judge_section(path) -> list[str]:
+    """summary section about the audio LLM judge, from its metrics file."""
+    m = pd.read_csv(path).set_index(["part", "system", "category", "metric"])
+
+    def val(*key):
+        return m.loc[key, "value"]
+
+    def ci(*key):
+        return fmt_ci(m.loc[key], "value")
+
+    def categories(part, system, metric):
+        keys = [k for k in m.index if k[0] == part and k[1] == system and k[3] == metric]
+        return list(dict.fromkeys(k[2] for k in keys))
+
+    out = ["## 13. Audio LLM judge (40 tracks)", "",
+           "`Qwen2-Audio-7B-Instruct` answers one yes/no question per requirement about 30 s from the middle of the "
+           "track (notebook 06, `scripts/analyze_judge.py`). 40 tracks of 10 prompts, all commented by the experts "
+           "(subset A). *System* = our main system on the same tracks.", "",
+           f"{val('answers', 'judge', 'all', 'questions'):.0f} questions: "
+           f"{val('answers', 'judge', 'all', 'without_answer'):.0f} without an answer, "
+           f"{val('answers', 'judge', 'all', 'unclear_answer'):.0f} answered with neither yes nor no; "
+           f"{val('answers', 'judge', 'all', 'seconds_per_question'):.1f} s per question, "
+           f"{val('answers', 'judge', 'all', 'seconds_per_track'):.1f} s per track.", ""]
+
+    controls = {c: val("controls", "judge", c, "share_yes") for c in categories("controls", "judge", "share_yes")}
+    high = [c for c, share in controls.items() if c != "all" and share >= 0.5]
+    if high:
+        out += [f"**The judge tends to say \"yes\" to everything it is asked about {' and '.join(high)}.**", ""]
+    out += ["Controls ask about an instrument or genre that is not in the prompt, so the expected answer is \"no\" "
+            "(nobody checked by listening that the element is really absent). Share of \"yes\": "
+            + ", ".join(f"{c} {share:.0%}" for c, share in controls.items()) + ". For elements the prompt asks for: "
+            + ", ".join(f"{c} {val('requirements', 'judge', c, 'share_yes'):.0%}"
+                        for c in categories("requirements", "judge", "share_yes")) + ".", ""]
+
+    rows = []
+    for c in categories("cells", "judge", "f1"):
+        positives = f"{m.loc[('cells', 'judge', c, 'f1'), 'positives']:.0f}"
+        if ("cells", "experts", c, "prompts_with_mismatch") in m.index:
+            positives += f" ({val('cells', 'experts', c, 'prompts_with_mismatch'):.0f} prompts)"
+        for system in ("judge", "system", "trivial"):
+            rows.append([c, positives, system] + [ci("cells", system, c, k)
+                                                  for k in ("precision", "recall", "f1", "roc_auc")])
+    out += ["Against the expert labels, same cells:", "",
+            md_table(["category", "positives", "system", "precision", "recall", "F1", "ROC-AUC"], rows), "",
+            "The CIs are wide because there are only 10 prompts to resample, and they are still only approximate. "
+            "Cells without a question are always right for the judge (no question, no mismatch in this sample), so the "
+            "row with only the asked cells is the fairer ROC-AUC.", ""]
+    diff = "judge - system"
+    rows = [[c, ci(diff, diff, c, "f1_diff"), ci(diff, diff, c, "roc_auc_diff")]
+            for c in categories(diff, diff, "f1_diff")]
+    out += ["Paired difference **judge − system**:", "", md_table(["category", "Δ F1", "Δ ROC-AUC"], rows), ""]
+
+    rows = [[k[1], f"{val(*k):.2f}"] for k in m.index if k[0] == "track" and k[3] == "roc_auc"]
+    out += ["Concept Coverage Score (CCS) = mean probability that a requirement of the track is satisfied: judge "
+            f"{val('track', 'judge CCS', 'all', 'mean'):.2f}, system {val('track', 'system CCS', 'all', 'mean'):.2f} "
+            "on average (per track: `results/judge_track_scores.csv`). Track level, any mismatch:", "",
+            md_table(["score", "ROC-AUC"], rows), "",
+            f"Only {val('track', 'experts', 'no mismatch', 'tracks'):.0f} tracks have no mismatch and they come from "
+            f"{val('track', 'experts', 'no mismatch', 'prompts'):.0f} prompt(s), so these ROC-AUC values cannot show "
+            "which score is better (no CI for the same reason).", ""]
+
+    pair = "judge vs system"
+    rows = [[c, f"{m.loc[('agreement', pair, c, 'share'), 'n']:.0f}", f"{val('agreement', pair, c, 'share'):.0%}",
+             f"{val('agreement', pair, c, 'kappa'):.2f}"] for c in categories("agreement", pair, "share")]
+    out += [f"Agreement per requirement (satisfied or not). The judge marks "
+            f"{val('agreement', 'judge', 'all', 'share_satisfied'):.0%} as satisfied, the system "
+            f"{val('agreement', 'system', 'all', 'share_satisfied'):.0%}, so a high % agreement is expected by chance; "
+            "kappa corrects for that:", "", md_table(["category", "requirements", "agreement", "Cohen's kappa"], rows),
+            "", "Examples of disagreements: `results/judge_examples.csv`.", ""]
+    return out
+
+
 def write_summary(path, n_boot, tau, per_cat, track, sweep_cv, enough, vocals, n_vocal_sheet, n_vocal_extra,
                   tempo_listen, emotion, shares, ptype, verdicts, vocals_model, text_mode, text_modes,
                   systems=None, muq_tables=None):
@@ -674,6 +747,8 @@ def write_summary(path, n_boot, tau, per_cat, track, sweep_cv, enough, vocals, n
         if tempo_listen and muq_tempo:
             out += [f"Tempo verdict accuracy ({muq_tempo['n']} listened tracks): CLAP "
                     f"{tempo_listen['verdict_accuracy']:.2f}, MuQ {muq_tempo['verdict_accuracy']:.2f}.", ""]
+    if JUDGE_CSV.exists():
+        out += judge_section(JUDGE_CSV)
     path.write_text("\n".join(out))
 
 

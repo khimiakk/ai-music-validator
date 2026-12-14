@@ -1,0 +1,125 @@
+part,system,category,metric,value,value_lo,value_hi,n,positives
+answers,judge,all,questions,430.0,,,,
+answers,judge,all,without_answer,0.0,,,,
+answers,judge,all,unclear_answer,0.0,,,,
+answers,judge,all,seconds_per_question,1.1748372093023254,,,,
+answers,judge,all,seconds_per_track,12.6295,,,,
+controls,judge,all,share_yes,0.55,,,80.0,
+controls,judge,genre,share_yes,0.25,,,40.0,
+controls,judge,instruments,share_yes,0.85,,,40.0,
+requirements,judge,all,share_yes,0.9294117647058824,,,340.0,
+requirements,judge,genre,share_yes,0.8888888888888888,,,36.0,
+requirements,judge,instruments,share_yes,0.9574468085106383,,,94.0,
+requirements,judge,mood,share_yes,1.0,,,80.0,
+requirements,judge,other,share_yes,0.9428571428571428,,,70.0,
+requirements,judge,tempo,share_yes,1.0,,,10.0,
+requirements,judge,vocals,share_yes,0.76,,,50.0,
+cells,judge,genre,precision,1.0,1.0,1.0,40.0,8.0
+cells,judge,genre,recall,0.5,0.0,1.0,40.0,8.0
+cells,judge,genre,f1,0.6666666666666666,0.0,1.0,40.0,8.0
+cells,judge,genre,roc_auc,0.84375,0.5625,1.0,40.0,8.0
+cells,judge,instruments,precision,0.6666666666666666,0.0,1.0,40.0,8.0
+cells,judge,instruments,recall,0.25,0.0,0.5,40.0,8.0
+cells,judge,instruments,f1,0.36363636363636365,0.0,0.6666666666666666,40.0,8.0
+cells,judge,instruments,roc_auc,0.734375,0.4097222222222222,0.986111111111111,40.0,8.0
+cells,judge,vocals,precision,0.8,0.5,0.9565217391304348,40.0,14.0
+cells,judge,vocals,recall,0.8571428571428571,0.6666666666666666,1.0,40.0,14.0
+cells,judge,vocals,f1,0.8275862068965517,0.5714285714285714,0.9545454545454546,40.0,14.0
+cells,judge,vocals,roc_auc,0.9697802197802198,0.8860031247128021,1.0,40.0,14.0
+cells,judge,other,precision,0.75,0.0,1.0,40.0,20.0
+cells,judge,other,recall,0.15,0.0,0.3333333333333333,40.0,20.0
+cells,judge,other,f1,0.25,0.0,0.47058823529411764,40.0,20.0
+cells,judge,other,roc_auc,0.7525,0.40384615384615385,1.0,40.0,20.0
+cells,judge,micro,precision,0.8076923076923077,0.5880030959752323,0.9311457174638486,160.0,50.0
+cells,judge,micro,recall,0.42,0.21993478260869564,0.596578947368421,160.0,50.0
+cells,judge,micro,f1,0.5526315789473685,0.3235294117647059,0.7111111111111111,160.0,50.0
+cells,judge,micro,roc_auc,0.8665454545454545,0.787708367976735,0.928588883541667,160.0,50.0
+cells,judge,"micro, only cells with a question",precision,0.8076923076923077,0.5880030959752323,0.9311457174638486,124.0,50.0
+cells,judge,"micro, only cells with a question",recall,0.42,0.21993478260869564,0.596578947368421,124.0,50.0
+cells,judge,"micro, only cells with a question",f1,0.5526315789473685,0.3235294117647059,0.7111111111111111,124.0,50.0
+cells,judge,"micro, only cells with a question",roc_auc,0.8016216216216215,0.7104863217365447,0.8843396376454092,124.0,50.0
+cells,system,genre,precision,0.42857142857142855,0.0,1.0,40.0,8.0
+cells,system,genre,recall,0.375,0.0,0.75,40.0,8.0
+cells,system,genre,f1,0.4,0.0,0.8,40.0,8.0
+cells,system,genre,roc_auc,0.810546875,0.576388888888889,1.0,40.0,8.0
+cells,system,instruments,precision,0.3333333333333333,0.0,0.8,40.0,8.0
+cells,system,instruments,recall,0.5,0.0,1.0,40.0,8.0
+cells,system,instruments,f1,0.4,0.0,0.8,40.0,8.0
+cells,system,instruments,roc_auc,0.68359375,0.29166666666666663,0.9861111111111112,40.0,8.0
+cells,system,vocals,precision,0.56,0.20829741379310346,0.9001190476190475,40.0,14.0
+cells,system,vocals,recall,1.0,1.0,1.0,40.0,14.0
+cells,system,vocals,f1,0.717948717948718,0.34477832512315276,0.9474342105263157,40.0,14.0
+cells,system,vocals,roc_auc,0.9065934065934065,0.7302119336602094,1.0,40.0,14.0
+cells,system,other,precision,0.9166666666666666,0.6666666666666666,1.0,40.0,20.0
+cells,system,other,recall,0.55,0.2220238095238095,0.9092803030303028,40.0,20.0
+cells,system,other,f1,0.6875,0.3333333333333333,0.9268728222996516,40.0,20.0
+cells,system,other,roc_auc,0.9025,0.7334728422619048,0.9972563244047619,40.0,20.0
+cells,system,micro,precision,0.5714285714285714,0.3888888888888889,0.7241796440489432,160.0,50.0
+cells,system,micro,recall,0.64,0.425,0.8461864406779661,160.0,50.0
+cells,system,micro,f1,0.6037735849056604,0.4145775710334423,0.742890365448505,160.0,50.0
+cells,system,micro,roc_auc,0.8011818181818182,0.6600182918249613,0.8999330771555633,160.0,50.0
+cells,system,"micro, only cells with a question",precision,0.6666666666666666,0.4847064393939394,0.8400526315789473,124.0,50.0
+cells,system,"micro, only cells with a question",recall,0.64,0.425,0.8461864406779661,124.0,50.0
+cells,system,"micro, only cells with a question",f1,0.6530612244897959,0.4614864864864865,0.803585235640648,124.0,50.0
+cells,system,"micro, only cells with a question",roc_auc,0.7844594594594594,0.6363631733103797,0.9098441370400069,124.0,50.0
+cells,trivial,genre,precision,0.2857142857142857,0.0,0.6153846153846154,40.0,8.0
+cells,trivial,genre,recall,1.0,1.0,1.0,40.0,8.0
+cells,trivial,genre,f1,0.4444444444444444,0.0,0.7619047619047619,40.0,8.0
+cells,trivial,genre,roc_auc,0.71875,0.4444444444444444,0.8888888888888888,40.0,8.0
+cells,trivial,instruments,precision,0.21052631578947367,0.0,0.5,40.0,8.0
+cells,trivial,instruments,recall,1.0,1.0,1.0,40.0,8.0
+cells,trivial,instruments,f1,0.34782608695652173,0.0,0.6666666666666666,40.0,8.0
+cells,trivial,instruments,roc_auc,0.671875,0.28125,1.0,40.0,8.0
+cells,trivial,vocals,precision,0.5384615384615384,0.22727272727272727,0.8125,40.0,14.0
+cells,trivial,vocals,recall,1.0,1.0,1.0,40.0,14.0
+cells,trivial,vocals,f1,0.7,0.37037037037037035,0.896551724137931,40.0,14.0
+cells,trivial,vocals,roc_auc,0.7527472527472527,0.47399392309878247,0.9583333333333334,40.0,14.0
+cells,trivial,other,precision,0.625,0.3125,0.9166666666666666,40.0,20.0
+cells,trivial,other,recall,1.0,1.0,1.0,40.0,20.0
+cells,trivial,other,f1,0.7692307692307693,0.47619047619047616,0.9565217391304348,40.0,20.0
+cells,trivial,other,roc_auc,0.825,0.6561899038461538,0.9761904761904762,40.0,20.0
+cells,trivial,micro,precision,0.4032258064516129,0.2903225806451613,0.5086206896551724,160.0,50.0
+cells,trivial,micro,recall,1.0,1.0,1.0,160.0,50.0
+cells,trivial,micro,f1,0.5747126436781609,0.45,0.6742857142857143,160.0,50.0
+cells,trivial,micro,roc_auc,0.7312727272727273,0.6198921123875913,0.8529903743315508,160.0,50.0
+cells,trivial,"micro, only cells with a question",precision,0.4032258064516129,0.2903225806451613,0.5086206896551724,124.0,50.0
+cells,trivial,"micro, only cells with a question",recall,1.0,1.0,1.0,124.0,50.0
+cells,trivial,"micro, only cells with a question",f1,0.5747126436781609,0.45,0.6742857142857143,124.0,50.0
+cells,trivial,"micro, only cells with a question",roc_auc,0.6005405405405406,0.46258014534530345,0.7599509164813253,124.0,50.0
+cells,experts,genre,prompts_with_mismatch,2.0,,,,
+cells,experts,instruments,prompts_with_mismatch,2.0,,,,
+cells,experts,vocals,prompts_with_mismatch,5.0,,,,
+cells,experts,other,prompts_with_mismatch,6.0,,,,
+judge - system,judge - system,genre,f1_diff,0.2666666666666666,0.0,0.6,,
+judge - system,judge - system,genre,roc_auc_diff,0.033203125,-0.0546875,0.11480654761904734,,
+judge - system,judge - system,instruments,f1_diff,-0.036363636363636376,-0.2558041958041959,0.20779220779220775,,
+judge - system,judge - system,instruments,roc_auc_diff,0.05078125,-0.17361111111111105,0.3333333333333333,,
+judge - system,judge - system,vocals,f1_diff,0.10963748894783376,-0.1010071121366575,0.3589869281045751,,
+judge - system,judge - system,vocals,roc_auc_diff,0.0631868131868133,-0.09915981812533546,0.24235433983375954,,
+judge - system,judge - system,other,f1_diff,-0.4375,-0.6933333333333334,-0.2198070030328095,,
+judge - system,judge - system,other,roc_auc_diff,-0.15000000000000002,-0.44811197916666656,0.06256249999999994,,
+judge - system,judge - system,micro,f1_diff,-0.05114200595829188,-0.17836686534871876,0.044204938548273544,,
+judge - system,judge - system,micro,roc_auc_diff,0.06536363636363629,-0.01802970233202795,0.17216044703743974,,
+track,judge CCS,any mismatch,roc_auc,0.9027777777777778,,,40.0,36.0
+track,system CCS,any mismatch,roc_auc,0.875,,,40.0,36.0
+track,"system, highest mismatch score (main results)",any mismatch,roc_auc,0.8750000000000001,,,40.0,36.0
+track,judge CCS,all,mean,0.8658840516673265,,,40.0,
+track,system CCS,all,mean,0.703102834630384,,,40.0,
+track,experts,no mismatch,tracks,4.0,,,,
+track,experts,no mismatch,prompts,1.0,,,,
+agreement,judge vs system,all,share,0.836676217765043,,,349.0,
+agreement,judge vs system,all,kappa,0.3184294377633877,,,349.0,
+agreement,judge vs system,genre,share,0.8611111111111112,,,36.0,
+agreement,judge vs system,genre,kappa,0.47058823529411764,,,36.0,
+agreement,judge vs system,instruments,share,0.8229166666666666,,,96.0,
+agreement,judge vs system,instruments,kappa,0.04225352112676062,,,96.0,
+agreement,judge vs system,mood,share,0.8875,,,80.0,
+agreement,judge vs system,mood,kappa,0.0,,,80.0,
+agreement,judge vs system,other,share,0.7857142857142857,,,70.0,
+agreement,judge vs system,other,kappa,0.03314917127071837,,,70.0,
+agreement,judge vs system,tempo,share,0.9,,,10.0,
+agreement,judge vs system,tempo,kappa,0.0,,,10.0,
+agreement,judge vs system,vocals,share,0.8245614035087719,,,57.0,
+agreement,judge vs system,vocals,kappa,0.6052631578947368,,,57.0,
+agreement,judge,all,share_satisfied,0.9111747851002865,,,349.0,
+agreement,system,all,share_satisfied,0.8166189111747851,,,349.0,

@@ -231,3 +231,72 @@ Global similarity = the whole prompt vs the track, without requirements.
 Vocal presence accuracy (256 tracks): CLAP 0.820, MuQ 0.613, difference -0.207 [-0.301, -0.117].
 
 Tempo verdict accuracy (24 listened tracks): CLAP 0.71, MuQ 0.75.
+
+## 13. Audio LLM judge (40 tracks)
+
+`Qwen2-Audio-7B-Instruct` answers one yes/no question per requirement about 30 s from the middle of the track (notebook 06, `scripts/analyze_judge.py`). 40 tracks of 10 prompts, all commented by the experts (subset A). *System* = our main system on the same tracks.
+
+430 questions: 0 without an answer, 0 answered with neither yes nor no; 1.2 s per question, 12.6 s per track.
+
+**The judge tends to say "yes" to everything it is asked about instruments.**
+
+Controls ask about an instrument or genre that is not in the prompt, so the expected answer is "no" (nobody checked by listening that the element is really absent). Share of "yes": all 55%, genre 25%, instruments 85%. For elements the prompt asks for: all 93%, genre 89%, instruments 96%, mood 100%, other 94%, tempo 100%, vocals 76%.
+
+Against the expert labels, same cells:
+
+| category | positives | system | precision | recall | F1 | ROC-AUC |
+|---|---|---|---|---|---|---|
+| genre | 8 (2 prompts) | judge | 1.00 [1.00, 1.00] | 0.50 [0.00, 1.00] | 0.67 [0.00, 1.00] | 0.84 [0.56, 1.00] |
+| genre | 8 (2 prompts) | system | 0.43 [0.00, 1.00] | 0.38 [0.00, 0.75] | 0.40 [0.00, 0.80] | 0.81 [0.58, 1.00] |
+| genre | 8 (2 prompts) | trivial | 0.29 [0.00, 0.62] | 1.00 [1.00, 1.00] | 0.44 [0.00, 0.76] | 0.72 [0.44, 0.89] |
+| instruments | 8 (2 prompts) | judge | 0.67 [0.00, 1.00] | 0.25 [0.00, 0.50] | 0.36 [0.00, 0.67] | 0.73 [0.41, 0.99] |
+| instruments | 8 (2 prompts) | system | 0.33 [0.00, 0.80] | 0.50 [0.00, 1.00] | 0.40 [0.00, 0.80] | 0.68 [0.29, 0.99] |
+| instruments | 8 (2 prompts) | trivial | 0.21 [0.00, 0.50] | 1.00 [1.00, 1.00] | 0.35 [0.00, 0.67] | 0.67 [0.28, 1.00] |
+| vocals | 14 (5 prompts) | judge | 0.80 [0.50, 0.96] | 0.86 [0.67, 1.00] | 0.83 [0.57, 0.95] | 0.97 [0.89, 1.00] |
+| vocals | 14 (5 prompts) | system | 0.56 [0.21, 0.90] | 1.00 [1.00, 1.00] | 0.72 [0.34, 0.95] | 0.91 [0.73, 1.00] |
+| vocals | 14 (5 prompts) | trivial | 0.54 [0.23, 0.81] | 1.00 [1.00, 1.00] | 0.70 [0.37, 0.90] | 0.75 [0.47, 0.96] |
+| other | 20 (6 prompts) | judge | 0.75 [0.00, 1.00] | 0.15 [0.00, 0.33] | 0.25 [0.00, 0.47] | 0.75 [0.40, 1.00] |
+| other | 20 (6 prompts) | system | 0.92 [0.67, 1.00] | 0.55 [0.22, 0.91] | 0.69 [0.33, 0.93] | 0.90 [0.73, 1.00] |
+| other | 20 (6 prompts) | trivial | 0.62 [0.31, 0.92] | 1.00 [1.00, 1.00] | 0.77 [0.48, 0.96] | 0.82 [0.66, 0.98] |
+| micro | 50 | judge | 0.81 [0.59, 0.93] | 0.42 [0.22, 0.60] | 0.55 [0.32, 0.71] | 0.87 [0.79, 0.93] |
+| micro | 50 | system | 0.57 [0.39, 0.72] | 0.64 [0.42, 0.85] | 0.60 [0.41, 0.74] | 0.80 [0.66, 0.90] |
+| micro | 50 | trivial | 0.40 [0.29, 0.51] | 1.00 [1.00, 1.00] | 0.57 [0.45, 0.67] | 0.73 [0.62, 0.85] |
+| micro, only cells with a question | 50 | judge | 0.81 [0.59, 0.93] | 0.42 [0.22, 0.60] | 0.55 [0.32, 0.71] | 0.80 [0.71, 0.88] |
+| micro, only cells with a question | 50 | system | 0.67 [0.48, 0.84] | 0.64 [0.42, 0.85] | 0.65 [0.46, 0.80] | 0.78 [0.64, 0.91] |
+| micro, only cells with a question | 50 | trivial | 0.40 [0.29, 0.51] | 1.00 [1.00, 1.00] | 0.57 [0.45, 0.67] | 0.60 [0.46, 0.76] |
+
+The CIs are wide because there are only 10 prompts to resample, and they are still only approximate. Cells without a question are always right for the judge (no question, no mismatch in this sample), so the row with only the asked cells is the fairer ROC-AUC.
+
+Paired difference **judge − system**:
+
+| category | Δ F1 | Δ ROC-AUC |
+|---|---|---|
+| genre | 0.27 [0.00, 0.60] | 0.03 [-0.05, 0.11] |
+| instruments | -0.04 [-0.26, 0.21] | 0.05 [-0.17, 0.33] |
+| vocals | 0.11 [-0.10, 0.36] | 0.06 [-0.10, 0.24] |
+| other | -0.44 [-0.69, -0.22] | -0.15 [-0.45, 0.06] |
+| micro | -0.05 [-0.18, 0.04] | 0.07 [-0.02, 0.17] |
+
+Concept Coverage Score (CCS) = mean probability that a requirement of the track is satisfied: judge 0.87, system 0.70 on average (per track: `results/judge_track_scores.csv`). Track level, any mismatch:
+
+| score | ROC-AUC |
+|---|---|
+| judge CCS | 0.90 |
+| system CCS | 0.88 |
+| system, highest mismatch score (main results) | 0.88 |
+
+Only 4 tracks have no mismatch and they come from 1 prompt(s), so these ROC-AUC values cannot show which score is better (no CI for the same reason).
+
+Agreement per requirement (satisfied or not). The judge marks 91% as satisfied, the system 82%, so a high % agreement is expected by chance; kappa corrects for that:
+
+| category | requirements | agreement | Cohen's kappa |
+|---|---|---|---|
+| all | 349 | 84% | 0.32 |
+| genre | 36 | 86% | 0.47 |
+| instruments | 96 | 82% | 0.04 |
+| mood | 80 | 89% | 0.00 |
+| other | 70 | 79% | 0.03 |
+| tempo | 10 | 90% | 0.00 |
+| vocals | 57 | 82% | 0.61 |
+
+Examples of disagreements: `results/judge_examples.csv`.
