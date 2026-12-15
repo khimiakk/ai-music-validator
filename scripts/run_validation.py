@@ -34,6 +34,7 @@ TAUS = np.round(np.arange(0.30, 0.801, 0.05), 2)
 SHOWN_VERDICTS = ["satisfied", "ignored", "changed", "hallucinated"]
 MUQ_NPZ, MUQ_META = PROCESSED_DIR / "muq_audio_windows.npz", PROCESSED_DIR / "muq_meta.json"
 JUDGE_CSV = RESULTS / "metrics_judge.csv"  # written by analyze_judge.py
+VOCAL_SHEETS = ["vocals_listening.csv", "vocals_listening_extra.csv"]  # clap errors, other essentia errors
 GT_COLS = ["track_id", "category", "original_id", "prompt_type", "gt_mismatch", "gt_source", "gt_needs_review"]
 # chart colours: surface, text, muted text, grid, categorical slots
 SURFACE, INK, MUTED, GRID = "#fcfcfb", "#0b0b0b", "#52514e", "#e4e3df"
@@ -177,6 +178,26 @@ def evaluate_vocals(evidence, gt_track, reqs, comments, n_boot):
     elif len(extra):
         extra.to_csv(extra_path, index=False)
     return pd.DataFrame(rows), len(sheet), len(extra)
+
+
+def evaluate_vocals_listening(p_vocals):
+    """accuracy of each vocals model on the labelled listening sheets."""
+    rows = []
+    for name in VOCAL_SHEETS:
+        if not (RESULTS / name).exists():
+            continue
+        sheet = pd.read_csv(RESULTS / name, dtype={"my_label": str}).set_index("track_id")
+        label = sheet["my_label"].fillna("").str.strip().str.lower()
+        sheet, label = sheet[label.isin(["vocals", "no vocals"])], label[label.isin(["vocals", "no vocals"])]
+        if sheet.empty:
+            continue
+        heard = label == "vocals"
+        for system, p in p_vocals.items():
+            rows.append(dict(sheet=name, system=system, n=len(sheet), heard_vocals=int(heard.sum()),
+                             gt_confirmed=int((heard == (sheet["vocals_present_gt"] == 1)).sum()),
+                             correct=int((heard == (p.loc[sheet.index] >= 0.5)).sum())))
+    out = pd.DataFrame(rows, columns=["sheet", "system", "n", "heard_vocals", "gt_confirmed", "correct"])
+    return out.assign(accuracy=out["correct"] / out["n"])
 
 
 def evaluate_tempo_listening(verdicts, evidence, class_means):
@@ -588,8 +609,26 @@ def judge_section(path) -> list[str]:
     return out
 
 
+def vocals_listening_section(listening):
+    """summary lines for the vocal listening check."""
+    out = ["Listening check (labels from `results/vocals_listening*.csv`):", ""]
+    if listening.empty:
+        return out + ["No vocal labels yet.", ""]
+    rows = [[r["sheet"], r["system"], f"{r['heard_vocals']}/{r['n']}", f"{r['gt_confirmed']}/{r['n']}",
+             f"{r['correct']}/{r['n']} ({r['accuracy']:.2f})"] for _, r in listening.iterrows()]
+    out += [md_table(["sheet", "system", "vocals heard", "reference confirmed", "system correct"], rows), "",
+            "These are not random samples: `vocals_listening.csv` has the tracks where CLAP disagreed with the "
+            "reference, `vocals_listening_extra.csv` the other tracks where Essentia did. So the first sheet is "
+            "biased against CLAP and the second against Essentia; the accuracy on all 256 tracks is the fair "
+            "comparison.", ""]
+    missing = [name for name in VOCAL_SHEETS if name not in set(listening["sheet"])]
+    if missing:
+        out += [f"Not labelled yet: {', '.join(f'`{name}`' for name in missing)}.", ""]
+    return out
+
+
 def write_summary(path, n_boot, tau, per_cat, track, sweep_cv, enough, vocals, n_vocal_sheet, n_vocal_extra,
-                  tempo_listen, emotion, shares, ptype, verdicts, vocals_model, text_mode, text_modes,
+                  vocals_listen, tempo_listen, emotion, shares, ptype, verdicts, vocals_model, text_mode, text_modes,
                   systems=None, muq_tables=None):
     voice = {"clap": "CLAP", "essentia": "Essentia"}[vocals_model]
     out = ["# Results summary", "",
@@ -649,6 +688,7 @@ def write_summary(path, n_boot, tau, per_cat, track, sweep_cv, enough, vocals, n
     out += [md_table(["label source", "tracks", "accuracy", "macro-F1"], rows), "",
             f"{n_vocal_sheet} disagreements: {n_vocal_sheet - n_vocal_extra} are in `results/vocals_listening.csv`, "
             f"{n_vocal_extra} in `results/vocals_listening_extra.csv`.", ""]
+    out += vocals_listening_section(vocals_listen)
 
     out += ["## 6. Tempo (listening check)", ""]
     if tempo_listen is None:
@@ -806,6 +846,11 @@ def main():
     vocals, n_vocal_sheet, n_vocal_extra = evaluate_vocals(evidence, inp["gt_track"], inp["reqs"], inp["comments"],
                                                            args.n_boot)
     vocals.to_csv(RESULTS / "metrics_vocals.csv", index=False)
+    p_vocals = {"CLAP": clap_evidence["p_vocals"]}
+    if essentia is not None:
+        p_vocals["Essentia"] = use_essentia_voice(clap_evidence, essentia)["p_vocals"]
+    vocals_listen = evaluate_vocals_listening(p_vocals)
+    vocals_listen.to_csv(RESULTS / "metrics_vocals_listening.csv", index=False)
     tempo_listen = evaluate_tempo_listening(verdicts, evidence, class_means)
     emotion, confusion = evaluate_emotion(E, track_ids, inp["gt_track"], scorer.embed_text, logit_scale, args.n_boot)
     emotion.to_csv(RESULTS / "metrics_emotion.csv", index=False)
@@ -855,7 +900,7 @@ def main():
         systems = (sys_cat, sys_track, sys_vocals, sys_paired, info)
 
     write_summary(RESULTS / "summary.md", args.n_boot, args.tau, per_cat, track, sweep_cv, enough, vocals,
-                  n_vocal_sheet, n_vocal_extra, tempo_listen, emotion, shares, ptype, verdicts, vocals_model,
+                  n_vocal_sheet, n_vocal_extra, vocals_listen, tempo_listen, emotion, shares, ptype, verdicts, vocals_model,
                   args.text_mode, text_modes, systems, muq_tables)
     print(f"done -> {RESULTS / 'summary.md'}")
 

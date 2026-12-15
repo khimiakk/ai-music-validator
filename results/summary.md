@@ -84,6 +84,17 @@ The main system uses the Essentia voice model for vocal presence and hallucinate
 
 21 disagreements: 1 are in `results/vocals_listening.csv`, 20 in `results/vocals_listening_extra.csv`.
 
+Listening check (labels from `results/vocals_listening*.csv`):
+
+| sheet | system | vocals heard | reference confirmed | system correct |
+|---|---|---|---|---|
+| vocals_listening.csv | CLAP | 46/46 | 46/46 | 0/46 (0.00) |
+| vocals_listening.csv | Essentia | 46/46 | 46/46 | 45/46 (0.98) |
+
+These are not random samples: `vocals_listening.csv` has the tracks where CLAP disagreed with the reference, `vocals_listening_extra.csv` the other tracks where Essentia did. So the first sheet is biased against CLAP and the second against Essentia; the accuracy on all 256 tracks is the fair comparison.
+
+Not labelled yet: `vocals_listening_extra.csv`.
+
 ## 6. Tempo (listening check)
 
 24 labelled tracks: verdict accuracy 0.79, tempo class accuracy 0.79.
