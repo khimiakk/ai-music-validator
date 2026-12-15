@@ -2,7 +2,7 @@
 import numpy as np
 
 from aimv.evaluation import (binary_metrics, cluster_bootstrap, metrics_with_ci, oof_threshold_predictions,
-                             paired_difference)
+                             own_prompt_ranks, paired_difference)
 
 
 def test_binary_metrics():
@@ -47,3 +47,9 @@ def test_paired_difference():
     assert same["f1_diff"] == 0 and same["roc_auc_diff_lo"] == 0 and same["roc_auc_diff_hi"] == 0
     better = paired_difference(y, noisy > 0.5, noisy, sharp > 0.5, sharp, groups, n_boot=200)
     assert better["roc_auc_diff"] > 0 and better["roc_auc_diff_lo"] > 0  # b - a, clearly above 0
+
+
+def test_own_prompt_ranks():
+    texts = np.eye(3)
+    audio = np.array([[0.9, 0.5, 0.1], [0.9, 0.5, 0.1], [0.9, 0.5, 0.1]])
+    assert list(own_prompt_ranks(audio, texts, own=[0, 1, 2])) == [1, 2, 3]

@@ -16,6 +16,11 @@ def reqs_of(text, prompt_type="aspect_list"):
     return {(r.category, r.value): r.polarity for r in parse_prompt(text, prompt_type)}
 
 
+def test_stringed_instrument_is_a_guitar():
+    r = reqs_of("electric guitar, stringed instrument, amplified guitar")
+    assert ("instruments", "guitar") in r and ("instruments", "strings") not in r
+
+
 def test_no_voices_instrumental():
     r = reqs_of("techno song, no voices, instrumental")
     assert r[("vocals", "vocals")] == -1

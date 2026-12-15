@@ -1,0 +1,5 @@
+system,prompt_type,tracks,prompts,median_rank,top1,top5
+clap,aspect_list,128,64,9.0,0.1171875,0.375
+clap,caption,128,64,8.0,0.1171875,0.3828125
+muq,aspect_list,128,64,5.0,0.171875,0.53125
+muq,caption,128,64,9.0,0.1484375,0.4375

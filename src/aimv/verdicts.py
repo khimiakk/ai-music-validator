@@ -7,7 +7,7 @@ import numpy as np
 import pandas as pd
 
 from . import CATEGORIES
-from .audio.clap import track_embedding
+from .audio.clap import l2norm, track_embedding
 from .audio.tempo import TEMPO_CLASSES, tempo_verdict, tempo_word_verdict
 from .data import PROCESSED_DIR, PROMPT_TYPE_BY_VERSION
 
@@ -18,6 +18,8 @@ TEMPO_COLS = [f"p_{c}" for c in TEMPO_CLASSES]
 RULE_CHECKS = {"tempo", "vocal_presence", "vocal_gender"}  # every other check is a calibrated CLAP check
 MISMATCH_VERDICTS = {"ignored", "changed", "hallucinated"}
 DEFAULT_TAU = 0.5
+ENSEMBLE_TEXTS = ["music with {x}", "a song featuring {x}", "the sound of {x}", "{x} playing"]
+ENSEMBLE_CATEGORIES = ["instruments", "genre"]  # used by --text-mode ensemble
 
 ESSENTIA_CSV = PROCESSED_DIR / "essentia_scores.csv"
 ESSENTIA_PREFIX = {"essentia_genre": "genre", "essentia_instrument": "instr", "essentia_mood": "mood"}
@@ -61,12 +63,20 @@ def percentile(s: float, ref: np.ndarray) -> float:
     return float((ref < s).mean() + 0.5 * (ref == s).mean())
 
 
-def clap_percentiles(reqs: pd.DataFrame, track_ids, E, embed_text) -> pd.DataFrame:
-    """s and score_pct for every CLAP-check requirement."""
+def ensemble_embedding(value: str, embed_text) -> np.ndarray:
+    """normalised mean of several phrases about one element."""
+    return l2norm(embed_text([t.format(x=value) for t in ENSEMBLE_TEXTS]).mean(axis=0))
+
+
+def clap_percentiles(reqs: pd.DataFrame, track_ids, E, embed_text, ensemble=()) -> pd.DataFrame:
+    """s and score_pct for CLAP checks; ensemble = categories with several phrases."""
     clap = reqs[~reqs["check"].isin(RULE_CHECKS)].copy()
     clap["text"] = [presence_text(t, v, p) for t, v, p in zip(clap["clap_text"], clap["value"], clap["polarity"])]
-    texts = sorted(set(clap["text"]))
-    text_emb = dict(zip(texts, embed_text(texts)))
+    use = clap["category"].isin(ensemble) & (clap["polarity"] > 0)  # prohibitions keep presence_text
+    texts = sorted(set(clap.loc[~use, "text"]))
+    text_emb = dict(zip(texts, embed_text(texts))) if texts else {}
+    clap.loc[use, "text"] = "ensemble: " + clap.loc[use, "value"]
+    text_emb.update({f"ensemble: {v}": ensemble_embedding(v, embed_text) for v in clap.loc[use, "value"].unique()})
     pos = {t: i for i, t in enumerate(track_ids)}
     mentioned = reqs.groupby(["category", "value"])["track_id"].agg(set)
 
@@ -120,6 +130,14 @@ def add_essentia_voice(evidence: pd.DataFrame, essentia: pd.DataFrame) -> pd.Dat
     """add p_voice, the Essentia probability of "voice", to evidence."""
     ev = evidence.copy()
     ev["p_voice"] = essentia["voice__voice"].reindex(ev.index) if "voice__voice" in essentia.columns else np.nan
+    return ev
+
+
+def use_essentia_voice(evidence: pd.DataFrame, essentia: pd.DataFrame) -> pd.DataFrame:
+    """p_vocals from Essentia, CLAP where it is missing."""
+    ev = add_essentia_voice(evidence, essentia)
+    ev["p_vocals_clap"] = ev["p_vocals"]
+    ev["p_vocals"] = ev["p_voice"].fillna(ev["p_vocals_clap"])
     return ev
 
 

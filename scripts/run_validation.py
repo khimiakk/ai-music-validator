@@ -20,17 +20,19 @@ from aimv.audio.tempo import TEMPO_CLASSES, TEMPO_WORD_CLASSES, prior_correct  #
 from aimv.data import PROCESSED_DIR, PROJECT_ROOT, load_sunocaps  # noqa: E402
 from aimv.evaluation import (MIN_POSITIVES, binary_metrics, category_metrics, cluster_bootstrap,  # noqa: E402
                              fmt_ci, metrics_with_ci, multiclass_metrics_with_ci, oof_threshold_predictions,
-                             paired_difference, with_ci)
-from aimv.verdicts import (DEFAULT_TAU, ESSENTIA_CSV, ESSENTIA_PREFIX, SYSTEMS, TEMPO_COLS,  # noqa: E402
-                           add_essentia_voice, all_verdicts, apply_tau, audio_evidence, clap_percentiles,
-                           essentia_percentiles, load_essentia_scores, predictions_per_category, softmax_probs,
-                           stack_track_embeddings, system_inputs)
+                             own_prompt_ranks, paired_difference, with_ci)
+from aimv.verdicts import (DEFAULT_TAU, ENSEMBLE_CATEGORIES, ENSEMBLE_TEXTS, ESSENTIA_CSV,  # noqa: E402
+                           ESSENTIA_PREFIX, SYSTEMS, TEMPO_COLS, add_essentia_voice, all_verdicts, apply_tau,
+                           audio_evidence, clap_percentiles, essentia_percentiles, load_essentia_scores,
+                           predictions_per_category, softmax_probs, stack_track_embeddings, system_inputs,
+                           use_essentia_voice)
 from aimv.vocab import SUNOCAPS_EMOTIONS  # noqa: E402
 
 RESULTS = PROJECT_ROOT / "results"
 FIGURES = RESULTS / "figures"
 TAUS = np.round(np.arange(0.30, 0.801, 0.05), 2)
 SHOWN_VERDICTS = ["satisfied", "ignored", "changed", "hallucinated"]
+MUQ_NPZ, MUQ_META = PROCESSED_DIR / "muq_audio_windows.npz", PROCESSED_DIR / "muq_meta.json"
 GT_COLS = ["track_id", "category", "original_id", "prompt_type", "gt_mismatch", "gt_source", "gt_needs_review"]
 # chart colours: surface, text, muted text, grid, categorical slots
 SURFACE, INK, MUTED, GRID = "#fcfcfb", "#0b0b0b", "#52514e", "#e4e3df"
@@ -54,6 +56,22 @@ def load_inputs():
     )
 
 
+def load_muq(reqs, track_ids, ensemble=()):
+    """MuQ-MuLan evidence and scores, same texts and calibration as CLAP."""
+    if not MUQ_NPZ.exists():
+        return None
+    from aimv.audio.muq import MuQScorer
+
+    meta = json.load(open(MUQ_META))
+    scorer = MuQScorer(meta["model"])  # text embeddings only
+    window_embs = dict(np.load(MUQ_NPZ))
+    _, E = stack_track_embeddings({t: window_embs[t] for t in track_ids})
+    evidence = audio_evidence(track_ids, E, scorer.embed_text, meta["logit_scale"])
+    return dict(E=E, embed_text=scorer.embed_text, evidence=evidence,
+                scores=clap_percentiles(reqs, track_ids, E, scorer.embed_text, ensemble),
+                class_means=evidence[TEMPO_COLS].mean().to_numpy())
+
+
 def subsets(cells: pd.DataFrame) -> dict:
     """ground-truth subsets: commented, commented and reviewed, all tracks."""
     a = cells[cells["gt_source"] != "no_comment_assumed_ok"]
@@ -70,14 +88,18 @@ def evaluate_categories(preds, n_boot):
     return pd.concat(frames, ignore_index=True)
 
 
-def evaluate_track_level(preds, gt_track, track_ids, E, prompts, embed_text, n_boot):
-    """track-level any_mismatch: modular vs CLAP similarity vs trivial."""
-    pos = {t: i for i, t in enumerate(track_ids)}
-    per_track = preds.groupby("track_id").agg(modular=("pred_score", "max"), modular_any=("pred_mismatch", "any"),
-                                              trivial=("n_requirements", lambda n: (n > 0).sum()))
+def prompt_similarity(track_ids, E, prompts, embed_text) -> pd.Series:
+    """similarity of every track to its whole prompt."""
     texts = sorted(set(prompts[track_ids]))
     text_emb = dict(zip(texts, embed_text(texts)))
-    per_track["prompt_similarity"] = [float(E[pos[t]] @ text_emb[prompts[t]]) for t in per_track.index]
+    return pd.Series([float(e @ text_emb[prompts[t]]) for t, e in zip(track_ids, E)], index=track_ids)
+
+
+def evaluate_track_level(preds, gt_track, track_ids, E, prompts, embed_text, n_boot):
+    """track-level any_mismatch: modular vs CLAP similarity vs trivial."""
+    per_track = preds.groupby("track_id").agg(modular=("pred_score", "max"), modular_any=("pred_mismatch", "any"),
+                                              trivial=("n_requirements", lambda n: (n > 0).sum()))
+    per_track["prompt_similarity"] = prompt_similarity(track_ids, E, prompts, embed_text)
     t = gt_track.set_index("track_id").join(per_track)
 
     rows, roc = [], {}
@@ -146,7 +168,14 @@ def evaluate_vocals(evidence, gt_track, reqs, comments, n_boot):
         print(f"  {path.name} already exists, not overwriting it")
     else:
         sheet.to_csv(path, index=False)
-    return pd.DataFrame(rows), len(sheet)
+    # new disagreements that are not in the first sheet
+    extra = sheet[~sheet["track_id"].isin(pd.read_csv(path)["track_id"])]
+    extra_path = RESULTS / "vocals_listening_extra.csv"
+    if extra_path.exists():
+        print(f"  {extra_path.name} already exists, not overwriting it")
+    elif len(extra):
+        extra.to_csv(extra_path, index=False)
+    return pd.DataFrame(rows), len(sheet), len(extra)
 
 
 def evaluate_tempo_listening(verdicts, evidence, class_means):
@@ -223,16 +252,60 @@ def prompt_type_comparison(verdicts, gt_track, n_boot):
     return pd.DataFrame(rows)
 
 
-def compare_systems(inp, track_ids, evidence, clap_scores, class_means, tau, essentia, n_boot):
-    """compare CLAP, Essentia and their average, with paired differences."""
+def track_level_parts(gt, score):
+    """subset -> (y, out-of-fold prediction, score, groups) for any mismatch."""
+    t = gt.join(score.rename("score"))
+    parts = {}
+    for name, part in (("A_commented", t[t["has_comment"]]), ("B_all", t)):
+        y, groups, score = part["any_mismatch"].to_numpy(bool), part["original_id"].to_numpy(), part["score"]
+        pred, _ = oof_threshold_predictions(y, score.to_numpy(float), groups)
+        parts[name] = (y, pred, score.to_numpy(float), groups)
+    return parts
+
+
+def paired_systems(a, b, gt, n_boot):
+    """paired differences system b - system a, all levels."""
+    paired = []
+    cells_a, cells_b = a["cells"], b["cells"]
+    cat = cells_a["category"].to_numpy()
+    y = cells_a["gt_mismatch"].to_numpy(bool)
+    enough = [c for c in CATEGORIES if y[cat == c].sum() >= MIN_POSITIVES]
+    for c in enough + ["micro"]:
+        m = np.isin(cat, enough) if c == "micro" else cat == c
+        diff = paired_difference(y[m], cells_a["pred_mismatch"].to_numpy()[m], cells_a["pred_score"].to_numpy()[m],
+                                 cells_b["pred_mismatch"].to_numpy()[m], cells_b["pred_score"].to_numpy()[m],
+                                 cells_a["original_id"].to_numpy()[m], n_boot)
+        paired.append(dict(level="category", subset="A_commented", category=c, **diff))
+    paired += paired_track_level(a["track"], b["track"], "track", n_boot)
+    y_v = gt["vocals_present_gt"].astype(int).to_numpy()
+    acc = lambda i: {"accuracy_diff": float(np.mean(b["vocals"][i] == y_v[i]) - np.mean(a["vocals"][i] == y_v[i]))}  # noqa: E731
+    boot = cluster_bootstrap(acc, gt["original_id"].to_numpy(), n_boot)
+    paired.append(dict(level="vocal presence", subset="all", category="accuracy",
+                       **with_ci(acc(np.arange(len(y_v))), boot, ["accuracy_diff"])))
+    return paired
+
+
+def paired_track_level(a, b, level, n_boot):
+    """paired track-level differences b - a for both subsets."""
+    return [dict(level=level, subset=name, category="any mismatch",
+                 **paired_difference(y, pred_a, score_a, *b[name][1:3], groups, n_boot))
+            for name, (y, pred_a, score_a, groups) in a.items()]
+
+
+def compare_systems(inp, track_ids, evidence, clap_scores, class_means, tau, essentia, n_boot, muq=None):
+    """compare CLAP, Essentia, their average and MuQ, with paired differences."""
     ess_scores = essentia_percentiles(inp["reqs"], essentia, track_ids)
     ev_all = add_essentia_voice(evidence, essentia)
     gt = inp["gt_track"].set_index("track_id")
     per_cat, track, vocals, all_v = [], [], [], []
-    kept = {}  # system -> (subset-A cells, track-level parts, vocal predictions)
-    for system in SYSTEMS:
-        ev, scores = system_inputs(system, ev_all, clap_scores, ess_scores)
-        v = all_verdicts(inp["reqs"], ev, scores, class_means, tau, inp["bpm"])
+    kept = {}  # system -> subset-A cells, track-level parts, vocal predictions
+    for system in SYSTEMS + (["muq"] if muq else []):
+        if system == "muq":
+            ev, scores, means = muq["evidence"], muq["scores"], muq["class_means"]
+        else:
+            ev, scores = system_inputs(system, ev_all, clap_scores, ess_scores)
+            means = class_means
+        v = all_verdicts(inp["reqs"], ev, scores, means, tau, inp["bpm"])
         all_v.append(v.assign(system=system))
         preds = predictions_per_category(v, track_ids).merge(inp["gt_cat"][GT_COLS], on=["track_id", "category"])
         parts = subsets(preds)
@@ -242,49 +315,101 @@ def compare_systems(inp, track_ids, evidence, clap_scores, class_means, tau, ess
                 cells = parts[name]
                 trivial = cells.assign(pred_mismatch=cells["n_requirements"] > 0, pred_score=cells["n_requirements"])
                 per_cat.append(category_metrics(trivial, CATEGORIES, n_boot).assign(system="trivial", subset=name))
-        t = gt.join(preds.groupby("track_id")["pred_score"].max().rename("score"))
-        track_parts = {}
-        for name, part in (("A_commented", t[t["has_comment"]]), ("B_all", t)):
-            y, groups, score = part["any_mismatch"].to_numpy(bool), part["original_id"].to_numpy(), part["score"]
-            pred, _ = oof_threshold_predictions(y, score.to_numpy(float), groups)
+        track_parts = track_level_parts(gt, preds.groupby("track_id")["pred_score"].max())
+        for name, (y, pred, score, groups) in track_parts.items():
             track.append(dict(system=system, subset=name, **metrics_with_ci(y, pred, score, groups, n_boot)))
-            track_parts[name] = (y, pred, score.to_numpy(float), groups)
         vv = gt.join(ev["p_vocals"])
         vocal_pred = (vv["p_vocals"] >= 0.5).astype(int)
         vocals.append(dict(system=system, **multiclass_metrics_with_ci(
             vv["vocals_present_gt"].astype(int), vocal_pred, [0, 1], vv["original_id"], n_boot)))
-        kept[system] = (parts["A_commented"], track_parts, vocal_pred.to_numpy())
+        kept[system] = dict(cells=parts["A_commented"], track=track_parts, vocals=vocal_pred.to_numpy())
 
-    # paired differences Essentia - CLAP
-    paired = []
-    cells_c, cells_e = kept["clap"][0], kept["essentia"][0]
-    cat = cells_c["category"].to_numpy()
-    y = cells_c["gt_mismatch"].to_numpy(bool)
-    enough = [c for c in CATEGORIES if y[cat == c].sum() >= MIN_POSITIVES]
-    for c in enough + ["micro"]:
-        m = np.isin(cat, enough) if c == "micro" else cat == c
-        diff = paired_difference(y[m], cells_c["pred_mismatch"].to_numpy()[m], cells_c["pred_score"].to_numpy()[m],
-                                 cells_e["pred_mismatch"].to_numpy()[m], cells_e["pred_score"].to_numpy()[m],
-                                 cells_c["original_id"].to_numpy()[m], n_boot)
-        paired.append(dict(level="category", subset="A_commented", category=c, **diff))
-    for name in ("A_commented", "B_all"):
-        (y_t, pred_c, score_c, groups), (_, pred_e, score_e, _) = kept["clap"][1][name], kept["essentia"][1][name]
-        paired.append(dict(level="track", subset=name, category="any mismatch",
-                           **paired_difference(y_t, pred_c, score_c, pred_e, score_e, groups, n_boot)))
-    y_v = gt["vocals_present_gt"].astype(int).to_numpy()
-    acc = lambda pred, i: float(np.mean(pred[i] == y_v[i]))  # noqa: E731
-    boot = cluster_bootstrap(lambda i: {"accuracy_diff": acc(kept["essentia"][2], i) - acc(kept["clap"][2], i)},
-                             gt["original_id"].to_numpy(), n_boot)
-    point = {"accuracy_diff": acc(kept["essentia"][2], np.arange(len(y_v))) - acc(kept["clap"][2], np.arange(len(y_v)))}
-    paired.append(dict(level="vocal presence", subset="all", category="accuracy",
-                       **with_ci(point, boot, ["accuracy_diff"])))
+    paired = pd.DataFrame(paired_systems(kept["clap"], kept["essentia"], gt, n_boot))
+    muq_paired = None
+    if muq:
+        muq_paired = pd.DataFrame(paired_systems(kept["clap"], kept["muq"], gt, n_boot))
 
     n_ess = int(inp["reqs"]["check"].isin(ESSENTIA_PREFIX).sum())
     info = dict(tracks=len(essentia), missing_tracks=len(set(track_ids) - set(essentia.index)),
                 essentia_requirements=n_ess, with_essentia_score=int(ess_scores["score_pct"].notna().sum()),
                 with_voice_score=int(ev_all["p_voice"].notna().sum()))
-    return (pd.concat(per_cat, ignore_index=True), pd.DataFrame(track), pd.DataFrame(vocals), pd.DataFrame(paired),
-            info, pd.concat(all_v))
+    return (pd.concat(per_cat, ignore_index=True), pd.DataFrame(track), pd.DataFrame(vocals), paired,
+            info, pd.concat(all_v), muq_paired)
+
+
+def compare_global_similarity(inp, track_ids, models, n_boot):
+    """whole prompt vs track as mismatch score, CLAP vs MuQ."""
+    gt = inp["gt_track"].set_index("track_id")
+    rows, parts = [], {}
+    for name, (E, embed_text) in models.items():
+        parts[name] = track_level_parts(gt, -prompt_similarity(track_ids, E, inp["prompts"], embed_text))
+        for subset, (y, pred, score, groups) in parts[name].items():
+            rows.append(dict(system=name, subset=subset, **metrics_with_ci(y, pred, score, groups, n_boot)))
+    paired = paired_track_level(parts["clap"], parts["muq"], "track (global similarity)", n_boot)
+    return pd.DataFrame(rows), pd.DataFrame(paired)
+
+
+def muq_comparison(sys_cat, sys_track, sys_vocals, sim_track, paired):
+    """CLAP and MuQ values next to their paired difference."""
+    keys, cols = ["level", "subset", "category"], ["f1", "roc_auc", "accuracy"]
+    values = pd.concat([sys_cat.assign(level="category"), sys_track.assign(level="track", category="any mismatch"),
+                        sim_track.assign(level="track (global similarity)", category="any mismatch"),
+                        sys_vocals.assign(level="vocal presence", subset="all", category="accuracy")])
+    for system in ("clap", "muq"):
+        part = values.loc[values["system"] == system, keys + cols]
+        paired = paired.merge(part.rename(columns={c: f"{c}_{system}" for c in cols}), on=keys)
+    return paired
+
+
+def compare_retrieval(inp, track_ids, models):
+    """rank of each track's own prompt among 64 prompts."""
+    info = inp["gt_track"].set_index("track_id").loc[track_ids]
+    rows = []
+    for name, (E, embed_text) in models.items():
+        for prompt_type in sorted(info["prompt_type"].unique()):
+            m = (info["prompt_type"] == prompt_type).to_numpy()
+            part = info[m]
+            first = part.drop_duplicates("original_id")
+            own = part["original_id"].map({o: i for i, o in enumerate(first["original_id"])}).to_numpy()
+            ranks = own_prompt_ranks(E[m], embed_text(inp["prompts"][first.index].tolist()), own)
+            rows.append(dict(system=name, prompt_type=prompt_type, tracks=len(ranks), prompts=len(first),
+                             median_rank=np.median(ranks), top1=np.mean(ranks == 1), top5=np.mean(ranks <= 5)))
+    return pd.DataFrame(rows)
+
+
+def compare_text_modes(inp, track_ids, E, evidence, embed_text, class_means, tau, n_boot):
+    """text ensemble vs single phrase on the same cells."""
+    gt = inp["gt_track"].set_index("track_id")
+    modes = {"phrase": [], "instruments": ["instruments"], "genre": ["genre"],
+             "instruments + genre": ["instruments", "genre"]}
+    parts = {}  # mode -> {(level, subset, category): (y, pred, score, groups)}
+    for mode, categories in modes.items():
+        scores = clap_percentiles(inp["reqs"], track_ids, E, embed_text, categories)
+        v = all_verdicts(inp["reqs"], evidence, scores, class_means, tau, inp["bpm"])
+        preds = predictions_per_category(v, track_ids).merge(inp["gt_cat"][GT_COLS], on=["track_id", "category"])
+        cells = subsets(preds)["A_commented"]
+        positives = cells.groupby("category")["gt_mismatch"].sum()
+        enough = [c for c in CATEGORIES if positives[c] >= MIN_POSITIVES]
+        parts[mode] = {}
+        for c, names in (("instruments", ["instruments"]), ("genre", ["genre"]), ("micro", enough)):
+            m = cells[cells["category"].isin(names)]
+            parts[mode]["category", "A_commented", c] = (m["gt_mismatch"].to_numpy(bool), m["pred_mismatch"],
+                                                         m["pred_score"], m["original_id"].to_numpy())
+        for name, part in track_level_parts(gt, preds.groupby("track_id")["pred_score"].max()).items():
+            parts[mode]["track", name, "any mismatch"] = part
+
+    rows = []
+    for mode in list(modes)[1:]:
+        for key, (y, pred_a, score_a, groups) in parts["phrase"].items():
+            if key[2] in ("instruments", "genre") and key[2] not in modes[mode]:
+                continue  # this category is the same in both modes
+            _, pred_b, score_b, _ = parts[mode][key]
+            a, b = binary_metrics(y, pred_a, score_a), binary_metrics(y, pred_b, score_b)
+            rows.append(dict(ensemble_for=mode, level=key[0], subset=key[1], category=key[2],
+                             f1_phrase=a["f1"], f1_ensemble=b["f1"], roc_auc_phrase=a["roc_auc"],
+                             roc_auc_ensemble=b["roc_auc"],
+                             **paired_difference(y, pred_a, score_a, pred_b, score_b, groups, n_boot)))
+    return pd.DataFrame(rows)
 
 
 def paired_row(name, wide, n_boot):
@@ -390,16 +515,19 @@ def md_table(header, rows) -> str:
     return "\n".join(lines)
 
 
-def write_summary(path, n_boot, tau, per_cat, track, sweep_cv, enough, vocals, n_vocal_sheet, tempo_listen,
-                  emotion, shares, ptype, verdicts, systems=None):
+def write_summary(path, n_boot, tau, per_cat, track, sweep_cv, enough, vocals, n_vocal_sheet, n_vocal_extra,
+                  tempo_listen, emotion, shares, ptype, verdicts, vocals_model, text_mode, text_modes,
+                  systems=None, muq_tables=None):
+    voice = {"clap": "CLAP", "essentia": "Essentia"}[vocals_model]
     out = ["# Results summary", "",
            f"Model `laion/larger_clap_general` (cached embeddings), tau = {tau}, 95% CIs from a cluster bootstrap "
            f"over original_id ({n_boot} resamples). Subset A = commented tracks (main result), "
            "A-reviewed = A without cells that still need review, B = all 256 tracks with no comment = OK. "
            f"Categories with fewer than {MIN_POSITIVES} expert positives are marked *not enough labels*.", "",
            "Scores for ROC-AUC (`pred_score` = max over the requirements of a category): 1 - score percentile for "
-           "CLAP checks, the CLAP probability of the wrong answer for vocal presence / gender / hallucination, "
-           "0/1 for the rule-based tempo check. Essentia is postponed, so `essentia_*` requirements use CLAP.", ""]
+           f"CLAP checks, the probability of the wrong answer for vocal presence / hallucination ({voice}) and "
+           "gender (CLAP), 0/1 for the rule-based tempo check. `essentia_*` requirements use CLAP here; "
+           "section 10 compares the two models.", ""]
 
     counts = verdicts["verdict"].value_counts()
     out += ["## Verdicts", "", f"{len(verdicts)} rows: " + ", ".join(f"{k} {counts.get(k, 0)}" for k in
@@ -440,10 +568,14 @@ def write_summary(path, n_boot, tau, per_cat, track, sweep_cv, enough, vocals, n
     out += [md_table(["category", f"F1, tau = {tau}", "F1, tau by GroupKFold"], rows), "",
             "![tau sweep](figures/tau_sweep.png)", ""]
 
-    out += ["## 5. Vocal presence (CLAP vs vocals_present_gt)", ""]
+    out += [f"## 5. Vocal presence ({voice} vs vocals_present_gt)", ""]
+    if vocals_model == "essentia":
+        out += ["The main system uses the Essentia voice model for vocal presence and hallucinated vocals "
+                "(CLAP where the Essentia score is missing). Vocal gender and all other checks use CLAP.", ""]
     rows = [[r["label_source"], r["n"], fmt_ci(r, "accuracy"), fmt_ci(r, "macro_f1")] for _, r in vocals.iterrows()]
     out += [md_table(["label source", "tracks", "accuracy", "macro-F1"], rows), "",
-            f"{n_vocal_sheet} disagreements are in `results/vocals_listening.csv` for listening.", ""]
+            f"{n_vocal_sheet} disagreements: {n_vocal_sheet - n_vocal_extra} are in `results/vocals_listening.csv`, "
+            f"{n_vocal_extra} in `results/vocals_listening_extra.csv`.", ""]
 
     out += ["## 6. Tempo (listening check)", ""]
     if tempo_listen is None:
@@ -489,9 +621,11 @@ def write_summary(path, n_boot, tau, per_cat, track, sweep_cv, enough, vocals, n
                         + [fmt_ci(r[s], "roc_auc") for s in SYSTEMS])
         out += [md_table(["category", "positives", "F1 CLAP", "F1 Essentia", "F1 average", "F1 trivial",
                           "AUC CLAP", "AUC Essentia", "AUC average"], rows), ""]
-        rows = [[r["subset"], r["system"], fmt_ci(r, "roc_auc"), fmt_ci(r, "f1")] for _, r in sys_track.iterrows()]
+        rows = [[r["subset"], r["system"], fmt_ci(r, "roc_auc"), fmt_ci(r, "f1")] for _, r in sys_track.iterrows()
+                if r["system"] in SYSTEMS]
         out += ["Track level (any mismatch):", "", md_table(["subset", "system", "ROC-AUC", "F1"], rows), ""]
-        rows = [[r["system"], fmt_ci(r, "accuracy"), fmt_ci(r, "macro_f1")] for _, r in sys_vocals.iterrows()]
+        rows = [[r["system"], fmt_ci(r, "accuracy"), fmt_ci(r, "macro_f1")] for _, r in sys_vocals.iterrows()
+                if r["system"] in SYSTEMS]
         out += ["Vocal presence vs `vocals_present_gt` (all 256 tracks):", "",
                 md_table(["system", "accuracy", "macro-F1"], rows), ""]
         rows = []
@@ -503,6 +637,43 @@ def write_summary(path, n_boot, tau, per_cat, track, sweep_cv, enough, vocals, n
         out += ["Paired difference **Essentia − CLAP** (same bootstrap resamples for both; a CI that excludes 0 "
                 "means a real difference):", "",
                 md_table(["level", "subset", "category", "Δ F1 (or Δ accuracy)", "Δ ROC-AUC"], rows), ""]
+
+    out += ["## 11. Text prompts: single phrase vs ensemble", "",
+            "Ensemble = normalised mean of " + ", ".join(f'"{t.format(x="{x}")}"' for t in ENSEMBLE_TEXTS)
+            + "; prohibitions keep the single phrase. Same cells, paired difference ensemble − phrase. "
+            f"The main system uses: **{text_mode}**.", ""]
+    rows = [[r["ensemble_for"], r["subset"], r["category"], f"{r['f1_phrase']:.3f}", f"{r['f1_ensemble']:.3f}",
+             fmt_ci(r, "f1_diff", 3), f"{r['roc_auc_phrase']:.3f}", f"{r['roc_auc_ensemble']:.3f}",
+             fmt_ci(r, "roc_auc_diff", 3)] for _, r in text_modes.iterrows()]
+    out += [md_table(["ensemble for", "subset", "category", "F1 phrase", "F1 ensemble", "Δ F1", "AUC phrase",
+                      "AUC ensemble", "Δ ROC-AUC"], rows), ""]
+
+    out += ["## 12. CLAP vs MuQ-MuLan", ""]
+    if muq_tables is None:
+        out += [f"`data/processed/{MUQ_NPZ.name}` not found, so this comparison is skipped. Run "
+                "`scripts/extract_audio_features.py --muq`.", ""]
+    else:
+        retrieval, comparison, muq_tempo = muq_tables
+        out += ["Model `OpenMuQ/MuQ-MuLan-large` (24 kHz audio) with the same 3 x 10 s windows, requirements, texts, "
+                "percentile calibration and tau. Both systems are zero-shot for everything, also for vocals and tempo, "
+                "so CLAP here is the `clap` system of section 10. The main system stays CLAP.", "",
+                "Sanity check, rank of each track's own prompt among the 64 prompts of its type (random = 32.5):", ""]
+        rows = [[r["system"], r["prompt_type"], r["tracks"], f"{r['median_rank']:.1f}", f"{r['top1']:.1%}",
+                 f"{r['top5']:.1%}"] for _, r in retrieval.iterrows()]
+        out += [md_table(["model", "prompt type", "tracks", "median rank", "top-1", "top-5"], rows), "",
+                "Paired difference **MuQ − CLAP** (same cells and bootstrap resamples):", ""]
+        rows = [[r["level"], r["subset"], r["category"], f"{r['f1_clap']:.3f}", f"{r['f1_muq']:.3f}",
+                 fmt_ci(r, "f1_diff", 3), f"{r['roc_auc_clap']:.3f}", f"{r['roc_auc_muq']:.3f}",
+                 fmt_ci(r, "roc_auc_diff", 3)] for _, r in comparison[comparison["level"] != "vocal presence"].iterrows()]
+        out += [md_table(["level", "subset", "category", "F1 CLAP", "F1 MuQ", "Δ F1", "AUC CLAP", "AUC MuQ",
+                          "Δ ROC-AUC"], rows), "",
+                "Global similarity = the whole prompt vs the track, without requirements.", ""]
+        v = comparison[comparison["level"] == "vocal presence"].iloc[0]
+        out += [f"Vocal presence accuracy (256 tracks): CLAP {v['accuracy_clap']:.3f}, MuQ {v['accuracy_muq']:.3f}, "
+                f"difference {fmt_ci(v, 'accuracy_diff', 3)}.", ""]
+        if tempo_listen and muq_tempo:
+            out += [f"Tempo verdict accuracy ({muq_tempo['n']} listened tracks): CLAP "
+                    f"{tempo_listen['verdict_accuracy']:.2f}, MuQ {muq_tempo['verdict_accuracy']:.2f}.", ""]
     path.write_text("\n".join(out))
 
 
@@ -510,6 +681,8 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--tau", type=float, default=DEFAULT_TAU)
     ap.add_argument("--n-boot", type=int, default=1000)
+    ap.add_argument("--vocals", choices=["essentia", "clap"], default="essentia")
+    ap.add_argument("--text-mode", choices=["phrase", "ensemble"], default="phrase")
     args = ap.parse_args()
     import matplotlib
 
@@ -523,9 +696,14 @@ def main():
     track_ids, E = stack_track_embeddings(inp["window_embs"])
 
     print("verdicts ...", flush=True)
-    evidence = audio_evidence(track_ids, E, scorer.embed_text, logit_scale)
+    clap_evidence = audio_evidence(track_ids, E, scorer.embed_text, logit_scale)
+    essentia = load_essentia_scores()
+    vocals_model = args.vocals if essentia is not None else "clap"
+    evidence = use_essentia_voice(clap_evidence, essentia) if vocals_model == "essentia" else clap_evidence
+    print(f"vocal presence model: {vocals_model}")
     class_means = evidence[TEMPO_COLS].mean().to_numpy()
-    clap_scores = clap_percentiles(inp["reqs"], track_ids, E, scorer.embed_text)
+    ensemble = ENSEMBLE_CATEGORIES if args.text_mode == "ensemble" else []
+    clap_scores = clap_percentiles(inp["reqs"], track_ids, E, scorer.embed_text, ensemble)
     verdicts = all_verdicts(inp["reqs"], evidence, clap_scores, class_means, args.tau, inp["bpm"])
     verdicts.assign(params=verdicts["params"].map(lambda p: json.dumps(p) if isinstance(p, dict) else "")).to_csv(
         PROCESSED_DIR / "requirement_verdicts.csv", index=False)
@@ -550,7 +728,8 @@ def main():
     plot_tau_sweep(sweep, sweep_cv, enough, FIGURES / "tau_sweep.png")
 
     print("vocals, tempo, emotion ...", flush=True)
-    vocals, n_vocal_sheet = evaluate_vocals(evidence, inp["gt_track"], inp["reqs"], inp["comments"], args.n_boot)
+    vocals, n_vocal_sheet, n_vocal_extra = evaluate_vocals(evidence, inp["gt_track"], inp["reqs"], inp["comments"],
+                                                           args.n_boot)
     vocals.to_csv(RESULTS / "metrics_vocals.csv", index=False)
     tempo_listen = evaluate_tempo_listening(verdicts, evidence, class_means)
     emotion, confusion = evaluate_emotion(E, track_ids, inp["gt_track"], scorer.embed_text, logit_scale, args.n_boot)
@@ -565,14 +744,34 @@ def main():
     ptype = prompt_type_comparison(verdicts, inp["gt_track"], args.n_boot)
     ptype.to_csv(RESULTS / "metrics_prompt_type.csv", index=False)
 
-    essentia, systems = load_essentia_scores(), None
+    print("text modes ...", flush=True)
+    text_modes = compare_text_modes(inp, track_ids, E, evidence, scorer.embed_text, class_means, args.tau, args.n_boot)
+    text_modes.to_csv(RESULTS / "metrics_text_modes.csv", index=False)
+
+    systems, muq_tables = None, None
     if essentia is None:
         print(f"no {ESSENTIA_CSV.name} in data/processed/ - skipping the Essentia comparison "
               "(run notebooks/04_essentia.ipynb in Colab first)")
     else:
-        print(f"CLAP vs Essentia vs average ({len(essentia)} tracks with Essentia scores) ...", flush=True)
-        sys_cat, sys_track, sys_vocals, sys_paired, info, sys_verdicts = compare_systems(
-            inp, track_ids, evidence, clap_scores, class_means, args.tau, essentia, args.n_boot)
+        muq = load_muq(inp["reqs"], track_ids, ensemble)
+        if muq is None:
+            print(f"no {MUQ_NPZ.name} - skipping MuQ (run scripts/extract_audio_features.py --muq first)")
+        print(f"CLAP vs Essentia vs average{' vs MuQ' if muq else ''} ({len(essentia)} tracks with Essentia scores) ...",
+              flush=True)
+        sys_cat, sys_track, sys_vocals, sys_paired, info, sys_verdicts, muq_paired = compare_systems(
+            inp, track_ids, clap_evidence, clap_scores, class_means, args.tau, essentia, args.n_boot, muq)
+        if muq:
+            models = {"clap": (E, scorer.embed_text), "muq": (muq["E"], muq["embed_text"])}
+            retrieval = compare_retrieval(inp, track_ids, models)
+            retrieval.to_csv(RESULTS / "metrics_muq_retrieval.csv", index=False)
+            sim_track, sim_paired = compare_global_similarity(inp, track_ids, models, args.n_boot)
+            comparison = muq_comparison(sys_cat, sys_track, sys_vocals, sim_track, pd.concat([muq_paired, sim_paired]))
+            comparison.to_csv(RESULTS / "metrics_muq_vs_clap.csv", index=False)
+            sim_track["system"] += " global similarity"
+            sys_track = pd.concat([sys_track, sim_track], ignore_index=True)
+            muq_tempo = evaluate_tempo_listening(sys_verdicts[sys_verdicts["system"] == "muq"], muq["evidence"],
+                                                 muq["class_means"])
+            muq_tables = (retrieval, comparison, muq_tempo)
         sys_cat.to_csv(RESULTS / "metrics_systems_per_category.csv", index=False)
         sys_track.to_csv(RESULTS / "metrics_systems_track_level.csv", index=False)
         sys_vocals.to_csv(RESULTS / "metrics_systems_vocals.csv", index=False)
@@ -581,7 +780,8 @@ def main():
         systems = (sys_cat, sys_track, sys_vocals, sys_paired, info)
 
     write_summary(RESULTS / "summary.md", args.n_boot, args.tau, per_cat, track, sweep_cv, enough, vocals,
-                  n_vocal_sheet, tempo_listen, emotion, shares, ptype, verdicts, systems)
+                  n_vocal_sheet, n_vocal_extra, tempo_listen, emotion, shares, ptype, verdicts, vocals_model,
+                  args.text_mode, text_modes, systems, muq_tables)
     print(f"done -> {RESULTS / 'summary.md'}")
 
 

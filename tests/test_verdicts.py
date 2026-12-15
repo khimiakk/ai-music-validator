@@ -3,8 +3,8 @@ import numpy as np
 import pandas as pd
 import pytest
 
-from aimv.verdicts import (TEMPO_COLS, apply_tau, clap_percentiles, clap_verdict, hallucination_rows,
-                           predictions_per_category, requirement_verdicts, softmax_probs)
+from aimv.verdicts import (ENSEMBLE_TEXTS, TEMPO_COLS, apply_tau, clap_percentiles, clap_verdict, hallucination_rows,
+                           predictions_per_category, requirement_verdicts, softmax_probs, use_essentia_voice)
 
 
 def unit(*v):
@@ -63,6 +63,18 @@ def test_prohibition_scores_the_element_itself():
     assert v.loc[0, "verdict"] == "ignored" and v.loc[0, "mismatch_score"] == 1.0
 
 
+def test_text_ensemble_only_for_chosen_categories():
+    vectors = [unit(1, 0), unit(1, 0), unit(0, 1), unit(0, 1)]  # the mean points to (1, 1)
+    texts = {**TEXTS, **{t.format(x="piano"): v for t, v in zip(ENSEMBLE_TEXTS, vectors)}}
+    embed = lambda ts: np.stack([texts[t] for t in ts])  # noqa: E731
+    reqs = pd.DataFrame([req("a_1"), req("b_1", polarity=-1)])
+    ens = clap_percentiles(reqs, TRACKS, E, embed, ensemble=["instruments"])
+    assert ens.loc[0, "s"] == pytest.approx(E[0] @ unit(1, 1))
+    assert ens.loc[1, "text"] == "music with piano"  # prohibitions keep the single phrase
+    phrase = clap_percentiles(reqs, TRACKS, E, embed, ensemble=["genre"])
+    assert phrase.loc[0, "text"] == "piano melody"
+
+
 def test_vocal_checks():
     reqs = pd.DataFrame([
         req("a_1", "vocal_presence", 1, "vocals", "vocals"),
@@ -93,6 +105,13 @@ def test_hallucination_only_without_a_vocals_requirement():
     assert "a_1" not in rows.index  # the prompt asks for vocals
     assert rows.loc["b_1", "verdict"] == "hallucinated" and rows.loc["c_1", "verdict"] == "none"
     assert rows.loc["b_1", "category"] == "vocals" and rows.loc["b_1", "prompt_type"] == "aspect_list"
+
+
+def test_essentia_voice_with_clap_fallback():
+    essentia = pd.DataFrame({"voice__voice": [0.9]}, index=["a_1"])  # b_1 is missing
+    ev = use_essentia_voice(evidence(a_1=(0.1, 0.5), b_1=(0.3, 0.5)), essentia)
+    assert list(ev["p_vocals"]) == [0.9, 0.3]
+    assert list(ev["p_vocals_clap"]) == [0.1, 0.3]
 
 
 def test_predictions_per_category():
