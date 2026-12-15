@@ -211,7 +211,7 @@ It agrees with the main system on 84% of the requirements (Cohen's kappa 0.32).
 
 | Tool | Use | Verification |
 |---|---|---|
-| ChatGPT | Drafting and revising analysis code and notebook explanations, presentation preparation, and help with Git and local run commands | We ran the scripts locally, compared the reported counts and metrics with saved CSVs and notebook outputs, and checked the audio predictions against manual listening labels. |
+| ChatGPT / Claude Code | Help with Git and local run commands, organizing the GitHub repository, and drafting code. | We reviewed changes before committing, ran the scripts locally, and checked reported metrics against saved CSVs and notebook outputs. |
 | Qwen2.5-3B-Instruct | Experimental extraction of requirements from text prompts | We checked extracted fields and source phrases, then measured element-level coverage against eligible expert records. The main pipeline uses the rule-based parser. |
 | Qwen2-Audio-7B-Instruct | Experimental yes/no audio judge | We evaluated answers against expert labels and compared the judge with the modular validator on the same evaluated categories. |
 
@@ -219,4 +219,5 @@ It agrees with the main system on 84% of the requirements (Cohen's kappa 0.32).
 
 - **Victoria Khimiak** led data preparation, expert-comment review, manual listening annotations, prompt-parser evaluation, metrics analysis and the final analysis notebook.
 - **Sofia Sychak** led audio analysis, model integration and comparison experiments, the audio-judge study and the Streamlit dashboard.
-<!-- After both contributors confirm, add: Both team members reviewed and agreed to this contribution statement. -->
+
+Both team members reviewed and agreed to this contribution statement.
