@@ -4,8 +4,8 @@ UCU AI course project. Checks whether AI-generated music follows its text prompt
 the result with expert judgements.
 
 Data: [SunoCaps](https://www.kaggle.com/datasets/miguelcivit/sunocaps), 256 Suno tracks =
-64 MusicCaps prompts × 4 versions (`_1`/`_2` generated from the aspect list, `_3`/`_4` from the
-caption), with expert comments about where a track does not match its prompt.
+64 MusicCaps source examples × 4 versions (`_1`/`_2` generated from the aspect list, `_3`/`_4` from the
+caption), with expert comments about where a track does not match its prompt. See the [data documentation](data/README.md).
 
 **Final results:** all metric tables [`results/summary.md`](results/summary.md) · final analysis
 [`notebooks/05_final_analysis.ipynb`](notebooks/05_final_analysis.ipynb) · audio LLM judge
@@ -37,7 +37,7 @@ pip install -r requirements.txt
 kaggle datasets download -d miguelcivit/sunocaps -p data/raw --unzip
 ```
 
-Expected layout (`data/` is not in git):
+Local dataset layout:
 
 ```
 data/raw/SunoCaps_dataset.csv
@@ -65,6 +65,28 @@ data/raw/audio/<track_id>.mp3     # 256 files; subfolders are fine, aimv.data.au
 - Listening labels are in `results/*_listening.csv` (filled by hand, never overwritten by the scripts).
 - Extra checks: `python scripts/check_audio_features.py`, `python scripts/compare_tempo.py`
   (`--score-listening` scores the tempo labels), `python scripts/compare_llm_parser.py`. Tests: `pytest`.
+
+## Reproduce the main result
+
+Install the dependencies and prepare the local inputs as described in [Setup](#setup) and
+[How to run](#how-to-run-in-order). Steps 1, 2, 4 and 5 prepare the CLAP audio features,
+Essentia scores, expert labels and parsed requirements. Use the complete Essentia score
+file for all 256 tracks.
+
+From the repository root, run this command with the prepared inputs:
+
+```sh
+test -s data/processed/essentia_scores.csv && python scripts/run_validation.py --vocals essentia --text-mode phrase --tau 0.5 --n-boot 1000
+```
+
+Check for `vocal presence model: essentia` in the log. In
+[`results/metrics_per_category.csv`](results/metrics_per_category.csv), the
+`A_commented` / `modular` / `micro` row reports category-level **micro-F1 0.59**
+(95% CI 0.52–0.66). The `trivial` row for the same subset and average reports
+**0.48** (95% CI 0.43–0.53). The `micro` average pools genre, instruments, vocals and
+other on 183 tracks. The cluster bootstrap uses 1,000 resamples grouped by
+`original_id` and seed 0. This run writes local files to `results/` and
+`data/processed/`.
 
 ## Dashboard
 
@@ -111,7 +133,8 @@ alone still give 117 records on 104 tracks; 18 of them now carry source `manual_
 - **MuQ-MuLan** (`OpenMuQ/MuQ-MuLan-large`, weights under CC BY-NC 4.0) was tested instead of CLAP with the same
   rules. It is not better overall, so the main system stays CLAP + Essentia voice.
 - **Evaluation** (`src/aimv/evaluation.py`): 95% CIs from a cluster bootstrap over `original_id`
-  (1000 resamples); thresholds and tau are chosen with 5-fold GroupKFold over `original_id`.
+  (1000 resamples, seed 0). The main CLAP threshold is fixed at 0.5. A separate threshold-sensitivity
+  check and track-level threshold selection use 5-fold GroupKFold over `original_id`.
 
 ## Final results (details in `results/summary.md`)
 
@@ -183,3 +206,17 @@ It agrees with the main system on 84% of the requirements (Cohen's kappa 0.32).
 - **Judge:** only 10 prompts, so its CIs are approximate.
 - **One dataset:** the parser word lists were checked on the same 128 prompts and all tracks come from one
   generator, so results on other prompts or generators can be different.
+
+## AI usage
+
+| Tool | Use | Verification |
+|---|---|---|
+| ChatGPT | Drafting and revising analysis code and notebook explanations, presentation preparation, and help with Git and local run commands | We ran the scripts locally, compared the reported counts and metrics with saved CSVs and notebook outputs, and checked the audio predictions against manual listening labels. |
+| Qwen2.5-3B-Instruct | Experimental extraction of requirements from text prompts | We checked extracted fields and source phrases, then measured element-level coverage against eligible expert records. The main pipeline uses the rule-based parser. |
+| Qwen2-Audio-7B-Instruct | Experimental yes/no audio judge | We evaluated answers against expert labels and compared the judge with the modular validator on the same evaluated categories. |
+
+## Contribution statement
+
+- **Victoria Khimiak** led data preparation, expert-comment review, manual listening annotations, prompt-parser evaluation, metrics analysis and the final analysis notebook.
+- **Sofia Sychak** led audio analysis, model integration and comparison experiments, the audio-judge study and the Streamlit dashboard.
+<!-- After both contributors confirm, add: Both team members reviewed and agreed to this contribution statement. -->
